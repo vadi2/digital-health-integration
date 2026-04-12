@@ -14,3 +14,5 @@ Thumbs.db
 /_updatePublisher.*
 
 .claude/settings.local.json
+
+Requirements-*.json
