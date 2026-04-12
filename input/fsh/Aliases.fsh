@@ -352,3 +352,6 @@ Alias: $ambulance-call-card-number = https://dhp.uz/fhir/core/sid/doc/uz/ambulan
 Alias: $encounter-reason-use-ambulance-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-reason-use-ambulance-cs
 Alias: $encounter-subject-status-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-subject-status-cs
 Alias: $encounter-type-ambulance-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-ambulance-cs
+
+// SMIF contracts
+Alias: $smif-contract-id-system = https://dhp.uz/fhir/integrations/sid/smif/contract
