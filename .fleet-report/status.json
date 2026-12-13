@@ -1,0 +1,1 @@
+{"repo":"digital-health-integration","pr":9,"head_before":"02fcca97f71c8d7115da7729cc0332bfa334a45a","fix_commits":["b5d671d","d110509","c975928"],"build":{"ok":true,"sushi_errors":0,"qa_errors":36,"qa_warnings":19},"verdict":"not_ready","commented":false}
