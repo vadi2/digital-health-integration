@@ -1,6 +1,6 @@
 ValueSet: SMIFContractPartyRoleVS
 Id: smif-contract-party-role-vs
-Title: "SMIF Contract Party Roles"
+Title: "SMIF contract party roles"
 Description: "Roles of parties in contracts with the State Medical Insurance Fund"
 * ^url = "https://terminology.dhp.uz/fhir/integrations/ValueSet/smif-contract-party-role-vs"
 * ^experimental = true

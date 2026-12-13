@@ -1,6 +1,6 @@
 CodeSystem: SMIFAssetScopeCS
 Id: smif-asset-scope-cs
-Title: "SMIF Contract Asset Scope"
+Title: "SMIF contract asset scope"
 Description: "Types of financial conditions in SMIF contracts"
 * insert OriginalCodeSystemDraft(smif-asset-scope-cs)
 * #budget-limit "Byudjet limiti"

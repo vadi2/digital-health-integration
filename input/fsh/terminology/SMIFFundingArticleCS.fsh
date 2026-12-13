@@ -1,6 +1,6 @@
 CodeSystem: SMIFFundingArticleCS
 Id: smif-funding-article-cs
-Title: "SMIF Funding Articles"
+Title: "SMIF funding articles"
 Description: "Funding articles of the State Medical Insurance Fund. The list is extensible — new articles can be added without changing the profile."
 * insert OriginalCodeSystemDraft(smif-funding-article-cs)
 * #primary-care "Birlamchi tibbiy yordam"

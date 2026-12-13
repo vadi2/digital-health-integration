@@ -1,6 +1,6 @@
 ValueSet: SMIFPaymentModelVS
 Id: smif-payment-model-vs
-Title: "SMIF Payment Models"
+Title: "SMIF payment models"
 Description: "Payment models used in SMIF contracts for different funding articles"
 * ^url = "https://terminology.dhp.uz/fhir/integrations/ValueSet/smif-payment-model-vs"
 * ^experimental = true

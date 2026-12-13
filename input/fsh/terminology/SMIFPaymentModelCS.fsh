@@ -1,6 +1,6 @@
 CodeSystem: SMIFPaymentModelCS
 Id: smif-payment-model-cs
-Title: "SMIF Payment Models"
+Title: "SMIF payment models"
 Description: "Payment models used in SMIF contracts for different funding articles"
 * insert OriginalCodeSystemDraft(smif-payment-model-cs)
 * #capitation "Jon boshiga to'lov"

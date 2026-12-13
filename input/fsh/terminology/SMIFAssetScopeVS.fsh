@@ -1,6 +1,6 @@
 ValueSet: SMIFAssetScopeVS
 Id: smif-asset-scope-vs
-Title: "SMIF Contract Asset Scope"
+Title: "SMIF contract asset scope"
 Description: "Types of financial conditions in SMIF contracts"
 * ^url = "https://terminology.dhp.uz/fhir/integrations/ValueSet/smif-asset-scope-vs"
 * ^experimental = true

@@ -1,6 +1,6 @@
 CodeSystem: SMIFContractPartyRoleCS
 Id: smif-contract-party-role-cs
-Title: "SMIF Contract Party Roles"
+Title: "SMIF contract party roles"
 Description: "Roles of parties in contracts with the State Medical Insurance Fund"
 * insert OriginalCodeSystemDraft(smif-contract-party-role-cs)
 * #authority "Buyurtmachi (Fond)"

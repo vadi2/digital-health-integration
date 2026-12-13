@@ -1,6 +1,6 @@
 CodeSystem: SMIFContractTypeCS
 Id: smif-contract-type-cs
-Title: "SMIF Contract Types"
+Title: "SMIF contract types"
 Description: "Types of contracts between the State Medical Insurance Fund and organizations"
 * insert OriginalCodeSystemDraft(smif-contract-type-cs)
 * #medical-service "Tibbiy xizmatlar shartnomasi"
