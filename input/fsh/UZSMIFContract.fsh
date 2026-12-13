@@ -39,7 +39,7 @@ Description: "Contract between the State Medical Insurance Fund of Uzbekistan an
 * authority only Reference(UZCoreOrganization)
   * ^short = "State Medical Insurance Fund"
 
-* author only Reference(UZCoreOrganization or Practitioner)
+* author only Reference(UZCoreOrganization or UZCorePractitioner)
 
 * title MS
   * ^short = "Human-readable contract title"
