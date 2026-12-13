@@ -19,7 +19,7 @@ Description: "Contract between the State Medical Insurance Fund of Uzbekistan an
 * status 1..1 MS
   * ^short = "Contract lifecycle status"
 
-* legalState 0..1 MS
+* legalState MS
 
 * type 1..1 MS
   * ^short = "Contract type (medical services or pharmacy reimbursement)"
@@ -39,16 +39,15 @@ Description: "Contract between the State Medical Insurance Fund of Uzbekistan an
 * authority only Reference(UZCoreOrganization)
   * ^short = "State Medical Insurance Fund"
 
-* author 0..1
 * author only Reference(UZCoreOrganization or Practitioner)
 
-* title 0..1 MS
+* title MS
   * ^short = "Human-readable contract title"
 
 * signer MS
   * ^short = "Contract signatories (Fund and organization representatives)"
 
-* legallyBinding[x] 0..1
+* legallyBinding[x]
   * ^short = "Scanned signed contract document (PDF)"
 
 // --- Term = supplementary agreement (funding article connection) ---
@@ -73,59 +72,54 @@ Description: "Contract between the State Medical Insurance Fund of Uzbekistan an
   * ^short = "Payment model (capitation, fee-for-service, fixed monthly, reimbursement)"
 * term.type from SMIFPaymentModelVS (required)
 
-* term.text 0..1
+* term.text
   * ^short = "Textual description of the agreement conditions"
 
 // --- Term.Offer ---
 
-* term.offer 1..1 MS
+* term.offer MS
 * term.offer.party 2..2 MS
   * ^short = "Parties: Fund (authority) and organization (provider)"
 * term.offer.party.reference 1..1
 * term.offer.party.reference only Reference(UZCoreOrganization)
-* term.offer.party.role 1..1
 * term.offer.party.role from SMIFContractPartyRoleVS (required)
 
-* term.offer.decision 0..1
+* term.offer.decision
   * ^short = "Decision on terms (e.g. policy — by Fund's decision)"
 
-* term.offer.text 0..1
+* term.offer.text
   * ^short = "Description of the offer"
 
 // --- Term.Asset — financial conditions ---
 
-* term.asset 0..* MS
+* term.asset MS
   * ^short = "Financial conditions for the funding article"
 
-* term.asset.scope 0..1
 * term.asset.scope from SMIFAssetScopeVS (extensible)
 
-* term.asset.period 0..*
+* term.asset.period
   * ^short = "Period for the financial conditions"
 
-* term.asset.valuedItem 0..* MS
+* term.asset.valuedItem MS
   * ^short = "Limit or fixed amount"
 
-* term.asset.valuedItem.entityCodeableConcept 0..1
 * term.asset.valuedItem.entityCodeableConcept from SMIFAssetScopeVS (extensible)
   * ^short = "Type: budget limit / fixed amount / volume limit"
 
-* term.asset.valuedItem.quantity 0..1
+* term.asset.valuedItem.quantity
   * ^short = "Volume limit (number of cases)"
 
-* term.asset.valuedItem.unitPrice 0..1
+* term.asset.valuedItem.unitPrice
   * ^short = "Fixed amount per period (e.g. monthly payment)"
 
-* term.asset.valuedItem.net 0..1
+* term.asset.valuedItem.net
   * ^short = "Total budget limit for the funding article"
 
-* term.asset.valuedItem.effectiveTime 0..1
+* term.asset.valuedItem.effectiveTime
   * ^short = "Effective date for the amount"
 
-* term.asset.valuedItem.responsible 0..1
 * term.asset.valuedItem.responsible only Reference(UZCoreOrganization)
   * ^short = "Payer (Fund)"
 
-* term.asset.valuedItem.recipient 0..1
 * term.asset.valuedItem.recipient only Reference(UZCoreOrganization)
   * ^short = "Payee (healthcare or pharmacy organization)"
