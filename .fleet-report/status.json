@@ -1,1 +1,1 @@
-{"repo":"digital-health-integration","pr":177,"head_before":"4ce151ede63a5900cb4e1a915644053af127409e","fix_commits":["68f446f55e22b1dd53c140d967dd0ed547e38caa"],"build":{"ok":false,"sushi_errors":0,"qa_errors":null,"qa_warnings":null},"verdict":"not_ready","commented":false}
+{"repo":"digital-health-integration","pr":177,"head_before":"4ce151ede63a5900cb4e1a915644053af127409e","fix_commits":["68f446f55e22b1dd53c140d967dd0ed547e38caa"],"build":{"ok":true,"sushi_errors":0,"qa_errors":9,"qa_warnings":425},"verdict":"not_ready","commented":false}

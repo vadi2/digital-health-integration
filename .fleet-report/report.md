@@ -4,9 +4,9 @@ Adds the `AmbulanceEncounter` profile (on UZ Core Encounter) for an ambulance (E
 
 Note: I could not fetch the earlier review comments. The GitHub API and the PR page both returned 403 from this environment. So this is a full review of the current head, not a point-by-point check of Vadim's feedback.
 
-Build: SUSHI ran with 0 errors and 0 warnings. The IG Publisher completed validation and page generation. Its Jekyll step was killed for lack of memory twice, so no `qa.json` was produced. I ran Jekyll separately so the pages could be screenshotted. I also ran the standalone FHIR validator on the 7 new resources:
-- No profile errors.
-- The only errors are three "wrong display" errors on the Uzbek displays of HL7 `v3-ActCode#EMER`, `v3-ActPriority#EM` and `v3-ParticipationType#ATND`. Those displays come from UZ Core supplements (`actcode-cs`, `encounter-priority-cs`, `participationtype-cs`), which the standalone validator does not apply. They are most likely spurious, but CI should confirm this.
+Build: SUSHI 0 errors / 0 warnings. A full IG Publisher build of the PR head (68f446f) completed: QA has 9 errors, 425 warnings and 0 broken links. None of them involve anything this PR adds (AmbulanceEncounter, its examples, the NamingSystem or the Ambulance pages), so the PR introduces **0 new QA errors or warnings**. All are pre-existing elsewhere in the IG:
+- errors: `path-image-source` unknown code in the ImplementationGuide parameters (2); the `screening-risk-match` constraint in the screening QuestionnaireResponse examples and document Bundle (4); `covtp-0001-00015` invalid in `dmed-form-066-payment-type-cm` (1); the ICCC-3 version mismatch in `cancer-condition-example` (2).
+- warnings: mostly ConceptMap equivalence warnings in `cancer-registry-dictionary-icd10-to-dhp-icd10-cm`, plus SNOMED/LOINC observation-code warnings in other integrations' examples.
 
 ## Mechanical fixes applied
 
