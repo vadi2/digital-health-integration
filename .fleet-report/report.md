@@ -12,7 +12,7 @@ Extends the Form 096 (maternity medical record) and Form 097 (newborn developmen
 
 ## Build
 
-SUSHI: 0 errors, 0 warnings (before and after the fix). The IG Publisher completed validation, but no QA counts could be collected: in this container the publisher JVM plus Jekyll exceed the memory limit, so either the JVM ran out of heap or Jekyll was killed. Check the QA counts in CI.
+SUSHI: 0 errors, 0 warnings. IG Publisher QA (`output/qa.json`): 9 errors, 425 warnings, 8357 hints. Upstream main built the same way gives the same 9 errors and the same 423 error/warning messages from `qa-messages.py`, so this PR introduces no new QA errors or warnings. The existing errors are `path-image-source` IG parameters, the screening-risk-match examples, `dmed-form-066-payment-type-cm` and the iccc-3 version in `cancer-condition-example`. The Form 097 newborn-development bundle (42) and the Form 096 maternity bundle (2) already carry `SCT_OBSERVATION_CODE_FINDING` warnings on main.
 
 ## Mechanical fixes applied
 
@@ -32,3 +32,6 @@ SUSHI: 0 errors, 0 warnings (before and after the fix). The IG Publisher complet
 
 ![Form 097 mapping: died row](shot-2.png)
 *shot-2.png: Form 097 "died" row, now pointing to `Patient.deceased[x]`.*
+
+![Antepartum stillbirth bundle: document subject](shot-3.png)
+*shot-3.png: antepartum stillbirth example, the stillborn child as a Patient with a temporary MRT identifier and deceased date (the blocking point under Feedback).*
