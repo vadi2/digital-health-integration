@@ -1,3 +1,7 @@
+### Ishlab chiqilmoqda
+
+(Hozircha o'zgarishlar yo'q)
+
 ### Versiya 0.15.0
 
 #### Qo'shildi
