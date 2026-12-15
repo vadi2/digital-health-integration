@@ -46,6 +46,7 @@ Alias: $imposeProfile = http://hl7.org/fhir/StructureDefinition/structuredefinit
 Alias: $inventory-operation-reason-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventory-operation-reason-cs
 Alias: $inventory-operation-type-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventory-operation-type-cs
 Alias: $inventory-status-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventoryitem-inventory-status-cs
+Alias: $iso-21089-lifecycle = http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle
 Alias: $iso-3166 = urn:iso:std:iso:3166
 Alias: $iso3166-1-2 = http://hl7.org/fhir/ValueSet/iso3166-1-2
 Alias: $issue-severity = http://hl7.org/fhir/issue-severity
@@ -349,3 +350,10 @@ Alias: $sanitary-sample-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sa
 Alias: $sanitary-lab-accession-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession
 Alias: $sanitary-lab-result-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-result
 Alias: $sanitary-lab-report-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-report
+Alias: $workflow-statusReason = http://hl7.org/fhir/StructureDefinition/workflow-statusReason
+
+// Ambulance
+Alias: $ambulance-call-card-number = https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card
+Alias: $encounter-reason-use-ambulance-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-reason-use-ambulance-cs
+Alias: $encounter-subject-status-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-subject-status-cs
+Alias: $encounter-type-ambulance-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-ambulance-cs

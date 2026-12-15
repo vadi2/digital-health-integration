@@ -1860,7 +1860,7 @@ Usage: #inline
 
 
 // Newborn one: a panel (code chr-0035-00013) whose hasMember lists this child's facts.
-// The child has a PINFL, so the panel and every member have the child's Patient as subject.
+// The panel and every member have the child's Patient, identified by the PINFL, as subject.
 Instance: observation-096-newborn-one-birth-status
 InstanceOf: UZCoreObservation
 Usage: #inline
@@ -2415,7 +2415,7 @@ Usage: #inline
 * identifier.value = "RX-096-001"
 * status = #completed
 * intent = #order
-* medication.concept = $sct#387517004 "Acetaminophen"
+* medication.concept = $inn-medication-name-cs#005325 "paracetamol"
 * subject = Reference(urn:uuid:09600002-1111-2222-3333-444444444444)
 * encounter = Reference(urn:uuid:09600003-1111-2222-3333-444444444444)
 * authoredOn = "2026-08-16T14:00:00+05:00"
@@ -2430,7 +2430,7 @@ InstanceOf: MedicationAdministration
 Usage: #inline
 * language = #en
 * status = #completed
-* medication.concept = $sct#387517004 "Acetaminophen"
+* medication.concept = $inn-medication-name-cs#005325 "paracetamol"
 * subject = Reference(urn:uuid:09600002-1111-2222-3333-444444444444)
 * encounter = Reference(urn:uuid:09600003-1111-2222-3333-444444444444)
 * occurenceDateTime = "2026-08-16T14:15:00+05:00"

@@ -514,6 +514,24 @@ Usage: #definition
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-report"
 * uniqueId[=].preferred = true
 
+Instance: ambulance-call-card-number-system
+InstanceOf: NamingSystem
+Description: "Identifier system for ambulance call card numbers in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/ambulance-call-card-number-system"
+* name = "UzbekistanAmbulanceCallCardNumber"
+* status = #active
+* kind = #identifier
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* date = "2026-11-25"
+* description = "Call card number assigned to an emergency medical service (ambulance) call in the ambulance MIS. The number has three parts, as in `01.CM5742/26`: the region code before the dot, which is the region's vehicle registration code (for example `01` Tashkent, `30` Samarkand, `95` Republic of Karakalpakstan); a sequential number after the dot, which starts from `AA0000` and restarts every year; and the last two digits of the year after the slash (`26` for 2026). Because the region code and the year are part of the number, it is unique across Uzbekistan: send the whole number as `value`, exactly as the ambulance MIS issues it."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Encounter.identifier of the Ambulance Encounter"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card"
+* uniqueId[=].preferred = true
+
 Instance: dmed-treatment-course-identifier-system
 InstanceOf: NamingSystem
 Usage: #definition

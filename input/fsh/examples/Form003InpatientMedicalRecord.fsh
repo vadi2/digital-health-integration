@@ -749,7 +749,7 @@ InstanceOf: UZCoreMedicationRequest
 Usage: #inline
 * status = #completed
 * intent = #order
-* medication.concept = $sct#372670001 "Ceftriaxone"          // rows 93 / 111
+* medication.concept = $inn-medication-name-cs#008594 "ceftriaxone"          // rows 93 / 111
 * subject = Reference(urn:uuid:00300002-0000-0000-0000-000000000000)
 * encounter = Reference(urn:uuid:00300003-0000-0000-0000-000000000000)
 * authoredOn = "2026-02-08T11:00:00+05:00"                   // row 110
@@ -765,7 +765,7 @@ Instance: medicationadministration-003-001
 InstanceOf: MedicationAdministration
 Usage: #inline
 * status = #completed
-* medication.concept = $sct#372670001 "Ceftriaxone"
+* medication.concept = $inn-medication-name-cs#008594 "ceftriaxone"
 * subject = Reference(urn:uuid:00300002-0000-0000-0000-000000000000)
 * encounter = Reference(urn:uuid:00300003-0000-0000-0000-000000000000)
 * occurenceDateTime = "2026-02-08T12:00:00+05:00"            // R5 spelling; rows 96 / 117 / 120

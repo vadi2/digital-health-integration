@@ -53,6 +53,9 @@ No definition could be found for URL value 'https://dhp.uz/fhir/core/sid/pid/uz/
 # scoped to the maternity hospital's tax ID (same dynamic pattern as above)
 No definition could be found for URL value 'https://dhp.uz/fhir/core/sid/pid/uz/prn/201122349/%
 
+# Form 096 stillborn newborns carry the same temporary medical record number, scoped to the maternity hospital's tax ID
+No definition could be found for URL value 'https://dhp.uz/fhir/core/sid/pid/uz/prn/201234567/%
+
 # Screening: mimetypes value set is hosted externally and cannot be expanded by the publisher
 Binding http://hl7.org/fhir/ValueSet/mimetypes|5.0.0 could not be expanded
 
