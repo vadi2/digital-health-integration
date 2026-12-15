@@ -1,7 +1,7 @@
 Profile: DMEDMedication
 Parent: UZCoreMedication
 Id: dmed-medication
-Title: "DMED Medication Profile"
+Title: "DMED Medication"
 Description: "Medicinal products from the Pharmcommittee registry (medication_type = drug) transferred from DMED Sklad."
 * ^status = #active
 * ^experimental = true
