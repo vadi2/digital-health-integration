@@ -12,6 +12,7 @@
 - При уходе за больным членом семьи (`FMC`) диагноз относится к члену семьи, поэтому он больше не Condition пациента: код ICD-10 записывается в новый слайс `addresses[familyDiagnosis]`. `addresses` теперь нарезан по наличию `reference` и по `concept.coding.system`.
 - [Sick Leave Observation](StructureDefinition-sick-leave-observation.html) основан на UZ Core Observation и требует `subject`. В нём остались три компонента с читаемыми кодами: `urban-resident` (boolean, как `patient.isUrban`), `non-local` и `epidemiological-history`, теперь строкой. Коды компонентов `emdoc-0009-*`, а также система кодов и справочник городской принадлежности (`emdoc-0003-*`) удалены. Место происшествия, степень родства, нарушения режима, заключения, класс обращения и другие компоненты, которых нет в API, удалены вместе с их системами кодов и справочниками.
 - Дата рождения связанного лица - `RelatedPerson.birthDate`; расширение даты рождения удалено.
+- `patient` связанного лица принимает только UZ Core Patient.
 - `contributor` принимает только UZ Core Practitioner, а `custodian` - только UZ Core Organization.
 
 В CarePlan добавлены расширение [периода нетрудоспособности](StructureDefinition-care-for-incapacity-period.html), по одному на каждый период, и расширение [главного врача](StructureDefinition-care-for-head-practitioner.html), утверждающего листок. `meta.versionId`, `meta.lastUpdated` и `created` содержат `versionId`, `updatedAt` и `createdAt` из API.
