@@ -876,19 +876,18 @@ Usage: #inline
 Instance: careplan-003-sick-leave
 InstanceOf: SickLeaveCarePlan
 Usage: #inline
-* identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/sickleave"
-* identifier.value = "SL-2026-778812"
+* identifier[code].value = "SL-2026-778812"
 * status = #completed
 * intent = #plan
-* category = SickLeaveCategoryCS#mserv-0005-00001 "Sick Leave Certificate"
+* category = SickLeaveCategoryCS#SL "Sick Leave"
 * subject = Reference(urn:uuid:00300002-0000-0000-0000-000000000000)
 * created = "2026-02-08"
 * period.start = "2026-02-08"
 * period.end = "2026-02-20"
 * contributor = Reference(urn:uuid:00300011-0000-0000-0000-000000000000)
 * custodian = Reference(urn:uuid:00300004-0000-0000-0000-000000000000)
-* addresses[reason].concept = CarePlanReasonCS#emdoc-0001-0001 "disease"
-* extension[workflowStatus].valueCode = #completed
+* addresses[reason].concept = CarePlanReasonCS#DIS "Disease"
+* extension[workflowStatus].valueCode = #closed
 
 Instance: obs-003-same-condition-hospitalizations
 InstanceOf: UZCoreObservation

@@ -322,17 +322,17 @@
 
 Код раздела: [Form111 CodeSystem](CodeSystem-form111-cs.html) `chr-0034-00007`.
 
-Декретный отпуск - два [SickLeaveCarePlan](StructureDefinition-sick-leave-careplan.html) (дородовой и послеродовой) с причиной `emdoc-0001-0005` и номером листка в `identifier`; отдельных Observation и DocumentReference нет.
+Декретный отпуск - два [SickLeaveCarePlan](StructureDefinition-sick-leave-careplan.html) (дородовой и послеродовой) с причиной `MAT` и номером листка в `identifier`; отдельных Observation и DocumentReference нет.
 
 | UZ | RU | Путь FHIR | Код | Пример значения |
 |----|----|------------|------|---------------|
-| Homiladorlik bo'yicha ta'til boshlanish va tugash sanasi | Даты начала и окончания дородового отпуска | CarePlan.period | [SickLeaveCarePlan](StructureDefinition-sick-leave-careplan.html) `addresses` `emdoc-0001-0005` | 2026-03-18 - 2026-05-26 |
+| Homiladorlik bo'yicha ta'til boshlanish va tugash sanasi | Даты начала и окончания дородового отпуска | CarePlan.period | [SickLeaveCarePlan](StructureDefinition-sick-leave-careplan.html) `addresses` `MAT` | 2026-03-18 - 2026-05-26 |
 | Mehnatga layoqatsizlik varog'i raqami | Номер листка нетрудоспособности | CarePlan.identifier | `system` `https://dhp.uz/fhir/core/sid/doc/uz/sickleave` | MLV-2026-004512 |
 | Tug'ruq sanasi | Дата родов | Procedure.occurrenceDateTime | `code` [Birth Type](ValueSet-form111-birth-type-vs.html) по [ConceptMap вида родов](ConceptMap-dmed-form-111-birth-type-cm.html) | 2026-05-24, vaginal tug'ruq (`289259007`) |
 | Tug'ruq holati | Состояние родов | Observation.valueCodeableConcept | `code` Form111 General Observation Code `chr-0035-00015` "Вид родов (по сроку)"<br>`value` [Previous Delivery Term](ValueSet-form111-previous-delivery-term-vs.html) (SNOMED `21243004` "Term birth of newborn", `367494004` "Premature birth of newborn") по [ConceptMap срока родов](ConceptMap-dmed-form-111-child-birth-status-cm.html) | Muddatida tug'ruq (`21243004`) |
 | Muddatdan farq (kun) | Разница со сроком (дни) | Observation.component.valueQuantity | Form111 General Observation Code `chr-0035-00021` "Разница со сроком (дни)" | -3 kun |
 | Tug'ruq bo'lib o'tgan tug'ruqxona nomi | Название роддома | Organization.name | - | Toshkent shahar 2-son tug'ruqxonasi |
-| Tug'ruqdan keyingi ta'til muddati, boshlanish va tugash sanasi | Срок и даты послеродового отпуска | CarePlan.period | [SickLeaveCarePlan](StructureDefinition-sick-leave-careplan.html) `addresses` `emdoc-0001-0005` | 2026-05-27 - 2026-07-21 (56 kun) |
+| Tug'ruqdan keyingi ta'til muddati, boshlanish va tugash sanasi | Срок и даты послеродового отпуска | CarePlan.period | [SickLeaveCarePlan](StructureDefinition-sick-leave-careplan.html) `addresses` `MAT` | 2026-05-27 - 2026-07-21 (56 kun) |
 | Mehnatga layoqatsizlik varog'i raqami | Номер листка нетрудоспособности | CarePlan.identifier | `system` `https://dhp.uz/fhir/core/sid/doc/uz/sickleave` | MLV-2026-007788 |
 
 ---

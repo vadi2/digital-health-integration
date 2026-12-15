@@ -2440,37 +2440,35 @@ Instance: careplan-111-prenatal-leave
 InstanceOf: SickLeaveCarePlan
 Usage: #inline
 * language = #uz
-* identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/sickleave"
-* identifier.value = "MLV-2026-004512"                                 // Mehnatga layoqatsizlik varog'i raqami
+* identifier[code].value = "MLV-2026-004512"                                 // Mehnatga layoqatsizlik varog'i raqami
 * status = #completed
 * intent = #plan
-* category = SickLeaveCategoryCS#mserv-0005-00001
+* category = SickLeaveCategoryCS#SL
 * subject = Reference(urn:uuid:11100002-1111-2222-3333-444444444444)
 * created = "2026-03-18"
 * period.start = "2026-03-18"
 * period.end = "2026-05-26"
 * contributor = Reference(urn:uuid:11100007-1111-2222-3333-444444444444)
 * custodian = Reference(urn:uuid:11100004-1111-2222-3333-444444444444)
-* addresses[reason].concept = CarePlanReasonCS#emdoc-0001-0005
-* extension[workflowStatus].valueCode = #completed
+* addresses[reason].concept = CarePlanReasonCS#MAT
+* extension[workflowStatus].valueCode = #closed
 
 Instance: careplan-111-postpartum-leave
 InstanceOf: SickLeaveCarePlan
 Usage: #inline
 * language = #uz
-* identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/sickleave"
-* identifier.value = "MLV-2026-007788"                                 // Mehnatga layoqatsizlik varog'i raqami
+* identifier[code].value = "MLV-2026-007788"                                 // Mehnatga layoqatsizlik varog'i raqami
 * status = #completed
 * intent = #plan
-* category = SickLeaveCategoryCS#mserv-0005-00001
+* category = SickLeaveCategoryCS#SL
 * subject = Reference(urn:uuid:11100002-1111-2222-3333-444444444444)
 * created = "2026-05-27"
 * period.start = "2026-05-27"
 * period.end = "2026-07-21"
 * contributor = Reference(urn:uuid:11100007-1111-2222-3333-444444444444)
 * custodian = Reference(urn:uuid:11100004-1111-2222-3333-444444444444)
-* addresses[reason].concept = CarePlanReasonCS#emdoc-0001-0005
-* extension[workflowStatus].valueCode = #completed
+* addresses[reason].concept = CarePlanReasonCS#MAT
+* extension[workflowStatus].valueCode = #closed
 
 // form111-birth-type-vs
 Instance: procedure-111-delivery
