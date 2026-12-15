@@ -18,17 +18,149 @@
 
 [Sick Leave Observation](StructureDefinition-sick-leave-observation.html) фиксирует в `Observation.code` только систему и код и больше не требует точного display `On sick leave from work`. На страницах четырёх профилей листка нетрудоспособности теперь шаг за шагом показан JSON для отправки - от наименьшего валидного экземпляра до полного. На странице [Листок нетрудоспособности](sick-leave.html) появились поток данных, диаграммы жизненного цикла и временной шкалы, цветные бейджи статусов, соответствие ответа API и FHIR бок о бок, один листок в трёх версиях с diff, чеклист интегратора и ответственная команда.
 
+### Версия 0.15.0
+
 #### Добавлено
 
-[Форма 027, выписка из медицинской карты пациента](StructureDefinition-form-027-medical-record-extract-composition.html), профилирована как FHIR-документ: регистрационные и личные данные, адрес, направление и диагноз, клинические данные, лечение и рекомендации, последующие мероприятия и ответственные лица в 8 разделах Composition. К ней прилагаются пример документа (Bundle) и [страница пополевого сопоставления](form-027-mapping.html).
+[Ambulance Encounter](StructureDefinition-ambulance-encounter.html) на основе [UZ Core Encounter](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-encounter.html) фиксирует вызов скорой медицинской помощи: номер карты вызова, пациента, ответственную организацию СМП, участников, повод вызова, фактический период, диагнозы, исход и место направления пациента, а также место вызова, с [примером](Encounter-example-ambulance-call-encounter.html). Страница [Ambulance](ambulance.html) сопоставляет с ним поля карты вызова. Номер карты вызова использует новую систему идентификаторов [номеров карт вызова СМП](NamingSystem-ambulance-call-card-number-system.html) `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
 
-[Форма 003 - медицинская карта стационарного больного](StructureDefinition-form-003-inpatient-medical-record-composition.html) профилирована как FHIR-документ, охватывающий административные и личные сведения, поступление, осмотр при поступлении, первичный осмотр, план и результаты обследования, диагнозы, операции, листы назначений и процедур, температурный лист, течение болезни, исход лечения, временную нетрудоспособность, патологоанатомическое заключение и ответственных лиц в 20 разделах Composition. Для неё есть пример документа-Bundle и [страница пополевого сопоставления](form-003-mapping.html).
+[Procedure priority](ValueSet-procedure-priority-vs.html) - новый набор значений: он отмечает основную операцию кодом `1` (основное вмешательство), а сопутствующие - кодом `2` (сопутствующее вмешательство) таблицы HL7 v2 0418, с русскими и узбекскими названиями в [дополнении](CodeSystem-procedure-priority-cs.html). В [Surgical procedure](StructureDefinition-form-066-surgical-procedure.html) для него добавлен необязательный срез `category[priority]`, который заполняет маппинг [Формы 066](form-066-mapping.html).
 
-[Форма 044, медицинская справка для выезжающих за границу](StructureDefinition-form-044-travel-clearance-composition.html), описана как FHIR-документ: личные данные, перенесённые инфекционные заболевания, заключение комиссии о допуске к выезду со страной назначения и сроком командировки, место жительства и председатель и члены комиссии в 5 разделах Composition. В комплекте пример документа (Bundle) и [страница пополевого сопоставления](form-044-mapping.html).
+Добавлены [исходные коды оснований лечения DMED](CodeSystem-dmed-orders-service-request-basis-cs.html), их [набор значений](ValueSet-dmed-orders-service-request-basis-vs.html) и [ConceptMap](ConceptMap-dmed-orders-service-request-basis-to-dhp.html), который сопоставляет все 3411 оснований лечения DMED с эквивалентными кодами DHP.
+
+[Интеграция рецептов](prescription.html) описывает, как DMED передаёт в DHP электронные рецепты, отпуск и введение препаратов, с пятью профилями Prescription. ConceptMap переводят тип и статус рецепта DMED, МНН, лекарственную форму, путь введения, режим приёма, период кратности и причину отмены в коды UZ Core и международные коды. Публикуются только бесспорные соответствия, поэтому значение DMED без соответствия отклоняется, пока его не проверят. Введение ссылается на позицию склада поста DMED, из которой введён препарат: это одна партия с серией и сроком годности, её идентификатор - в новой системе идентификаторов [позиции склада курса лечения DMED](NamingSystem-dmed-treatment-item-identifier-system.html). Введение ссылается на Encounter приёма, в котором создан курс, и на CarePlan курса, если они есть в DHP, и всегда передаёт id курса и назначения курса в новых системах идентификаторов [курса лечения DMED](NamingSystem-dmed-treatment-course-identifier-system.html) и [назначения курса лечения DMED](NamingSystem-dmed-treatment-course-order-identifier-system.html). Рецепт так же может ссылаться на Encounter приёма, на котором он выписан. Отпуск передаёт GTIN и коды Асл белгиси отдельными идентификаторами, ключ выдачи - только ID DMED, а отказ в отпуске передаётся со статусом `declined` и причиной. Provenance подписи может ссылаться и на UZ Core DeviceRequest - для рецепта на внутриматочную систему.
+
+[Карта действующих веществ реестра Фармкомитета](ConceptMap-pharmcom-registry-substance-to-inn-cm.html) сопоставляет 1 426 из 1 802 [действующих веществ реестра](CodeSystem-pharmcom-registry-substance-cs.html) в препаратах с кодами МНН, включая соли и гидраты, с кодами МНН UZ Core для `Medication.ingredient`.
+
+[Карта кодов АТХ реестра Фармкомитета](ConceptMap-pharmcom-registry-atc-to-who-atc-cm.html) сопоставляет 76 [устаревших кодов АТХ реестра](CodeSystem-pharmcom-registry-atc-cs.html), которых нет в WHO ATC 2026, с текущими кодами WHO ATC.
+
+[Карта лекарственных форм реестра Фармкомитета](ConceptMap-pharmcom-registry-dose-form-to-medication-doseform-cm.html) сопоставляет 650 форм реестра с формами UZ Core.
+
+[Форма 066](form-066-mapping.html) получила исходные кодовые системы DMED и ConceptMap, которые сопоставляют форму медицинской помощи, срок доставки, тип койки, состояние при выписке, тип оплаты, социальный статус, категорию льготы и устойчивость к противотуберкулёзным препаратам с кодами, которые передаёт форма.
+
+#### Изменено
+
+[Blood Service Operations](CodeSystem-blood-component-processing-cs.html) дополнены кодом `bcproc-0001-00005` («Направление на фракционирование») для плазмы.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html) получил [пример направления на фракционирование](ServiceRequest-example-blood-plasma-fractionation-order.html) с единицей свежезамороженной плазмы и предприятием по фракционированию в качестве исполнителя.
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) приведены в соответствие со списком DHP, 188 кодов переименованы.
+
+Примеры EpisodeOfCare диспансерного учёта и страницы [Форма 027](form-027-mapping.html), [Наркология](narcology.html), [Психиатрия](psychiatry.html) и [Гепатит](hepatitis.html) используют тип Core `chr-0130-0001` («Диспансерное наблюдение») вместо `mserv-0001-00004` («Лечебные услуги») или `mserv-0001-00001` («Профилактические услуги»).
+
+[Причины отвода доноров](CodeSystem-donor-deferral-reason-cs.html) дополнены кодом `donrsn-0001-00042` («Отказ в приёмке пробирки»).
+
+[Форма 003](form-003-mapping.html), [Форма 011](form-011-mapping.html) и [Форма 096](form-096-mapping.html) в примерах кодируют лекарственные средства кодами INN вместо кодов веществ SNOMED CT, как теперь рекомендует UZ Core MedicationRequest.
+
+[Форма 096](form-096-mapping.html) и [Форма 097](form-097-mapping.html) теперь отправляются со статусом `final` после закрытия записи и `amended` при последующих редакциях, а не `preliminary` во время пребывания в стационаре. Форма 097 отправляется, когда у живорождённого ребёнка появился ПИНФЛ или он умер, а для мертворождённого - сразу после родов. Ребёнок без ПИНФЛ идентифицируется по идентификатору `MRT` (Temporary Medical Record Number). Обе формы также получили коды для интеграции с DMED: новые предлежания плода, десять анализов LOINC при поступлении, коды для полей, которые передавались без кода, и роль диагноза `discharge` («Диагноз при выписке»).
+
+#### Несовместимые изменения
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) выводят из употребления 48 кодов, которых нет в списке DHP, поэтому в новых данных их использовать нельзя.
+
+[Форма 003](form-003-mapping.html) и [Форма 027](form-027-mapping.html) теперь передают в системе `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` идентификатор госпитализации, присвоенный информационной системой, а не номер стационарной карты, который остаётся в тексте раздела Формы 003. Формы 066, 066-1, 096 и 097 уже передают его.
+
+[Форма 096](form-096-mapping.html) идентифицирует Patient каждого новорождённого так же, как форма 097: по ПИНФЛ вместо номера медкарты DMED, а мертворождённого или умершего до получения ПИНФЛ - по идентификатору `MRT` (Temporary Medical Record Number). Форма отправляется, когда у каждого живорождённого есть ПИНФЛ. У каждого новорождённого есть панель Observation `chr-0035-00013` («Ребёнок родился живым/мёртвым») на Patient ребёнка, в `hasMember` которой перечислены наблюдения ребёнка, например порядок рождения, пол и вид родов. Профилактика гонобленнореи теперь одно из этих наблюдений вместо Procedure. Опросники `form-096-history` и `form-096-current-pregnancy` удалены, и разделы анамнеза и текущей беременности принимают Observation вместо QuestionnaireResponse. Начало родовой деятельности (LOINC `56866-7` Onset of painful contractions) передаётся датой, а не текстом, а смерть матери - исходом госпитализации `exp` (Expired) вместо `Patient.deceased[x]`.
+
+#### Документация
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html): обоснование досрочного снятия отвода записывается в расширение флага [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html), а [пример Provenance](Provenance-example-blood-donor-deferral-lifted-provenance.html) теперь является UZ Core Provenance с `activity` `amend`, поскольку UZ Core 0.15.0 допускает Flag в `target` Provenance.
+
+В меню Documents формы названы по их заголовку, например Form 096 Maternity Medical Record вместо Form 096 Mapping.
+
+Интеграции в меню Integrations перечислены в алфавитном порядке.
+
+Страница [Orders](orders.html) переписана в формате остальных страниц интеграций: схема ресурсов и по одной таблице соответствия на каждый ресурс - направление, каждый этап согласования, льготу и выписной эпикриз. Пример льготы теперь - социально-экономическое наблюдение UZ Core, как и описано на странице.
+
+### Версия 0.14.0
+
+#### Добавлено
+
+[Blood InventoryReport](StructureDefinition-blood-inventoryreport.html) передаёт запасы крови по месту хранения, группе крови и виду продукта как [снимок остатков](InventoryReport-example-blood-inventory-snapshot.html) или [утилизацию](InventoryReport-example-blood-inventory-disposal.html), и страница [Blood Service](blood-service.html#stock) использует его для учёта запасов. Категория каждой позиции берётся из набора значений SNOMED CT [группы крови и резус-фактора](ValueSet-blood-group-rh-vs.html) с узбекскими и русскими [переводами](CodeSystem-blood-group-rh-snomed-cs.html), а продукт - из набора видов продуктов крови UZ Core.
+
+[Dispensary Condition](StructureDefinition-dispensary-condition.html) фиксирует диагноз, по которому пациент взят на диспансерный учёт. Значение DMED `disease_nature` передаётся в расширении HL7 `condition-diseaseCourse` для острого и подострого заболевания или в новом расширении [Dispensary Disease Episodicity](StructureDefinition-dispensary-disease-episodicity.html) для впервые выявленного в жизни или в текущем году, кодами SNOMED CT, кроме локального `chr-0128-0005` для текущего года. [ConceptMap DMED](ConceptMap-dmed-dispensary-disease-nature-to-dhp.html) даёт код для каждого значения DMED. Примеры показывают [острый инфаркт миокарда](Condition-example-dispensary-condition.html) с его [диспансерным EpisodeOfCare](EpisodeOfCare-example-dispensary-episode-of-care.html) и [гипертензию, впервые выявленную в текущем году](Condition-example-dispensary-condition-first-this-year.html).
+
+Кодовые системы токенов DMED и [ConceptMap](form-003-mapping.html) для Формы 003 сопоставляют значения титульного листа (способ транспортировки, результат лечения, трудоспособность, причину госпитализации и обследование при поступлении) с кодами, которые передаёт документ, а группа крови, резус-фактор и тип диагноза переиспользуют карты Форм 111 и 027.
+
+Кодовые системы токенов DMED и [ConceptMap](form-027-mapping.html) для Формы 027 сопоставляют тип диагноза, а также вид, цель и статус госпитализации. Кодовые системы [Hospitalization purpose](CodeSystem-hospitalization-purpose-cs.html) и [Hospitalization referral order parameter](CodeSystem-hospitalization-referral-order-parameter-cs.html) кодируют цели направления, которых нет в core `encounter-type-cs`, и условия лечения, а второй [пример](Bundle-example-form-027-emergency-admission.html) показывает экстренную госпитализацию без направления.
+
+#### Изменено
+
+[Blood Service Operations](CodeSystem-blood-component-processing-cs.html) (ранее Blood component processing operations): добавлен код контроля качества продукта крови.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html): добавлены примеры контроля качества продукта крови в статусах active, completed и revoked и пример роли экспедитора PractitionerRole.
+
+[Surgical procedure](StructureDefinition-form-066-surgical-procedure.html) (ранее Form 066 Surgical Procedure) больше не относится только к форме 066 и профилирует также операции в [форме 003](form-003-mapping.html). Идентификатор и канонический URL профиля не изменились.
+
+Разделы [Формы 003](StructureDefinition-form-003-inpatient-medical-record-composition.html) и роли заключительного диагноза необязательны, поэтому документ передаёт только имеющиеся данные, как в новом [неполном примере](Bundle-example-form-003-partial-inpatient-medical-record.html). Заключение после смерти кодируется LOINC `47046-8` "Summary of death note" вместо кода протокола вскрытия, время от начала заболевания до госпитализации исключено из текущей интеграции DMED, а годовое число госпитализаций включает текущую. Encounter.identifier сохраняет номер стационарной карты в medical-record-number; номер также остаётся в тексте раздела. Encounter.length передаёт число койко-дней с округлением вверх. Рост, вес и температура без даты измерения передаются в тексте раздела, а метод анестезии - примечанием к операции, поэтому кодовая система и набор значений метода анестезии удалены. Раздел административной информации может также ссылаться на Coverage для вида оплаты, а результаты обследования при поступлении берутся из набора значений [Positive / Negative Result](ValueSet-positive-negative-result-vs.html).
+
+Ресурсы [скрининга рака шейки матки и молочной железы](cervical-breast-cancer-screening.html) указывают программу в системе [программы здравоохранения](https://dhp.uz/fhir/core/ru/NamingSystem-uzb-health-program.html) UZ Core, поэтому система имён типа программы скрининга этого руководства удалена. URI системы `https://dhp.uz/fhir/core/sid/prg/uz/program` и значения не изменились.
+
+Руководство зависит от [UZ Core 0.14.0](https://dhp.uz/fhir/core/changelog.html).
+
+Страницы руководства оформлены в стиле [документации DHP для разработчиков](https://docs.dhp.uz/ru/): шрифты Onest и JetBrains Mono, зелёные цвета и логотип DHP, обновлённые шапка, меню, таблицы, примечания и блоки кода с кнопкой копирования. Меню темы в шапке переключает светлую, тёмную тему или тему как в системе.
+
+[Форма 027](StructureDefinition-form-027-medical-record-extract-composition.html) использует `emdoc-0010-0106` для выписок и из амбулаторной, и из стационарной карты, а различает их `Encounter.class` (`AMB` или `IMP`). Фиксированный `type` больше не содержит прежнее название "Extract from inpatient medical record". Пункт 1 - это Med ID пациента, амбулаторный приём идентифицируется в новой системе [номера случая](NamingSystem-medical-case-number-system.html) вместо системы номера медицинской карты, а фоновые и конкурирующие заболевания передаются вместе с тремя печатаемыми ролями. Направление на госпитализацию передаёт присвоенный номер стационарной карты при его наличии, принимающую больницу и отделение в `performer` и условия лечения как параметр заказа.
+
+#### Документация
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html): описано досрочное снятие отвода - флаг переводится в `inactive`, а Provenance записывает, кто снял отвод и почему ([пример](Provenance-example-blood-donor-deferral-lifted-provenance.html)).
+
+### Версия 0.13.1
+
+#### Добавлено
+
+[Orders](orders.html): добавлены профили направлений и задач согласования, терминология, основания государственного финансирования и критерии SBDL, правовые основания оплаты, примеры госпитализации и разделов выписного документа. Функциональность PR UZ Core #402 перенесена в Integrations; документация доступна на английском, русском и узбекском.
+
+### Версия 0.13.0
+
+#### Добавлено
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html) на основе [UZ Core Flag](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-flag.html) фиксирует, может ли донор сдавать кровь или он временно или постоянно отведён; есть примеры [допуска](Flag-example-blood-donor-eligible.html), [временного](Flag-example-blood-donor-temporary-deferral.html) и [постоянного](Flag-example-blood-donor-permanent-deferral.html) отвода. У отвода расширение `workflow-reason` содержит причину из локальной кодовой системы [причин отвода](CodeSystem-donor-deferral-reason-cs.html) ([ValueSet](ValueSet-donor-deferral-reason-vs.html)).
+
+[Blood Service Registration Observation](StructureDefinition-blood-service-registration-observation.html) на основе UZ Core Observation фиксирует регистрацию человека в службе крови как донора или реципиента. Оно содержит регистрационный номер, пациента, дату и время, Encounter и исполнителя. Срезы компонентов передают категорию донора, оплату и вид донации для донора и диагноз по МКБ-10 для реципиента; регистрация реципиента не может содержать компоненты донора. Примеры охватывают кадрового донора, резервного донора и реципиента, с Encounter регистрации и регистратором Practitioner для реципиента.
+
+Сопутствующая терминология: кодовая система [типов наблюдений службы крови](CodeSystem-blood-service-observation-type-cs.html) для типов регистрации ([ValueSet](ValueSet-blood-service-registration-type-vs.html)) и кодов компонентов, набор значений [категории донора](ValueSet-donor-category-vs.html) (SNOMED CT `275561000` для кадрового донора, локальный [код](CodeSystem-donor-category-cs.html) для резервного), локальная кодовая система [оплаты донации](CodeSystem-donation-compensation-cs.html) ([ValueSet](ValueSet-donation-compensation-vs.html)), набор значений SNOMED CT [вид донации](ValueSet-donation-type-vs.html), а также [переводы](CodeSystem-blood-service-snomed-translations-cs.html) кодов SNOMED CT на узбекский и русский. Регистрационный номер использует новую систему идентификаторов [номера регистрации в службе крови](NamingSystem-blood-registration-number-system.html) `https://dhp.uz/fhir/core/sid/doc/uz/blood-registration`.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html) оформляет отдельные исследования, панели и операции переработки; добавлены фиксированные системы номеров назначения и донации, subject Patient или Location, BloodLabCodesVS и BloodComponentProcessingCS, коды SNOMED CT для переработки и 15 примеров.
+
+[Blood Transfusion Assessment Observation](StructureDefinition-blood-transfusion-assessment-observation.html) фиксирует пробы на совместимость по ABO, по Rh-Hr и биологическую пробу между реципиентом и одной единицей крови с результатами в SNOMED CT, а [Blood Recipient History Observation](StructureDefinition-blood-recipient-history-observation.html) - трансфузионный и акушерский анамнез реципиента, на который она опирается.
+
+[Анкета донора](forms.html#donor-questionnaire) содержит 35 вопросов на узбекском, русском и английском языках, [заполненный пример ответа](QuestionnaireResponse-example-donor-questionnaire-response.html) с пациентом и [шаг на странице Blood Service](blood-service.html#interviewing) о том, какие ответы могут привести к отводу. Используется кодовая система причин отвода из спецификации службы крови. Контекст программы группирует анкету на странице опросников.
+
+[Поиск](search.html), который открывается из нового поля в шапке страницы, находит ресурсы по заголовку, имени, URL или описанию, а также коды, термины и сопоставления в системах кодов, наборах значений и ConceptMap на английском, русском и узбекском языках. Результаты можно отфильтровать по типу ресурса.
+
+Страница [Blood Service](blood-service.html) описывает работу службы крови, от регистрации и обследования донора до забора, компонентов, запасов, поставки и трансфузии, через профили UZ Core и [Blood Service Registration Observation](StructureDefinition-blood-service-registration-observation.html). Она описывает объём и гематокрит компонента, осложнения донации и трансфузии, отчёты об остатках, групповые запросы на поставку и выдачу единиц реципиентам.
+
+[Форма 003 - медицинская карта стационарного больного](StructureDefinition-form-003-inpatient-medical-record-composition.html) профилирована как FHIR-документ, охватывающий административные и личные сведения, поступление, осмотр при поступлении, первичный осмотр, план и результаты обследования, диагнозы, операции, листы назначений и процедур, температурный лист, течение болезни, исход лечения, временную нетрудоспособность, патологоанатомическое заключение и ответственных лиц в 20 разделах Composition. Для неё есть пример документа-Bundle и [страница пополевого сопоставления](form-003-mapping.html). Сопутствующая терминология: локальные кодовые системы метода анестезии, [обстоятельств смерти](CodeSystem-death-context-cs.html), [больничной диеты](CodeSystem-hospital-diet-type-cs.html), [способа транспортировки пациента](CodeSystem-patient-transport-mobility-cs.html) и [трудоспособности](CodeSystem-work-capacity-status-cs.html), каждая со своим набором значений, а также коды [наблюдений](CodeSystem-form-003-observation-code-cs.html) и [разделов](CodeSystem-form-003-section-cs.html) Формы 003.
+
+[Форма 027, выписка из медицинской карты пациента](StructureDefinition-form-027-medical-record-extract-composition.html), профилирована как FHIR-документ: регистрационные и личные данные, адрес, направление и диагноз, клинические данные, лечение и рекомендации, последующие мероприятия и ответственные лица в 8 разделах Composition. К ней прилагаются пример документа (Bundle) и [страница пополевого сопоставления](form-027-mapping.html). В кодовую систему [категорий документов](CodeSystem-document-category-cs.html) добавлен код `form-027`.
+
+[Форма 044, медицинская справка для выезжающих за границу](StructureDefinition-form-044-travel-clearance-composition.html), описана как FHIR-документ: личные данные, перенесённые инфекционные заболевания, заключение комиссии о допуске к выезду со страной назначения и сроком командировки, место жительства и председатель и члены комиссии в 5 разделах Composition. В комплекте пример документа (Bundle) и [страница пополевого сопоставления](form-044-mapping.html). Номер справки использует новую систему идентификаторов [номера медицинской справки](NamingSystem-medical-certificate-number-system.html) `https://dhp.uz/fhir/core/sid/doc/uz/medical-certificate-number`, в кодовую систему [категорий документов](CodeSystem-document-category-cs.html) добавлен код `form-044`, а локальные [коды наблюдений Формы 044](CodeSystem-form-044-observation-code-cs.html) описывают заключение о допуске к выезду и срок командировки.
 
 #### Изменено
 
 Composition для [Форма 011](StructureDefinition-form-011-hemodialysis-composition.html), [Форма 066](StructureDefinition-form-066-hospital-discharge-composition.html), [Форма 066-1](StructureDefinition-form-066-1-psychiatric-discharge-composition.html) и [Форма 130](StructureDefinition-form-130-laboratory-test-results-composition.html) больше не фиксируют `status` как `final`, поэтому документ может проходить [жизненный цикл](document-statuses.html) через `preliminary`, `amended` и `entered-in-error`.
+
+JSON-копия ресурса на каждом языке теперь сохраняет остальные языки в расширениях `translation`, как в пакете; раньше в JSON по ссылкам с английских, русских и узбекских страниц они удалялись.
+
+Записи CarePlan в Composition [Форма 111](StructureDefinition-form-111-pregnant-woman-individual-card-composition.html) ссылаются на UZ Core CarePlan, а не на любой CarePlan.
+
+Кодировки ICHI в примере Формы 066 указывают версию ICHI `2026.9.17`, а кодировка ICCC-3 в примере [Cancer Condition](StructureDefinition-cancer-condition.html) - версию `0.13.0`, как требует UZ Core 0.13.0.
+
+На каждой странице Questionnaire ссылка, которая открывала форму в NLM form viewer, теперь открывает её на странице [вопросников](forms.html), и страницы гепатита, скрининга рака шейки матки и молочной железы и Формы 096 ссылаются на вопросники туда же. Примеры ответов на вопросники риска скрининга ссылаются на вопросники без версии.
+
+Набор значений [характеристик околоплодных вод](ValueSet-amniotic-fluid-characteristic-vs.html) и дополнение SNOMED CT Формы 096 используют актуальное отображение `Amniotic fluid clear` для `168090003`.
+
+Руководство зависит от [UZ Core 0.13.0](https://dhp.uz/fhir/core/changelog.html). [Narcology and Psychiatry Flag](StructureDefinition-narcology-psychiatry-flag.html) основан на [UZ Core Flag](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-flag.html), а [Sick Leave CarePlan](StructureDefinition-sick-leave-careplan.html) - на [UZ Core CarePlan](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-careplan.html). Локальные `flag-status-cs` и `flag-status-vs` удалены: статус флага использует набор значений UZ Core [Flag status](https://dhp.uz/fhir/core/ru/ValueSet-flag-status-vs.html) с теми же кодами HL7.
+
+#### Документация
+
+Каждая страница сопоставления формы ссылается на свой том [обзора форм](forms-overview.html) и даёт ссылку на профиль только при первом упоминании. Заголовки таблиц на странице [гепатита](hepatitis.html) совпадают с другими страницами интеграций.
+
+[Обзор форм](forms-overview.html) и страницы его 11 томов вместе с диаграммами доступны на русском и узбекском языках.
+
+Страницы сопоставления [Формы 066](form-066-mapping.html) и [Формы 097](form-097-mapping.html) относят номер медицинской карты к Encounter.identifier с системой `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number`, как в примерах, а не к Composition.identifier.
 
 ### Версия 0.12.1
 
@@ -43,10 +175,6 @@ Composition для [Форма 011](StructureDefinition-form-011-hemodialysis-co
 Системы кодов и наборы значений оценки компонентов Апгар, базового цвета кожи новорождённого и места ухода за новорождённым (`apgar-component-score-cs`, `newborn-skin-color-basic-cs`, `newborn-care-location-cs` и их наборы значений `-vs`) удалены. Ни один профиль к ним не привязан: форма 097 кодирует оценку по Апгар кодом LOINC, а цвет кожи - из [Newborn Skin Color Detailed](ValueSet-newborn-skin-color-detailed-vs.html).
 
 Записи регистрационного раздела [формы 111](StructureDefinition-form-111-pregnant-woman-individual-card-composition.html) также могут быть [UZ Core Socioeconomic Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-socioeconomic-observation.html). В [Previous Pregnancy Outcome](ValueSet-form111-previous-pregnancy-outcome-vs.html) добавлен выкидыш (SNOMED CT `17369002`). [Сопоставление формы 111](form-111-mapping.html) описывает жизненный цикл Composition.status: `preliminary`, пока карта открыта, `final` после её закрытия, `amended` для последующих исправлений и `entered-in-error`, если карта отозвана как ошибочная. [Номер индивидуальной карты беременной](NamingSystem-antenatal-card-number-system.html) передаётся в EpisodeOfCare.identifier, а не в Encounter.identifier.
-
-#### Документация
-
-[Обзор форм](forms-overview.html) и страницы его 11 томов вместе с диаграммами доступны на русском и узбекском языках.
 
 ### Версия 0.12.0
 
@@ -120,7 +248,7 @@ Composition для [Форма 011](StructureDefinition-form-011-hemodialysis-co
 
 Скрининговые опросники теперь содержат `Questionnaire.code` в SNOMED CT - тот же концепт, что и в идентификаторе типа программы: [предтестовая вероятность ИБС](Questionnaire-IhdPretestQuestionnaire.html), [фертильность](Questionnaire-FertilityQuestionnaire.html), [гельминтозы](Questionnaire-HelminthScreeningQuestionnaire.html), [риск сердечно-сосудистых заболеваний](Questionnaire-CVDRiskScreeningQuestionnaire.html), [сахарный диабет](Questionnaire-DiabetesScreeningQuestionnaire.html), [рак молочной железы](Questionnaire-BreastCancerScreeningQuestionnaire.html), [онкогематология](Questionnaire-OncohematologyScreeningQuestionnaire.html) и [рак шейки матки](Questionnaire-CervicalCancerScreeningQuestionnaire.html). Ранее они содержали код из `screening-code-cs` UZ Core, который UZ Core 0.11.0 удаляет в пользу SNOMED CT. [Цереброваскулярный](Questionnaire-CerebrovascularScreeningQuestionnaire.html) опросник сохраняет `screening-code-cs#mserv-0007-00003`, так как подходящего концепта SNOMED CT для него нет.
 
-Для идентификатора [типа скрининговой программы](NamingSystem-screening-program-type-identifier-system.html) помимо кодов SNOMED CT и `mserv-0007-00003` теперь описано третье значение - `breast-cervical-unspecified`. Его записывает система скрининга ВПЧ на ресурс, созданный в рамках скрининга рака молочной железы и шейки матки, но который нельзя отнести ни к одной из программ: Condition, чей код МКБ-10 не входит ни в один из списков программ или входит в оба, и направление в филиал РСНПМЦОиР или РСНПМЦЗМиР. Такой ресурс содержит ровно один идентификатор типа программы.
+Для идентификатора [типа скрининговой программы](https://dhp.uz/fhir/core/ru/NamingSystem-uzb-health-program.html) помимо кодов SNOMED CT и `mserv-0007-00003` теперь описано третье значение - `breast-cervical-unspecified`. Его записывает система скрининга ВПЧ на ресурс, созданный в рамках скрининга рака молочной железы и шейки матки, но который нельзя отнести ни к одной из программ: Condition, чей код МКБ-10 не входит ни в один из списков программ или входит в оба, и направление в филиал РСНПМЦОиР или РСНПМЦЗМиР. Такой ресурс содержит ровно один идентификатор типа программы.
 
 #### Документация
 
@@ -164,7 +292,7 @@ Composition для [Форма 011](StructureDefinition-form-011-hemodialysis-co
 |---|---|---|
 | [Запись Скрининга](NamingSystem-screening-identifier-system.html) | `https://dhp.uz/fhir/core/sid/uz/screening` | `https://dhp.uz/fhir/core/sid/doc/uz/screening` |
 | [Случай общественного здравоохранения](NamingSystem-ScreeningPublicHealthCaseNamingSystem.html) | `https://dhp.uz/fhir/core/sid/org/uz/screening` | `https://dhp.uz/fhir/core/sid/doc/uz/screening-case` |
-| [Тип программы скрининга](NamingSystem-screening-program-type-identifier-system.html) | `https://dhp.uz/fhir/core/sid/uz/screening-program-type` | `https://dhp.uz/fhir/core/sid/prg/uz/program` |
+| [Тип программы скрининга](https://dhp.uz/fhir/core/ru/NamingSystem-uzb-health-program.html) | `https://dhp.uz/fhir/core/sid/uz/screening-program-type` | `https://dhp.uz/fhir/core/sid/prg/uz/program` |
 
 Система имён для ПИНФЛ Узбекистана удалена. ПИНФЛ - это национальный идентификатор, который UZ Core уже определяет как `https://dhp.uz/fhir/core/sid/pid/uz/ni`; передавайте его в этой системе вместо `https://dhp.uz/fhir/core/sid/uz/pinfl`.
 
@@ -180,7 +308,7 @@ Composition для [Форма 011](StructureDefinition-form-011-hemodialysis-co
 
 Терминология ответов для них включает ответы цереброваскулярного опросника об [артериальном давлении](CodeSystem-cerebrovascular-blood-pressure-status-cs.html), [холестерине](CodeSystem-cerebrovascular-cholesterol-status-cs.html), [сахарном диабете](CodeSystem-cerebrovascular-diabetes-status-cs.html), [заболеваниях сердца](CodeSystem-cerebrovascular-heart-condition-cs.html), [семейном анамнезе](CodeSystem-cerebrovascular-family-history-cs.html), [курении](CodeSystem-cerebrovascular-smoking-status-cs.html), [алкоголе и стрессе](CodeSystem-cerebrovascular-alcohol-stress-level-cs.html) и [физической активности](CodeSystem-cerebrovascular-physical-activity-cs.html), [тип боли в груди при ИБС](CodeSystem-ihd-chest-pain-type-cs.html), а также наборы значений ответов о [сахарном диабете](ValueSet-screening-diabetes-vs.html), [употреблении табака](ValueSet-cvd-tobacco-use-vs.html), [раке шейки матки](ValueSet-cervical-cancer-screening-questionnaire-vs.html) и [фертильности](ValueSet-fertility-questionnaire-vs.html); последние три кодируются в SNOMED CT с узбекскими обозначениями.
 
-Ресурсы, относящиеся к одной скрининговой программе, теперь несут идентификатор из новой системы имён [типа скрининговой программы](NamingSystem-screening-program-type-identifier-system.html) со значением кода программы в SNOMED CT. Его записывают и DMed, и система скрининга ВПЧ на клинических и рабочих ресурсах, но не на Patient, Practitioner и PractitionerRole.
+Ресурсы, относящиеся к одной скрининговой программе, теперь несут идентификатор из новой системы имён [типа скрининговой программы](https://dhp.uz/fhir/core/ru/NamingSystem-uzb-health-program.html) со значением кода программы в SNOMED CT. Его записывают и DMed, и система скрининга ВПЧ на клинических и рабочих ресурсах, но не на Patient, Practitioner и PractitionerRole.
 
 Патоморфологическое заключение получило локальные коды на то, чего нет в SNOMED CT: подтипы [морфологии при гистологии шейки матки](CodeSystem-screening-cervical-histology-morphology-cs.html), типы материала при [биопсии шейки матки](CodeSystem-screening-cervical-material-type-cs.html) и [цитологии молочной железы](CodeSystem-screening-breast-cytology-material-type-cs.html), а также [типы хирургических вмешательств на молочной железе](CodeSystem-screening-breast-surgical-procedure-type-cs.html). [Гистологический тип опухоли молочной железы](ValueSet-screening-breast-histologic-type-vs.html) пополнился восемью подтипами.
 
@@ -218,7 +346,7 @@ Composition для [Форма 011](StructureDefinition-form-011-hemodialysis-co
 
 ##### Наркология
 
-Теперь охвачен [наркологический регистр](narcology.html). [Narcology EpisodeOfCare](StructureDefinition-narcology-episode-of-care.html) - это регистрация пациента, несущая группу динамического наблюдения, в которую он помещён, [Narcology Observation](StructureDefinition-narcology-observation.html) - решение врачебно-консультативной комиссии, а [Narcology and Psychiatry Flag](StructureDefinition-narcology-psychiatry-flag.html) - сведения регистра, которые медицинский работник должен знать до начала лечения пациента, такие как социальная опасность или принудительное лечение. Группы наблюдения кодируются [группами типов эпизода](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html), а флаги - кодами [флагов регистра](ValueSet-narcology-psychiatry-registry-flag-vs.html) и [статусов флага](ValueSet-flag-status-vs.html); каждая из этих систем сопоставлена с SNOMED CT: [группы типов](ConceptMap-narcology-psychiatry-episode-of-care-type-group-to-snomed.html), [флаги регистра](ConceptMap-narcology-psychiatry-registry-flag-to-snomed.html) и [типы ресурсов](ConceptMap-type-resource-to-snomed.html).
+Теперь охвачен [наркологический регистр](narcology.html). [Narcology EpisodeOfCare](StructureDefinition-narcology-episode-of-care.html) - это регистрация пациента, несущая группу динамического наблюдения, в которую он помещён, [Narcology Observation](StructureDefinition-narcology-observation.html) - решение врачебно-консультативной комиссии, а [Narcology and Psychiatry Flag](StructureDefinition-narcology-psychiatry-flag.html) - сведения регистра, которые медицинский работник должен знать до начала лечения пациента, такие как социальная опасность или принудительное лечение. Группы наблюдения кодируются [группами типов эпизода](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html), а флаги - кодами [флагов регистра](ValueSet-narcology-psychiatry-registry-flag-vs.html) и [статусов флага](https://dhp.uz/fhir/core/ru/ValueSet-flag-status-vs.html); каждая из этих систем сопоставлена с SNOMED CT: [группы типов](ConceptMap-narcology-psychiatry-episode-of-care-type-group-to-snomed.html), [флаги регистра](ConceptMap-narcology-psychiatry-registry-flag-to-snomed.html) и [типы ресурсов](ConceptMap-type-resource-to-snomed.html).
 
 ##### Психиатрия
 

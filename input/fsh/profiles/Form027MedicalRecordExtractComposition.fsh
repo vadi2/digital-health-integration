@@ -10,7 +10,7 @@ Description: "Composition profile for Form 027 (Tibbiy muassasadagi bemorning ti
 
 * status ^short = "Document status: final once the extract is signed, amended for later corrections"
 
-* type = $composition-type-cs#emdoc-0010-0106 "Extract from inpatient medical record"
+* type = $composition-type-cs#emdoc-0010-0106
 * type ^short = "Form 027 document type (extract from medical record); LOINC 34133-9 \"Summary of episode note\" may be sent as an additional coding"
 
 * category 1..*
@@ -27,7 +27,7 @@ Description: "Composition profile for Form 027 (Tibbiy muassasadagi bemorning ti
 
 * encounter 1..1
 * encounter only Reference(UZCoreEncounter)
-* encounter ^short = "Outpatient visit or inpatient stay the extract summarises"
+* encounter ^short = "Outpatient visit or inpatient stay the extract summarises (for an outpatient visit, identified by the DMED medical case number)"
 
 * date ^short = "Date the document was generated"
 
@@ -86,10 +86,11 @@ Description: "Composition profile for Form 027 (Tibbiy muassasadagi bemorning ti
 * section[referralAndDiagnosis].title ^short = "4. Referral and diagnosis"
 * section[referralAndDiagnosis].code 1..1
 * section[referralAndDiagnosis].code = $loinc#42349-1 "Reason for referral (narrative)"
-* section[referralAndDiagnosis].code ^short = "Referring institution, main diagnosis, complication, concomitant disease"
+* section[referralAndDiagnosis].code ^short = "Main diagnosis, complication, concomitant, background and competing diseases"
+* section[referralAndDiagnosis].code ^comment = "The institution of items 16-17 is the hospital the patient is referred to, sent as ServiceRequest.performer in the next steps section."
 * section[referralAndDiagnosis].entry 1..*
 * section[referralAndDiagnosis].entry only Reference(UZCoreEncounter)
-* section[referralAndDiagnosis].entry ^short = "Visit or stay carrying the referring institution"
+* section[referralAndDiagnosis].entry ^short = "Visit or stay the diagnoses were made in"
 
 * section[referralAndDiagnosis].section ^slicing.discriminator.type = #value
 * section[referralAndDiagnosis].section ^slicing.discriminator.path = "code"
@@ -97,7 +98,9 @@ Description: "Composition profile for Form 027 (Tibbiy muassasadagi bemorning ti
 * section[referralAndDiagnosis].section contains
     main 1..1 and
     complication 0..1 and
-    concomitant 0..1
+    concomitant 0..1 and
+    background 0..1 and
+    competing 0..1
 
 * section[referralAndDiagnosis].section[main].title ^short = "Main diagnosis"
 * section[referralAndDiagnosis].section[main].code = $diagnosis-role#main
@@ -114,6 +117,16 @@ Description: "Composition profile for Form 027 (Tibbiy muassasadagi bemorning ti
 * section[referralAndDiagnosis].section[concomitant].entry 1..*
 * section[referralAndDiagnosis].section[concomitant].entry only Reference(UZCoreCondition)
 
+* section[referralAndDiagnosis].section[background].title ^short = "Background disease (not printed on the form, captured by DMED)"
+* section[referralAndDiagnosis].section[background].code = $diagnosis-role#background
+* section[referralAndDiagnosis].section[background].entry 1..*
+* section[referralAndDiagnosis].section[background].entry only Reference(UZCoreCondition)
+
+* section[referralAndDiagnosis].section[competing].title ^short = "Competing disease (not printed on the form, captured by DMED)"
+* section[referralAndDiagnosis].section[competing].code = $diagnosis-role#competing
+* section[referralAndDiagnosis].section[competing].entry 1..*
+* section[referralAndDiagnosis].section[competing].entry only Reference(UZCoreCondition)
+
 * section[clinicalInformation].title 1..1
 * section[clinicalInformation].title ^short = "5. Clinical information"
 * section[clinicalInformation].code 1..1
@@ -129,7 +142,7 @@ Description: "Composition profile for Form 027 (Tibbiy muassasadagi bemorning ti
 * section[treatmentAndRecommendations].code = $loinc#18776-5 "Plan of care note"
 * section[treatmentAndRecommendations].code ^short = "Treatment, recommendations, prescription"
 * section[treatmentAndRecommendations].entry 1..*
-* section[treatmentAndRecommendations].entry only Reference(CarePlan or UZCoreMedicationRequest)
+* section[treatmentAndRecommendations].entry only Reference(UZCoreCarePlan or UZCoreMedicationRequest)
 * section[treatmentAndRecommendations].entry ^short = "Care plan and medication requests"
 
 * section[nextSteps].title 1..1
@@ -138,8 +151,8 @@ Description: "Composition profile for Form 027 (Tibbiy muassasadagi bemorning ti
 * section[nextSteps].code = $loinc#74213-0 "Discharge instructions"
 * section[nextSteps].code ^short = "Follow-up, dispensary observation, hospitalization"
 * section[nextSteps].entry 0..*
-* section[nextSteps].entry only Reference(CarePlan or UZCoreEpisodeOfCare or UZCoreServiceRequest)
-* section[nextSteps].entry ^short = "Follow-up plan, dispensary episode and hospitalization request"
+* section[nextSteps].entry only Reference(UZCoreCarePlan or UZCoreEpisodeOfCare or UZCoreServiceRequest)
+* section[nextSteps].entry ^short = "Follow-up plan, dispensary episode and hospitalization request (medical-record-number carries the hospitalization identifier; performer = the hospital and department the patient is referred to)"
 
 * section[responsiblePersons].title 1..1
 * section[responsiblePersons].title ^short = "8. Responsible persons"

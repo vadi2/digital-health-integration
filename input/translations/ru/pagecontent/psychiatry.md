@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | :--- |
 | Идентификатор | - | `https://dhp.uz/fhir/core/sid/reg/uz/psychiatry` | `identifier` |
 | Статус постановки на учёт | [EpisodeOfCareStatusVS](https://terminology.dhp.uz/fhir/core/ValueSet/episode-of-care-status-vs) | `active` | `status` |
-| Тип услуги | Episode Of Care Type | `mserv-0001-00004` (Лечебные услуги) | `type[serviceType]` |
+| Тип услуги | [EpisodeOfCareTypeVS](https://dhp.uz/fhir/core/ValueSet-episode-of-care-type-vs.html) | `chr-0130-0001` (Диспансерное наблюдение) | `type[serviceType]` |
 | Динамическая группа наблюдения | [NarcologyPsychiatryEpisodeOfCareTypeGroupVS](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html) | `psycr0001-00001` | `type[group]` |
 | Диагноз | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `F15.1` | `diagnosis.condition` |
 | Назначение диагноза | Encounter Diagnosis Use | `working` | `diagnosis.use` |
@@ -191,7 +191,7 @@
 
 | Информация для регистрации | Набор значений | Пример кода | Хранится в |
 | :--- | :--- | :--- | :--- |
-| Статус флага | [FlagStatusVS](ValueSet-flag-status-vs.html) | `active` | `status` |
+| Статус флага | [FlagStatusVS](https://dhp.uz/fhir/core/ru/ValueSet-flag-status-vs.html) | `active` | `status` |
 | Регистрационный флаг | [NarcologyPsychiatryRegistryFlagVS](ValueSet-narcology-psychiatry-registry-flag-vs.html) | `psycr0001-00001` | `code` |
 | Пациент | - | ссылка на [UZCorePatient](https://dhp.uz/fhir/core/StructureDefinition/uz-core-patient) | `subject` |
 | Период действия | - | `2026-08-15` | `period` |
@@ -240,7 +240,7 @@
 | [TypeResourceCS](CodeSystem-type-resource-cs.html) | `Observation.code` | Решение врачебно-консультационной комиссии |
 | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `Condition.code`, `EpisodeOfCare.diagnosis.condition` | Психиатрический диагноз |
 | [NarcologyPsychiatryRegistryFlagVS](ValueSet-narcology-psychiatry-registry-flag-vs.html) | `Flag.code` | Флаги регистров Наркологии и Психиатрии |
-| [FlagStatusVS](ValueSet-flag-status-vs.html) | `Flag.status` | Жизненный цикл флага |
+| [FlagStatusVS](https://dhp.uz/fhir/core/ru/ValueSet-flag-status-vs.html) | `Flag.status` | Жизненный цикл флага |
 
 ---
 

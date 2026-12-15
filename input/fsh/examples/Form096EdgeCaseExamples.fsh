@@ -48,7 +48,7 @@ Usage: #inline
 * language = #en
 * status = #completed
 * identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
-* identifier.value = "SYNTHETIC-096-minimal"
+* identifier.value = "20911"
 * class = $v3-ActCode#IMP
 * type = $encounter-type-cs#mserv-0001-00004
 * subject = Reference(urn:uuid:09600002-1111-2222-3333-444444444444)
@@ -98,7 +98,7 @@ Usage: #inline
 * language = #en
 * status = #completed
 * identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
-* identifier.value = "SYNTHETIC-096-author-without-role"
+* identifier.value = "20912"
 * class = $v3-ActCode#IMP
 * type = $encounter-type-cs#mserv-0001-00004
 * subject = Reference(urn:uuid:09600002-1111-2222-3333-444444444444)
@@ -108,7 +108,7 @@ Instance: example-form-096-antepartum-stillbirth
 InstanceOf: Bundle
 Usage: #example
 Title: "Form 096 - Antepartum stillbirth"
-Description: "Form 096 document recording an antepartum stillbirth: the stillborn child is a deceased Patient, and the live/stillbirth status Observation carries SNOMED CT 713202001 \"Antepartum stillbirth\", as in Form 111."
+Description: "Form 096 document recording an antepartum stillbirth: the stillborn child is its own Patient with a temporary medical record number, and the subject of its newborn panel, whose live/stillbirth status carries SNOMED CT 713202001 \"Antepartum stillbirth\", as in Form 111."
 * language = #en
 * identifier.system = "urn:ietf:rfc:3986"
 * identifier.value = "urn:uuid:09600220-1111-2222-3333-444444444444"
@@ -118,8 +118,10 @@ Description: "Form 096 document recording an antepartum stillbirth: the stillbor
 * entry[=].resource = composition-096-antepartum-stillbirth
 * entry[+].fullUrl = "urn:uuid:09600002-1111-2222-3333-444444444444"
 * entry[=].resource = patient-096-mother
-* entry[+].fullUrl = "urn:uuid:09600223-1111-2222-3333-444444444444"
+* entry[+].fullUrl = "urn:uuid:09600225-1111-2222-3333-444444444444"
 * entry[=].resource = patient-096-antepartum-stillborn
+* entry[+].fullUrl = "urn:uuid:09600223-1111-2222-3333-444444444444"
+* entry[=].resource = observation-096-antepartum-stillborn-sex
 * entry[+].fullUrl = "urn:uuid:09600222-1111-2222-3333-444444444444"
 * entry[=].resource = encounter-096-antepartum-stillbirth
 * entry[+].fullUrl = "urn:uuid:09600004-1111-2222-3333-444444444444"
@@ -149,7 +151,8 @@ Usage: #inline
 * custodian = Reference(urn:uuid:09600004-1111-2222-3333-444444444444)
 * section[newbornDeliveryRecord].title = "Newborn delivery record"
 * section[newbornDeliveryRecord].code = $loinc#57075-4 "Newborn delivery information"
-* section[newbornDeliveryRecord].entry[0] = Reference(urn:uuid:09600223-1111-2222-3333-444444444444)
+* section[newbornDeliveryRecord].entry[0] = Reference(urn:uuid:09600225-1111-2222-3333-444444444444)
+* section[newbornDeliveryRecord].entry[+] = Reference(urn:uuid:09600223-1111-2222-3333-444444444444)
 * section[newbornDeliveryRecord].entry[+] = Reference(urn:uuid:09600224-1111-2222-3333-444444444444)
 
 Instance: encounter-096-antepartum-stillbirth
@@ -158,7 +161,7 @@ Usage: #inline
 * language = #en
 * status = #completed
 * identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
-* identifier.value = "SYNTHETIC-096-antepartum-stillbirth"
+* identifier.value = "20913"
 * class = $v3-ActCode#IMP
 * type = $encounter-type-cs#mserv-0001-00004
 * subject = Reference(urn:uuid:09600002-1111-2222-3333-444444444444)
@@ -168,15 +171,27 @@ Instance: patient-096-antepartum-stillborn
 InstanceOf: UZCorePatient
 Usage: #inline
 * language = #en
-* identifier[healthCardId].system = "https://dhp.uz/fhir/core/sid/pid/uz/hc"
-* identifier[healthCardId].type = $identifier-type#HC
-* identifier[healthCardId].use = #official
-* identifier[healthCardId].value = "NB-096-2026-000220-1"
-* name.text = "Synthetic stillborn child"
+// A stillborn child gets no PINFL: identified by the temporary medical record number, as in Form 097.
+* identifier[0].use = #temp
+* identifier[=].type = $identifier-type#MRT "Temporary Medical Record Number"
+* identifier[=].system = "https://dhp.uz/fhir/core/sid/pid/uz/prn/201234567/mrt"
+* identifier[=].value = "3f6c2a9e-8b1d-4c7a-9e2f-5a1b7d0c4e88"
 * gender = #male
 * birthDate = "2026-08-16"
-* deceasedBoolean = true
+* deceasedDateTime = "2026-08-16"
 * managingOrganization = Reference(urn:uuid:09600004-1111-2222-3333-444444444444)
+
+Instance: observation-096-antepartum-stillborn-sex
+InstanceOf: UZCoreObservation
+Usage: #inline
+* language = #en
+* status = #final
+* code = $loinc#76689-9 "Sex assigned at birth"
+* subject = Reference(urn:uuid:09600225-1111-2222-3333-444444444444)
+* encounter = Reference(urn:uuid:09600222-1111-2222-3333-444444444444)
+* effectiveDateTime = "2026-08-16"
+* performer = Reference(urn:uuid:09600007-1111-2222-3333-444444444444)
+* valueCodeableConcept = $gender#male "Male"
 
 Instance: observation-096-antepartum-stillbirth-status
 InstanceOf: UZCoreObservation
@@ -184,17 +199,18 @@ Usage: #inline
 * language = #en
 * status = #final
 * code = $form111-general-obs-cs#chr-0035-00013 "Live/stillbirth status"
-* subject = Reference(urn:uuid:09600223-1111-2222-3333-444444444444)
+* subject = Reference(urn:uuid:09600225-1111-2222-3333-444444444444)
 * encounter = Reference(urn:uuid:09600222-1111-2222-3333-444444444444)
 * effectiveDateTime = "2026-08-16"
 * performer = Reference(urn:uuid:09600007-1111-2222-3333-444444444444)
 * valueCodeableConcept = $sct#713202001 "Antepartum stillbirth"
+* hasMember = Reference(urn:uuid:09600223-1111-2222-3333-444444444444)
 
 Instance: example-form-096-intrapartum-stillbirth
 InstanceOf: Bundle
 Usage: #example
 Title: "Form 096 - Intrapartum stillbirth"
-Description: "Form 096 document recording an intrapartum stillbirth: the stillborn child is a deceased Patient, and the live/stillbirth status Observation carries SNOMED CT 237362003 \"Fetal intrapartum death\", as in Form 111."
+Description: "Form 096 document recording an intrapartum stillbirth: the stillborn child is its own Patient with a temporary medical record number, and the subject of its newborn panel, whose live/stillbirth status carries SNOMED CT 237362003 \"Fetal intrapartum death\", as in Form 111."
 * language = #en
 * identifier.system = "urn:ietf:rfc:3986"
 * identifier.value = "urn:uuid:09600230-1111-2222-3333-444444444444"
@@ -204,8 +220,10 @@ Description: "Form 096 document recording an intrapartum stillbirth: the stillbo
 * entry[=].resource = composition-096-intrapartum-stillbirth
 * entry[+].fullUrl = "urn:uuid:09600002-1111-2222-3333-444444444444"
 * entry[=].resource = patient-096-mother
-* entry[+].fullUrl = "urn:uuid:09600233-1111-2222-3333-444444444444"
+* entry[+].fullUrl = "urn:uuid:09600235-1111-2222-3333-444444444444"
 * entry[=].resource = patient-096-intrapartum-stillborn
+* entry[+].fullUrl = "urn:uuid:09600233-1111-2222-3333-444444444444"
+* entry[=].resource = observation-096-intrapartum-stillborn-sex
 * entry[+].fullUrl = "urn:uuid:09600232-1111-2222-3333-444444444444"
 * entry[=].resource = encounter-096-intrapartum-stillbirth
 * entry[+].fullUrl = "urn:uuid:09600004-1111-2222-3333-444444444444"
@@ -235,7 +253,8 @@ Usage: #inline
 * custodian = Reference(urn:uuid:09600004-1111-2222-3333-444444444444)
 * section[newbornDeliveryRecord].title = "Newborn delivery record"
 * section[newbornDeliveryRecord].code = $loinc#57075-4 "Newborn delivery information"
-* section[newbornDeliveryRecord].entry[0] = Reference(urn:uuid:09600233-1111-2222-3333-444444444444)
+* section[newbornDeliveryRecord].entry[0] = Reference(urn:uuid:09600235-1111-2222-3333-444444444444)
+* section[newbornDeliveryRecord].entry[+] = Reference(urn:uuid:09600233-1111-2222-3333-444444444444)
 * section[newbornDeliveryRecord].entry[+] = Reference(urn:uuid:09600234-1111-2222-3333-444444444444)
 
 Instance: encounter-096-intrapartum-stillbirth
@@ -244,7 +263,7 @@ Usage: #inline
 * language = #en
 * status = #completed
 * identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
-* identifier.value = "SYNTHETIC-096-intrapartum-stillbirth"
+* identifier.value = "20914"
 * class = $v3-ActCode#IMP
 * type = $encounter-type-cs#mserv-0001-00004
 * subject = Reference(urn:uuid:09600002-1111-2222-3333-444444444444)
@@ -254,15 +273,27 @@ Instance: patient-096-intrapartum-stillborn
 InstanceOf: UZCorePatient
 Usage: #inline
 * language = #en
-* identifier[healthCardId].system = "https://dhp.uz/fhir/core/sid/pid/uz/hc"
-* identifier[healthCardId].type = $identifier-type#HC
-* identifier[healthCardId].use = #official
-* identifier[healthCardId].value = "NB-096-2026-000230-1"
-* name.text = "Synthetic stillborn child"
+// A stillborn child gets no PINFL: identified by the temporary medical record number, as in Form 097.
+* identifier[0].use = #temp
+* identifier[=].type = $identifier-type#MRT "Temporary Medical Record Number"
+* identifier[=].system = "https://dhp.uz/fhir/core/sid/pid/uz/prn/201234567/mrt"
+* identifier[=].value = "5d1e7c40-2a9b-4f63-8e1d-0b7a3c9f6e21"
 * gender = #male
 * birthDate = "2026-08-16"
 * deceasedBoolean = true
 * managingOrganization = Reference(urn:uuid:09600004-1111-2222-3333-444444444444)
+
+Instance: observation-096-intrapartum-stillborn-sex
+InstanceOf: UZCoreObservation
+Usage: #inline
+* language = #en
+* status = #final
+* code = $loinc#76689-9 "Sex assigned at birth"
+* subject = Reference(urn:uuid:09600235-1111-2222-3333-444444444444)
+* encounter = Reference(urn:uuid:09600232-1111-2222-3333-444444444444)
+* effectiveDateTime = "2026-08-16"
+* performer = Reference(urn:uuid:09600007-1111-2222-3333-444444444444)
+* valueCodeableConcept = $gender#male "Male"
 
 Instance: observation-096-intrapartum-stillbirth-status
 InstanceOf: UZCoreObservation
@@ -270,8 +301,9 @@ Usage: #inline
 * language = #en
 * status = #final
 * code = $form111-general-obs-cs#chr-0035-00013 "Live/stillbirth status"
-* subject = Reference(urn:uuid:09600233-1111-2222-3333-444444444444)
+* subject = Reference(urn:uuid:09600235-1111-2222-3333-444444444444)
 * encounter = Reference(urn:uuid:09600232-1111-2222-3333-444444444444)
 * effectiveDateTime = "2026-08-16"
 * performer = Reference(urn:uuid:09600007-1111-2222-3333-444444444444)
 * valueCodeableConcept = $sct#237362003 "Fetal intrapartum death"
+* hasMember = Reference(urn:uuid:09600233-1111-2222-3333-444444444444)

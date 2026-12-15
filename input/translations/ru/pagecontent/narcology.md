@@ -42,12 +42,13 @@
 
 **Examples:** [`example-narcology-episode-of-care`](EpisodeOfCare-example-narcology-episode-of-care.html)
 
-Эпизод содержит статус регистрации пациента, динамическую группу наблюдения, диагнозы, связанные с эпизодом, пациента, ответственную организацию, период регистрации и ответственного специалиста.
+Эпизод содержит статус регистрации пациента, тип услуги, динамическую группу наблюдения, диагнозы, связанные с эпизодом, пациента, ответственную организацию, период регистрации и ответственного специалиста.
 
 | Информация для записи | Value set | Пример кода | Хранится в |
 | :--- | :--- | :--- | :--- |
 | Идентификатор | - | `https://dhp.uz/fhir/core/sid/reg/uz/narco` | `identifier` |
 | Статус регистрации | [EpisodeOfCareStatusVS](https://terminology.dhp.uz/fhir/core/ValueSet/episode-of-care-status-vs) | `active` | `status` |
+| Тип услуги | [EpisodeOfCareTypeVS](https://dhp.uz/fhir/core/ValueSet-episode-of-care-type-vs.html) | `chr-0130-0001` (Диспансерное наблюдение) | `type[serviceType]` |
 | Динамическая группа наблюдения | [NarcologyPsychiatryEpisodeOfCareTypeGroupVS](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html) | `narcr0001-00001` | `type[group]` |
 | Диагноз | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `F15.1` | `diagnosis.condition` |
 | Использование диагноза | Encounter Diagnosis Use | `working` | `diagnosis.use` |
@@ -211,7 +212,7 @@ Encounter может содержать несколько диагнозов. �
 
 | Информация для записи | Value set | Пример кода | Хранится в |
 | :--- | :--- | :--- | :--- |
-| Статус флага | [FlagStatusVS](ValueSet-flag-status-vs.html) | `active` | `status` |
+| Статус флага | [FlagStatusVS](https://dhp.uz/fhir/core/ru/ValueSet-flag-status-vs.html) | `active` | `status` |
 | Флаг регистра | [NarcologyPsychiatryRegistryFlagVS](ValueSet-narcology-psychiatry-registry-flag-vs.html) | `registri0001-00002` | `code` |
 | Пациент | - | ссылка на [UZCorePatient](https://dhp.uz/fhir/core/StructureDefinition/uz-core-patient) | `subject` |
 | Период действия | - | `2026-03-12` | `period` |
@@ -257,7 +258,7 @@ Encounter может содержать несколько диагнозов. �
 | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `Condition.code` | Диагноз |
 | [DisabilityVS](https://terminology.dhp.uz/fhir/core/ValueSet/disability-vs) | `Condition.severity` | Степень инвалидности |
 | [NarcologyPsychiatryRegistryFlagVS](ValueSet-narcology-psychiatry-registry-flag-vs.html) | `Flag.code` | Флаги Наркологического регистра |
-| [FlagStatusVS](ValueSet-flag-status-vs.html) | `Flag.status` | Жизненный цикл флага |
+| [FlagStatusVS](https://dhp.uz/fhir/core/ru/ValueSet-flag-status-vs.html) | `Flag.status` | Жизненный цикл флага |
 
 ---
 

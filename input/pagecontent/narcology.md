@@ -44,12 +44,13 @@ The patient's narcology registration and dynamic observation group are represent
 
 **Examples:** [`example-narcology-episode-of-care`](EpisodeOfCare-example-narcology-episode-of-care.html)
 
-The episode records the patient's registration status, dynamic observation group, diagnoses associated with the episode, patient, managing organization, registration period, and responsible practitioner role.
+The episode records the patient's registration status, service type, dynamic observation group, diagnoses associated with the episode, patient, managing organization, registration period, and responsible practitioner role.
 
 | Information to record | Value set | Example code | Stored in |
 | :--- | :--- | :--- | :--- |
 | Identifier | - | `https://dhp.uz/fhir/core/sid/reg/uz/narco` | `identifier` |
 | Registration status | [EpisodeOfCareStatusVS](https://terminology.dhp.uz/fhir/core/ValueSet/episode-of-care-status-vs) | `active` | `status` |
+| Service type | [EpisodeOfCareTypeVS](https://dhp.uz/fhir/core/ValueSet-episode-of-care-type-vs.html) | `chr-0130-0001` (Dispensary observation) | `type[serviceType]` |
 | Dynamic observation group | [NarcologyPsychiatryEpisodeOfCareTypeGroupVS](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html) | `narcr0001-00001` | `type[group]` |
 | Diagnosis | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `F15.1` | `diagnosis.condition` |
 | Diagnosis use | Encounter Diagnosis Use | `working` | `diagnosis.use` |
@@ -220,7 +221,7 @@ The `Flag` resource is used to record registry flags such as social danger and c
 
 | Information to record | Value set | Example code | Stored in |
 | :--- | :--- | :--- | :--- |
-| Flag status | [FlagStatusVS](ValueSet-flag-status-vs.html) | `active` | `status` |
+| Flag status | [FlagStatusVS](https://dhp.uz/fhir/core/en/ValueSet-flag-status-vs.html) | `active` | `status` |
 | Registry flag | [NarcologyPsychiatryRegistryFlagVS](ValueSet-narcology-psychiatry-registry-flag-vs.html) | `registri0001-00002` | `code` |
 | Patient | - | reference to [UZCorePatient](https://dhp.uz/fhir/core/StructureDefinition/uz-core-patient) | `subject` |
 | Validity period | - | `2026-03-12` | `period` |
@@ -268,7 +269,7 @@ The terminology used by the Narcology Registry resources is summarized below.
 | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `Condition.code` | Narcology diagnosis |
 | [DisabilityVS](https://terminology.dhp.uz/fhir/core/ValueSet/disability-vs) | `Condition.severity` | Disability-related severity |
 | [NarcologyPsychiatryRegistryFlagVS](ValueSet-narcology-psychiatry-registry-flag-vs.html) | `Flag.code` | Narcology registry flags |
-| [FlagStatusVS](ValueSet-flag-status-vs.html) | `Flag.status` | Flag lifecycle |
+| [FlagStatusVS](https://dhp.uz/fhir/core/en/ValueSet-flag-status-vs.html) | `Flag.status` | Flag lifecycle |
 
 ---
 

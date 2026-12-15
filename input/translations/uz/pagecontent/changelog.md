@@ -1,6 +1,6 @@
-### Ishlab chiqish jarayonida
+### Ishlab chiqilmoqda
 
-#### Muhim o'zgarishlar
+#### Buzuvchi o'zgarishlar
 
 [Mehnatga layoqatsizlik varaqasi](sick-leave.html) modeli endi DHP mehnatga layoqatsizlik varaqalari xizmatining API v3 ga mos keladi, [mehnatga layoqatsizlik varaqasi](sick-leave.html) sahifasi esa API ning har bir maydoni qayerda saqlanishini ko'rsatadi. Yuboruvchilar quyidagilarni hisobga olishi kerak:
 
@@ -18,18 +18,149 @@ CarePlan ga har bir davr uchun bittadan [mehnatga layoqatsizlik davri](Structure
 
 [Sick Leave Observation](StructureDefinition-sick-leave-observation.html) `Observation.code` da faqat tizim va kodni belgilaydi va endi aniq `On sick leave from work` display ni talab qilmaydi. Mehnatga layoqatsizlik varaqasining to'rtta profili sahifalarida endi yuboriladigan JSON eng kichik valid nusxadan to'liq nusxagacha bosqichma-bosqich ko'rsatilgan. [Mehnatga layoqatsizlik varaqasi](sick-leave.html) sahifasiga ma'lumotlar oqimi, hayotiy sikl va vaqt shkalasi diagrammalari, rangli holat belgilari, API javobi va FHIR ning yonma-yon mosligi, diff bilan uchta versiyadagi bitta varaqa, integrator nazorat ro'yxati va mas'ul jamoa qo'shildi.
 
-### Ishlab chiqilmoqda
+### Versiya 0.15.0
 
 #### Qo'shildi
 
-[027-shakl, bemorning tibbiy kartasidan ko'chirma](StructureDefinition-form-027-medical-record-extract-composition.html) FHIR hujjati sifatida profillandi: ro'yxatga olish va shaxsiy ma'lumotlar, manzil, yo'llanma va tashxis, klinik ma'lumotlar, davolash va tavsiyalar, keyingi tadbirlar va mas'ul shaxslar Composition'ning 8 ta bo'limida. Unga hujjat namunasi (Bundle) va [maydonlarni moslashtirish sahifasi](form-027-mapping.html) ilova qilingan.
+[066-shakl](form-066-mapping.html) uchun DMED manba kod tizimlari va ConceptMap'lar qo'shildi, ular tibbiy yordam shakli, yetkazish muddati, o'rin turi, chiqarishdagi holat, to'lov turi, ijtimoiy holat, imtiyoz toifasi va silga qarshi dorilarga chidamlilikni shakl yuboradigan kodlarga moslaydi.
 
-[003-shakl - statsionar bemorning tibbiy kartasi](StructureDefinition-form-003-inpatient-medical-record-composition.html) FHIR hujjati sifatida profillangan bo'lib, Composition ning 20 ta bo'limi orqali ma'muriy va shaxsiy ma'lumotlar, qabul qilish, qabulda tekshiruv, birlamchi ko'rik, tekshiruv rejasi va natijalari, tashxislar, operatsiyalar, dori va muolaja varaqalari, harorat varaqasi, kasallik kechishi, davolash natijasi, vaqtincha mehnatga layoqatsizlik, patologoanatomik xulosa va mas'ul shaxslarni qamrab oladi. Uning namunaviy hujjat-Bundle'i va [maydonma-maydon moslashtirish sahifasi](form-003-mapping.html) mavjud.
+[Ambulance Encounter](StructureDefinition-ambulance-encounter.html) [UZ Core Encounter](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-encounter.html) asosida tez tibbiy yordam chaqiruvini qayd etadi: chaqiruv kartasi raqami, bemor, mas'ul TTY tashkiloti, ishtirokchilar, chaqiruv sababi, haqiqiy davr, tashxislar, natija va bemor yo'naltirilgan joy, shuningdek chaqiruv joyi, [misol](Encounter-example-ambulance-call-encounter.html) bilan. [Ambulance](ambulance.html) sahifasi chaqiruv kartasi maydonlarini unga moslashtiradi. Chaqiruv kartasi raqami yangi [TTY chaqiruv kartasi raqamlari](NamingSystem-ambulance-call-card-number-system.html) identifikator tizimidan foydalanadi: `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
 
-[044-shakl, xorijga ketayotganlar uchun tibbiy ma'lumotnoma](StructureDefinition-form-044-travel-clearance-composition.html) FHIR hujjati sifatida profillandi: shaxsiy ma'lumotlar, kechirgan yuqumli kasalliklar, komissiyaning borish mamlakati va xizmat safari muddati bilan chet elga chiqishga ruxsati, yashash joyi, komissiya raisi va a'zolari - 5 ta Composition bo'limida. Hujjat namunasi (Bundle) va [maydonma-maydon moslashtirish sahifasi](form-044-mapping.html) bilan birga.
+[DMED davolash asoslari kodlari](CodeSystem-dmed-orders-service-request-basis-cs.html), ularning [qiymatlar to'plami](ValueSet-dmed-orders-service-request-basis-vs.html) va [ConceptMap](ConceptMap-dmed-orders-service-request-basis-to-dhp.html) qo'shildi, ular barcha 3411 ta DMED davolash asosini ekvivalent DHP kodlariga moslashtiradi.
+
+[Farmatsevtika qo'mitasi reyestri ATX kodlari xaritasi](ConceptMap-pharmcom-registry-atc-to-who-atc-cm.html) WHO ATC 2026 da yo'q 76 ta [eskirgan reyestr ATX kodini](CodeSystem-pharmcom-registry-atc-cs.html) joriy WHO ATC kodlari bilan bog'laydi.
+
+[Farmatsevtika qo'mitasi reyestri dori shakllari xaritasi](ConceptMap-pharmcom-registry-dose-form-to-medication-doseform-cm.html) reyestrning 650 ta dori shaklini UZ Core dori shakllari bilan bog'laydi.
+
+[Farmatsevtika qo'mitasi reyestri faol moddalar xaritasi](ConceptMap-pharmcom-registry-substance-to-inn-cm.html) INN kodlari bor preparatlardagi 1 802 ta [reyestr faol moddasidan](CodeSystem-pharmcom-registry-substance-cs.html) 1 426 tasini, tuzlar va gidratlar bilan birga, `Medication.ingredient` uchun UZ Core INN kodlari bilan bog'laydi.
+
+[Procedure priority](ValueSet-procedure-priority-vs.html) - yangi qiymatlar to'plami, u asosiy operatsiyani HL7 v2 0418 jadvalining `1` (asosiy aralashuv) kodi, yondosh operatsiyalarni esa `2` (yondosh aralashuv) kodi bilan belgilaydi, ularning rus va o'zbek tillaridagi nomlari [qo'shimchada](CodeSystem-procedure-priority-cs.html) berilgan. [Surgical procedure](StructureDefinition-form-066-surgical-procedure.html) ga u uchun ixtiyoriy `category[priority]` kesimi qo'shildi, uni [066-shakl](form-066-mapping.html) moslashtirishi to'ldiradi.
+
+[Retseptlar integratsiyasi](prescription.html) DMED elektron retseptlar, tasdiqlash, dori berish va dori yuborish ma'lumotlarini DHP ga qanday yuborishini beshta Prescription profili bilan tavsiflaydi. ConceptMap lar DMED retsept turi va holati, INN, dori shakli, yuborish yo'li, qabul qilish vaqti, chastota davri va bekor qilish sababini UZ Core va xalqaro kodlarga o'tkazadi. Faqat shubhasiz moslik e'lon qilinadi, shuning uchun mosligi yo'q DMED qiymati tekshirilguncha rad etiladi. Dori yuborish DMED post omboridagi dori yuborilgan pozitsiyaga havola qiladi: bu seriya raqami va yaroqlilik muddati bo'lgan bitta partiya, uning identifikatori yangi [DMED davolash kursi ombor pozitsiyasi](NamingSystem-dmed-treatment-item-identifier-system.html) identifikator tizimida. Dori yuborish, agar DHP da mavjud bo'lsa, kurs yaratilgan qabul Encounter iga va kursning CarePlan iga havola qiladi va kurs hamda kurs tayinlovi id larini doim yangi [DMED davolash kursi](NamingSystem-dmed-treatment-course-identifier-system.html) va [DMED davolash kursi tayinlovi](NamingSystem-dmed-treatment-course-order-identifier-system.html) identifikator tizimlarida yuboradi. Retsept ham u yozilgan qabul Encounter iga havola qilishi mumkin. Dori berish GTIN va Asl Belgisi kodlarini alohida identifikatorlarda uzatadi, berish hodisasining kaliti faqat DMED identifikatoridir, berishdan bosh tortish esa `declined` holati va sabab bilan uzatiladi. Imzo Provenance i UZ Core DeviceRequest ga ham havola qila oladi - bachadon ichi tizimiga retsept uchun.
+
+#### O'zgartirildi
+
+[003-shakl](form-003-mapping.html), [011-shakl](form-011-mapping.html) va [096-shakl](form-096-mapping.html) misollari dori vositalarini SNOMED CT modda kodlari o'rniga INN kodlari bilan kodlaydi, UZ Core MedicationRequest endi shuni tavsiya qiladi.
+
+[096-shakl](form-096-mapping.html) va [097-shakl](form-097-mapping.html) endi statsionarda bo'lish davomida `preliminary` holatida emas, balki yozuv yopilgach `final` holatida, keyingi tahrirlarda esa `amended` holatida yuboriladi. 097-shakl tirik tug'ilgan bolaga JShShIR berilgach yoki u vafot etganda, o'lik tug'ilgan bola uchun esa tug'ruqdan so'ng darhol yuboriladi. JShShIRsiz bola `MRT` (Temporary Medical Record Number) identifikatori bilan identifikatsiya qilinadi. Ikkala shakl DMED integratsiyasi uchun yangi kodlarni ham oldi: homila oldinda keluvchi qismining qo'shimcha turlari, qabul paytidagi o'nta LOINC tahlili, ilgari kodsiz yuborilgan maydonlar uchun kodlar va `discharge` (Chiqarishdagi tashxis) tashxis roli.
+
+[Blood Service Operations](CodeSystem-blood-component-processing-cs.html) plazma uchun `bcproc-0001-00005` (Fraksiyalashga yo'naltirish) kodi bilan to'ldirildi.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html) uchun yangi muzlatilgan plazma birligi va ijrochi sifatida fraksiyalash korxonasi ko'rsatilgan [fraksiyalashga yo'naltirish misoli](ServiceRequest-example-blood-plasma-fractionation-order.html) qo'shildi.
+
+Dispanser hisobi EpisodeOfCare misollari hamda [027-shakl](form-027-mapping.html), [Narkologiya](narcology.html), [Psixiatriya](psychiatry.html) va [Gepatit](hepatitis.html) sahifalari `mserv-0001-00004` (Davolash xizmatlari) yoki `mserv-0001-00001` (Profilaktik xizmatlar) o'rniga Core `chr-0130-0001` (Dispanser kuzatuvi) turidan foydalanadi.
+
+[Donorni chetlatish sabablari](CodeSystem-donor-deferral-reason-cs.html) `donrsn-0001-00042` (Probirkani qabul qilishdan rad etish) kodi bilan to'ldirildi.
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) DHP ro'yxatiga moslashtirildi: 188 ta kod qayta nomlandi.
+
+#### Buzuvchi o'zgarishlar
+
+[003-shakl](form-003-mapping.html) va [027-shakl](form-027-mapping.html) endi `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` tizimida statsionar karta raqami o'rniga axborot tizimi bergan gospitalizatsiya identifikatorini uzatadi, karta raqami esa 003-shakl bo'limi matnida qoladi. 066, 066-1, 096 va 097-shakllar uni allaqachon uzatadi.
+
+[096-shakl](form-096-mapping.html) har bir chaqaloq Patient'ini 097-shakldagi kabi DMED tibbiy karta raqami o'rniga JShShIR bo'yicha, o'lik tug'ilgan yoki JShShIR olgunga qadar vafot etgan bolani esa `MRT` (Temporary Medical Record Number) identifikatori bo'yicha identifikatsiya qiladi. Shakl har bir tirik tug'ilgan bolaga JShShIR berilgach yuboriladi. Har bir chaqaloqning bolaning Patient'iga tegishli `chr-0035-00013` (Bola tirik / o'lik tug'ilgani) panel Observation'i bor, uning `hasMember`i bolaning kuzatuvlarini sanaydi, masalan tug'ilish tartibi, jinsi va tug'ruq turi. Gonoblenoreya profilaktikasi endi Procedure o'rniga shu kuzatuvlardan biri. `form-096-history` va `form-096-current-pregnancy` so'rovnomalari olib tashlandi, anamnez va joriy homiladorlik bo'limlari QuestionnaireResponse o'rniga Observation qabul qiladi. Tug'ruq faoliyatining boshlanishi (LOINC `56866-7` Onset of painful contractions) matn emas, sana sifatida, onaning o'limi esa `Patient.deceased[x]` o'rniga `exp` (Expired) chiqarish natijasi bilan yuboriladi.
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) DHP ro'yxatida yo'q 48 ta kodni foydalanishdan chiqardi, shuning uchun ularni yangi ma'lumotlarda ishlatib bo'lmaydi.
+
+#### Hujjatlashtirish
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html): chetlatishni muddatidan oldin olib tashlash asosi flagning [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) kengaytmasiga yoziladi, [Provenance misoli](Provenance-example-blood-donor-deferral-lifted-provenance.html) esa endi `activity` `amend` bilan UZ Core Provenance, chunki UZ Core 0.15.0 Provenance `target` ida Flag ga ruxsat beradi.
+
+Documents menyusida shakllar sarlavhasi bilan nomlanadi, masalan Form 096 Mapping o'rniga Form 096 Maternity Medical Record.
+
+Integrations menyusidagi integratsiyalar alifbo tartibida joylashtirildi.
+
+[Orders](orders.html) sahifasi boshqa integratsiya sahifalari shaklida qayta yozildi: resurslar diagrammasi va har bir resurs uchun bitta moslik jadvali - yo'llanma, har bir tasdiqlash bosqichi, imtiyoz va chiqish epikrizi. Imtiyoz misoli endi sahifada tavsiflanganidek UZ Core ijtimoiy-iqtisodiy kuzatuvi.
+
+### Versiya 0.14.0
+
+#### Qo'shildi
+
+003-shakl uchun DMED tokenlari kod tizimlari va [ConceptMap'lar](form-003-mapping.html) titul varag'i qiymatlarini (bemorni tashish usuli, davolash natijasi, mehnat qobiliyati, yotqizish sababi va qabulda tekshiruv) hujjat yuboradigan kodlarga moslashtiradi, qon guruhi, Rezus mansubligi va tashxis turi esa 111 va 027-shakl xaritalarini qayta ishlatadi.
+
+027-shakl uchun DMED tokenlari kod tizimlari va [ConceptMap'lar](form-027-mapping.html) tashxis turini hamda yotqizish turi, maqsadi va holatini moslashtiradi. [Hospitalization purpose](CodeSystem-hospitalization-purpose-cs.html) va [Hospitalization referral order parameter](CodeSystem-hospitalization-referral-order-parameter-cs.html) kod tizimlari core `encounter-type-cs`da yo'q yo'llanma maqsadlarini va davolash sharoitini kodlaydi, ikkinchi [misol](Bundle-example-form-027-emergency-admission.html) esa yo'llanmasiz shoshilinch yotqizishni ko'rsatadi.
+
+[Blood InventoryReport](StructureDefinition-blood-inventoryreport.html) qon zaxiralarini saqlash joyi, qon guruhi va mahsulot turi bo'yicha [zaxira holati](InventoryReport-example-blood-inventory-snapshot.html) yoki [utilizatsiya](InventoryReport-example-blood-inventory-disposal.html) sifatida uzatadi, [Blood Service](blood-service.html#stock) sahifasi esa zaxiralarni hisobga olishda undan foydalanadi. Har bir pozitsiya toifasi o'zbek va rus tillaridagi [tarjimalari](CodeSystem-blood-group-rh-snomed-cs.html) bilan SNOMED CT [qon guruhi va Rezus mansubligi](ValueSet-blood-group-rh-vs.html) qiymatlar to'plamidan, mahsulot esa UZ Core qon mahsuloti turlari to'plamidan olinadi.
+
+[Dispensary Condition](StructureDefinition-dispensary-condition.html) bemor dispanser hisobiga olingan tashxisni qayd etadi. DMED `disease_nature` qiymati o'tkir va yarim o'tkir kasallik uchun HL7 `condition-diseaseCourse` kengaytmasida yoki hayotda yoki joriy yilda birinchi marta aniqlangan kasallik uchun yangi [Dispensary Disease Episodicity](StructureDefinition-dispensary-disease-episodicity.html) kengaytmasida, joriy yil uchun mahalliy `chr-0128-0005` dan tashqari SNOMED CT kodlari bilan yuboriladi. [DMED ConceptMap](ConceptMap-dmed-dispensary-disease-nature-to-dhp.html) har bir DMED qiymati uchun kodni beradi. Misollar [o'tkir miokard infarkti](Condition-example-dispensary-condition.html)ni uning [dispanser EpisodeOfCare](EpisodeOfCare-example-dispensary-episode-of-care.html)i bilan va [joriy yilda birinchi marta aniqlangan gipertenziya](Condition-example-dispensary-condition-first-this-year.html)ni ko'rsatadi.
+
+#### O'zgartirildi
+
+[003-shakl](StructureDefinition-form-003-inpatient-medical-record-composition.html) bo'limlari va yakuniy tashxis rollari ixtiyoriy, shuning uchun hujjat faqat mavjud ma'lumotlarni yuboradi, yangi [qisman misol](Bundle-example-form-003-partial-inpatient-medical-record.html)dagi kabi. Vafotdan keyingi xulosa autopsiya hisoboti kodi o'rniga LOINC `47046-8` "Summary of death note" bilan kodlanadi, kasallik boshlanishidan yotqizishgacha o'tgan vaqt joriy DMED integratsiyasidan chiqarilgan, yillik yotqizishlar soni esa joriy yotqizishni ham o'z ichiga oladi. Encounter.identifier medical-record-number tizimida statsionar tibbiy karta raqamini saqlaydi; raqam bo'lim matnida ham qoladi. Encounter.length yuqoriga yaxlitlangan o'rin-kunlar sonini uzatadi. O'lchov sanasi bo'lmagan bo'y, vazn va harorat bo'lim matnida, og'riqsizlantirish usuli esa operatsiyaga izoh sifatida yuboriladi, shuning uchun og'riqsizlantirish usuli kod tizimi va qiymatlar to'plami olib tashlandi. Ma'muriy ma'lumotlar bo'limi to'lov turi uchun Coverage'ga ham havola qilishi mumkin, qabulda tekshiruv natijalari esa [Positive / Negative Result](ValueSet-positive-negative-result-vs.html) qiymatlar to'plamidan olinadi.
+
+[027-shakl](StructureDefinition-form-027-medical-record-extract-composition.html) ambulator va statsionar kartadan ko'chirmalar uchun `emdoc-0010-0106` kodini ishlatadi, ularni `Encounter.class` (`AMB` yoki `IMP`) farqlaydi. Belgilangan `type` endi eski "Extract from inpatient medical record" nomini o'z ichiga olmaydi. 1-band - bemorning Med ID raqami, ambulator qabul tibbiy karta raqami tizimi o'rniga yangi [tibbiy holat raqami](NamingSystem-medical-case-number-system.html) tizimida aniqlanadi, fon va raqobat kasalliklari esa bosiladigan uchta rol bilan birga yuboriladi. Gospitalizatsiyaga yo'llanma statsionar tibbiy kartaning berilgan raqamini mavjud bo'lsa, qabul qiluvchi shifoxona va bo'limni `performer`da hamda davolash sharoitini buyurtma parametri sifatida uzatadi.
+
+[Bachadon bo'yni va ko'krak bezi saratoni skriningi](cervical-breast-cancer-screening.html) resurslari dasturni UZ Core ning [sog'liqni saqlash dasturi](https://dhp.uz/fhir/core/uz/NamingSystem-uzb-health-program.html) tizimida ko'rsatadi, shuning uchun ushbu qo'llanmaning skrining dasturi turi nom tizimi olib tashlandi. Tizim URI si `https://dhp.uz/fhir/core/sid/prg/uz/program` va qiymatlar o'zgarmagan.
+
+[Blood Service Operations](CodeSystem-blood-component-processing-cs.html) (avvalgi nomi Blood component processing operations): qon mahsulotining sifat nazorati kodi qo'shildi.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html): active, completed va revoked holatlaridagi qon mahsuloti sifat nazorati misollari va ekspeditor PractitionerRole misoli qo'shildi.
+
+Qo'llanma sahifalari [DHP dasturchilar hujjatlari](https://docs.dhp.uz/uz/) uslubida bezatilgan: Onest va JetBrains Mono shriftlari, DHP yashil ranglari va logotipi, yangilangan sarlavha, menyu, jadvallar, eslatmalar va nusxa olish tugmasi bilan kod bloklari. Sarlavhadagi mavzu menyusi yorug', qorong'i yoki tizimdagidek mavzuni tanlaydi.
+
+Qo'llanma [UZ Core 0.14.0](https://dhp.uz/fhir/core/changelog.html) ga bog'liq.
+
+[Surgical procedure](StructureDefinition-form-066-surgical-procedure.html) (avvalgi nomi Form 066 Surgical Procedure) endi faqat 066-shaklga tegishli emas va [003-shakl](form-003-mapping.html)dagi operatsiyalarni ham profillaydi. Profilning id va kanonik URL manzili o'zgarmagan.
+
+#### Hujjatlashtirish
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html): chetlatishni muddatidan oldin olib tashlash tavsiflandi - flag `inactive` ga o'tkaziladi, Provenance esa kim va nima sababdan olib tashlaganini qayd etadi ([misol](Provenance-example-blood-donor-deferral-lifted-provenance.html)).
+
+### Versiya 0.13.1
+
+#### Qo'shildi
+
+[Orders](orders.html): yo'llanma va kelishuv vazifalari profillari, terminologiya, davlat hisobidan davolash asoslari va SBDL mezonlari, huquqiy moliyalashtirish asoslari, gospitalizatsiya hamda chiqarish hujjati bo'limlari misollari qo'shildi. UZ Core #402 funksiyalari Integrations ga ko'chirildi; hujjatlar ingliz, rus va o'zbek tillarida mavjud.
+
+### Versiya 0.13.0
+
+#### Qo'shildi
+
+[003-shakl - statsionar bemorning tibbiy kartasi](StructureDefinition-form-003-inpatient-medical-record-composition.html) FHIR hujjati sifatida profillangan bo'lib, Composition ning 20 ta bo'limi orqali ma'muriy va shaxsiy ma'lumotlar, qabul qilish, qabulda tekshiruv, birlamchi ko'rik, tekshiruv rejasi va natijalari, tashxislar, operatsiyalar, dori va muolaja varaqalari, harorat varaqasi, kasallik kechishi, davolash natijasi, vaqtincha mehnatga layoqatsizlik, patologoanatomik xulosa va mas'ul shaxslarni qamrab oladi. Uning namunaviy hujjat-Bundle'i va [maydonma-maydon moslashtirish sahifasi](form-003-mapping.html) mavjud. Yordamchi terminologiya: anesteziya usuli, [o'lim holatlari](CodeSystem-death-context-cs.html), [shifoxona parhezi](CodeSystem-hospital-diet-type-cs.html), [bemorni tashish usuli](CodeSystem-patient-transport-mobility-cs.html) va [mehnat qobiliyati](CodeSystem-work-capacity-status-cs.html) uchun mahalliy kod tizimlari, har biri o'z qiymatlar to'plami bilan, hamda 003-shakl [kuzatuv](CodeSystem-form-003-observation-code-cs.html) va [bo'lim](CodeSystem-form-003-section-cs.html) kodlari.
+
+[027-shakl, bemorning tibbiy kartasidan ko'chirma](StructureDefinition-form-027-medical-record-extract-composition.html) FHIR hujjati sifatida profillandi: ro'yxatga olish va shaxsiy ma'lumotlar, manzil, yo'llanma va tashxis, klinik ma'lumotlar, davolash va tavsiyalar, keyingi tadbirlar va mas'ul shaxslar Composition'ning 8 ta bo'limida. Unga hujjat namunasi (Bundle) va [maydonlarni moslashtirish sahifasi](form-027-mapping.html) ilova qilingan. [Hujjat toifalari](CodeSystem-document-category-cs.html) kod tizimiga `form-027` kodi qo'shildi.
+
+[044-shakl, xorijga ketayotganlar uchun tibbiy ma'lumotnoma](StructureDefinition-form-044-travel-clearance-composition.html) FHIR hujjati sifatida profillandi: shaxsiy ma'lumotlar, kechirgan yuqumli kasalliklar, komissiyaning borish mamlakati va xizmat safari muddati bilan chet elga chiqishga ruxsati, yashash joyi, komissiya raisi va a'zolari - 5 ta Composition bo'limida. Hujjat namunasi (Bundle) va [maydonma-maydon moslashtirish sahifasi](form-044-mapping.html) bilan birga. Ma'lumotnoma raqami yangi [tibbiy ma'lumotnoma raqami](NamingSystem-medical-certificate-number-system.html) identifikator tizimidan `https://dhp.uz/fhir/core/sid/doc/uz/medical-certificate-number` foydalanadi, [hujjat toifalari](CodeSystem-document-category-cs.html) kod tizimiga `form-044` kodi qo'shildi, mahalliy [044-shakl kuzatuv kodlari](CodeSystem-form-044-observation-code-cs.html) esa chet elga chiqishga ruxsat va xizmat safari muddatini qamrab oladi.
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html) [UZ Core Flag](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-flag.html) asosida donor qon topshirishi mumkinligini yoki vaqtincha yoki doimiy chetlatilganini qayd etadi; [ruxsat](Flag-example-blood-donor-eligible.html), [vaqtincha](Flag-example-blood-donor-temporary-deferral.html) va [doimiy](Flag-example-blood-donor-permanent-deferral.html) chetlatish misollari bor. Chetlatishda `workflow-reason` kengaytmasi sababni mahalliy [chetlatish sabablari](CodeSystem-donor-deferral-reason-cs.html) kod tizimidan ([ValueSet](ValueSet-donor-deferral-reason-vs.html)) beradi.
+
+[Blood Service](blood-service.html) sahifasi qon xizmatini - donorni ro'yxatga olish va tekshirishdan qon olish, komponentlar, zaxiralar, yetkazib berish va transfuziyagacha - UZ Core profillari va [Blood Service Registration Observation](StructureDefinition-blood-service-registration-observation.html) orqali tavsiflaydi. U komponent hajmi va gematokriti, donatsiya va transfuziya asoratlari, zaxira hisobotlari, guruhlangan yetkazib berish so'rovlari va birliklarni retsipiyentlarga berishni tavsiflaydi.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html) alohida tekshiruvlar, panellar va qayta ishlash operatsiyalarini buyuradi; so'rov va donatsiya raqamlari tizimlari, Patient yoki Location subyekti, BloodLabCodesVS va BloodComponentProcessingCS, SNOMED CT operatsiya kodlari va 15 ta misol qo'shildi.
+
+[Blood Transfusion Assessment Observation](StructureDefinition-blood-transfusion-assessment-observation.html) retsipiyent va bitta qon birligi o'rtasidagi ABO, Rh-Hr bo'yicha moslik va biologik sinamani SNOMED CT natijalari bilan qayd etadi, [Blood Recipient History Observation](StructureDefinition-blood-recipient-history-observation.html) esa u tayanadigan retsipiyentning transfuzion va akusherlik anamnezini qayd etadi.
+
+[Donor so‘rovnomasi](forms.html#donor-questionnaire) o‘zbek, rus va ingliz tillarida 35 savol, bemor bilan [to‘ldirilgan javob namunasi](QuestionnaireResponse-example-donor-questionnaire-response.html) va qaysi javoblar chetlatishga olib kelishi mumkinligi haqidagi [Blood Service bosqichini](blood-service.html#interviewing) taqdim etadi. Donorni chetlatish sabablari kod tizimi qayta ishlatiladi. Dastur konteksti so‘rovnomani so'rovnomalar sahifasida guruhlaydi.
+
+[Qidiruv](search.html) sahifa sarlavhasidagi yangi maydondan ochiladi. U resurslarni sarlavhasi, nomi, URL yoki tavsifi bo'yicha, shuningdek kod tizimlari, qiymatlar to'plamlari va ConceptMaplardagi kodlar, atamalar va moslashtirishlarni ingliz, rus va o'zbek tillarida topadi. Natijalarni resurs turi bo'yicha filtrlash mumkin.
+
+UZ Core Observation asosidagi [Blood Service Registration Observation](StructureDefinition-blood-service-registration-observation.html) shaxsning qon xizmatida donor yoki retsipiyent sifatida ro'yxatga olinishini qayd etadi. U ro'yxatga olish raqami, bemor, sana va vaqt, Encounter va ijrochini o'z ichiga oladi. Komponent slayslari donor uchun donor toifasi, donatsiya to'lovi va turini, retsipiyent uchun XKT-10 bo'yicha tashxisni saqlaydi; retsipiyentni ro'yxatga olishda donor komponentlari bo'lmaydi. Misollar kadr donor, zaxira donor va retsipiyentni, retsipiyent uchun ro'yxatga olish Encounter'i va registrator Practitioner'ini qamrab oladi.
+
+Yordamchi terminologiya: ro'yxatga olish turlari ([ValueSet](ValueSet-blood-service-registration-type-vs.html)) va komponent kodlari uchun [qon xizmati kuzatuv turi](CodeSystem-blood-service-observation-type-cs.html) kod tizimi, [donor toifasi](ValueSet-donor-category-vs.html) qiymatlar to'plami (kadr donor uchun SNOMED CT `275561000`, zaxira donor uchun mahalliy [kod](CodeSystem-donor-category-cs.html)), [donatsiya to'lovi](CodeSystem-donation-compensation-cs.html) ([ValueSet](ValueSet-donation-compensation-vs.html)) uchun mahalliy kod tizimi, SNOMED CT [donatsiya turi](ValueSet-donation-type-vs.html) qiymatlar to'plami, hamda SNOMED CT kodlarining o'zbekcha va ruscha [tarjimalari](CodeSystem-blood-service-snomed-translations-cs.html). Ro'yxatga olish raqami yangi [qon xizmatida ro'yxatga olish raqami](NamingSystem-blood-registration-number-system.html) identifikator tizimidan foydalanadi: `https://dhp.uz/fhir/core/sid/doc/uz/blood-registration`.
+
 #### O'zgartirildi
 
 [011-shakl](StructureDefinition-form-011-hemodialysis-composition.html), [066-shakl](StructureDefinition-form-066-hospital-discharge-composition.html), [066-1-shakl](StructureDefinition-form-066-1-psychiatric-discharge-composition.html) va [130-shakl](StructureDefinition-form-130-laboratory-test-results-composition.html) Composition'lari endi `status` ni `final` ga qotirmaydi, shuning uchun hujjat [hayot sikli](document-statuses.html) bo'yicha `preliminary`, `amended` va `entered-in-error` holatlaridan o'ta oladi.
+
+066-shakl misolidagi ICHI kodlashlari ICHI `2026.9.17` versiyasini, [Cancer Condition](StructureDefinition-cancer-condition.html) misolidagi ICCC-3 kodlashi esa `0.13.0` versiyasini ko'rsatadi, UZ Core 0.13.0 talab qilganidek.
+
+[111-shakl](StructureDefinition-form-111-pregnant-woman-individual-card-composition.html) Composition'idagi CarePlan yozuvlari istalgan CarePlan emas, UZ Core CarePlan ga havola qiladi.
+
+[Amniotik suyuqlik xususiyatlari](ValueSet-amniotic-fluid-characteristic-vs.html) qiymatlar to'plami va 096-shakl SNOMED CT qo'shimchasi `168090003` uchun amaldagi `Amniotic fluid clear` ko'rinishidan foydalanadi.
+
+Har bir Questionnaire sahifasida shaklni NLM form viewer da ochgan havola endi uni [so'rovnomalar](forms.html) sahifasida ochadi, gepatit, bachadon bo'yni va sut bezi saratoni skriningi hamda 096-shakl sahifalari ham so'rovnomalarga o'sha yerga havola qiladi. Skrining xavfi so'rovnomalariga javob misollari so'rovnomalarga versiyasiz havola qiladi.
+
+Har bir tildagi resursning JSON nusxasi endi boshqa tillarni paketdagidek `translation` kengaytmalarida saqlaydi; avval ingliz, rus va o'zbek sahifalaridagi JSON'da ular olib tashlangan edi.
+
+Qo'llanma [UZ Core 0.13.0](https://dhp.uz/fhir/core/changelog.html) ga bog'liq. [Narcology and Psychiatry Flag](StructureDefinition-narcology-psychiatry-flag.html) [UZ Core Flag](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-flag.html) asosida, [Sick Leave CarePlan](StructureDefinition-sick-leave-careplan.html) esa [UZ Core CarePlan](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-careplan.html) asosida. Mahalliy `flag-status-cs` va `flag-status-vs` olib tashlandi: flag holati xuddi shu HL7 kodlariga ega UZ Core [Flag status](https://dhp.uz/fhir/core/uz/ValueSet-flag-status-vs.html) qiymatlar to'plamidan foydalanadi.
+
+#### Hujjatlashtirish
+
+[066-shakl](form-066-mapping.html) va [097-shakl](form-097-mapping.html) moslashtirish sahifalari tibbiy karta raqamini misollardagidek Composition.identifier ga emas, `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` tizimi bilan Encounter.identifier ga moslashtiradi.
+
+Har bir shakl moslashtirish sahifasi o'zining [shakllar sharhi](forms-overview.html) jildiga havola qiladi va har bir profilga faqat birinchi eslatilganda havola beradi. [Gepatit](hepatitis.html) sahifasidagi jadval sarlavhalari boshqa integratsiya sahifalariga mos keladi.
+
+[Shakllar sharhi](forms-overview.html) va uning 11 ta jild sahifasi diagrammalari bilan birga rus va o'zbek tillarida mavjud.
 
 ### Versiya 0.12.1
 
@@ -44,10 +175,6 @@ CarePlan ga har bir davr uchun bittadan [mehnatga layoqatsizlik davri](Structure
 Apgar komponentlari bahosi, chaqaloq terisining asosiy rangi va chaqaloqni parvarish qilish joyi kodlar tizimlari va qiymatlar to'plamlari (`apgar-component-score-cs`, `newborn-skin-color-basic-cs`, `newborn-care-location-cs` va ularning `-vs` qiymatlar to'plamlari) olib tashlandi. Ularga hech bir profil bog'lanmagan: 097-shakl Apgar bahosini LOINC bilan, teri rangini esa [Newborn Skin Color Detailed](ValueSet-newborn-skin-color-detailed-vs.html) to'plamidan kodlaydi.
 
 [111-shakl](StructureDefinition-form-111-pregnant-woman-individual-card-composition.html) ro'yxatga olish bo'limi yozuvlari [UZ Core Socioeconomic Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-socioeconomic-observation.html) ham bo'lishi mumkin. [Previous Pregnancy Outcome](ValueSet-form111-previous-pregnancy-outcome-vs.html) to'plamiga homila tushishi (SNOMED CT `17369002`) qo'shildi. [111-shakl xaritalashi](form-111-mapping.html) Composition.status hayot siklini tavsiflaydi: karta ochiq bo'lganda `preliminary`, yopilgandan keyin `final`, keyingi tuzatishlar uchun `amended` va karta xato sifatida bekor qilinsa `entered-in-error`. [Homilador ayol individual kartasi raqami](NamingSystem-antenatal-card-number-system.html) Encounter.identifier da emas, EpisodeOfCare.identifier da uzatiladi.
-
-#### Hujjatlashtirish
-
-[Shakllar sharhi](forms-overview.html) va uning 11 ta jild sahifasi diagrammalari bilan birga rus va o'zbek tillarida mavjud.
 
 ### Versiya 0.12.0
 
@@ -121,7 +248,7 @@ Qo'llanma [UZ Core 0.11.0](https://dhp.uz/fhir/core/changelog.html) asosida yig'
 
 Skrining so'rovnomalari endi `Questionnaire.code` ni SNOMED CT da olib yuradi - dastur turi identifikatoridagi konseptning o'zi: [YuIK testoldi ehtimoli](Questionnaire-IhdPretestQuestionnaire.html), [fertillik](Questionnaire-FertilityQuestionnaire.html), [gelmintozlar](Questionnaire-HelminthScreeningQuestionnaire.html), [yurak-qon tomir xavfi](Questionnaire-CVDRiskScreeningQuestionnaire.html), [qandli diabet](Questionnaire-DiabetesScreeningQuestionnaire.html), [ko'krak bezi saratoni](Questionnaire-BreastCancerScreeningQuestionnaire.html), [onkogematologiya](Questionnaire-OncohematologyScreeningQuestionnaire.html) va [bachadon bo'yni saratoni](Questionnaire-CervicalCancerScreeningQuestionnaire.html). Ular avval UZ Core `screening-code-cs` kodini olib yurar edi, UZ Core 0.11.0 uni SNOMED CT foydasiga olib tashlaydi. [Serebrovaskulyar](Questionnaire-CerebrovascularScreeningQuestionnaire.html) so'rovnoma `screening-code-cs#mserv-0007-00003` ni saqlab qoladi, chunki unga mos SNOMED CT konsepti yo'q.
 
-[Skrining dasturi turi](NamingSystem-screening-program-type-identifier-system.html) identifikatori uchun SNOMED CT kodlari va `mserv-0007-00003` dan tashqari endi uchinchi qiymat ham tavsiflangan - `breast-cervical-unspecified`. Uni OPV (ВПЧ) skrining tizimi ko'krak bezi va bachadon bo'yni saratoni skriningi doirasida yaratilgan, lekin hech bir dasturga biriktirib bo'lmaydigan resursga yozadi: ICD-10 kodi hech bir dastur ro'yxatiga kirmaydigan yoki ikkalasiga ham kiradigan Condition, hamda RSNPMCOiR yoki RSNPMCZMiR filialiga yo'llanma. Bunday resurs dastur turining faqat bitta identifikatoriga ega bo'ladi.
+[Skrining dasturi turi](https://dhp.uz/fhir/core/uz/NamingSystem-uzb-health-program.html) identifikatori uchun SNOMED CT kodlari va `mserv-0007-00003` dan tashqari endi uchinchi qiymat ham tavsiflangan - `breast-cervical-unspecified`. Uni OPV (ВПЧ) skrining tizimi ko'krak bezi va bachadon bo'yni saratoni skriningi doirasida yaratilgan, lekin hech bir dasturga biriktirib bo'lmaydigan resursga yozadi: ICD-10 kodi hech bir dastur ro'yxatiga kirmaydigan yoki ikkalasiga ham kiradigan Condition, hamda RSNPMCOiR yoki RSNPMCZMiR filialiga yo'llanma. Bunday resurs dastur turining faqat bitta identifikatoriga ega bo'ladi.
 
 #### Hujjatlar
 
@@ -165,7 +292,7 @@ Skrining identifikator tizimlari endi `https://dhp.uz/fhir/core/sid/{namespace}/
 |---|---|---|
 | [Skrining yozuvi](NamingSystem-screening-identifier-system.html) | `https://dhp.uz/fhir/core/sid/uz/screening` | `https://dhp.uz/fhir/core/sid/doc/uz/screening` |
 | [Jamoat salomatligi holati](NamingSystem-ScreeningPublicHealthCaseNamingSystem.html) | `https://dhp.uz/fhir/core/sid/org/uz/screening` | `https://dhp.uz/fhir/core/sid/doc/uz/screening-case` |
-| [Skrining dasturi turi](NamingSystem-screening-program-type-identifier-system.html) | `https://dhp.uz/fhir/core/sid/uz/screening-program-type` | `https://dhp.uz/fhir/core/sid/prg/uz/program` |
+| [Skrining dasturi turi](https://dhp.uz/fhir/core/uz/NamingSystem-uzb-health-program.html) | `https://dhp.uz/fhir/core/sid/uz/screening-program-type` | `https://dhp.uz/fhir/core/sid/prg/uz/program` |
 
 O'zbekiston JSHSHIR nom tizimi olib tashlandi. JSHSHIR - UZ Core allaqachon `https://dhp.uz/fhir/core/sid/pid/uz/ni` sifatida belgilagan milliy identifikator; uni `https://dhp.uz/fhir/core/sid/uz/pinfl` o'rniga shu tizimda yuboring.
 
@@ -181,7 +308,7 @@ DMed foydalanadigan to'qqizta skrining so'rovnomasi ta'riflar sifatida nashr eti
 
 Ular uchun javoblar terminologiyasi tserebrovaskulyar so'rovnomaning [arterial bosim](CodeSystem-cerebrovascular-blood-pressure-status-cs.html), [xolesterin](CodeSystem-cerebrovascular-cholesterol-status-cs.html), [qandli diabet](CodeSystem-cerebrovascular-diabetes-status-cs.html), [yurak kasalliklari](CodeSystem-cerebrovascular-heart-condition-cs.html), [oilaviy anamnez](CodeSystem-cerebrovascular-family-history-cs.html), [chekish](CodeSystem-cerebrovascular-smoking-status-cs.html), [alkogol va stress](CodeSystem-cerebrovascular-alcohol-stress-level-cs.html) hamda [jismoniy faollik](CodeSystem-cerebrovascular-physical-activity-cs.html) javoblarini, [YuIK da ko'krak og'rig'i turini](CodeSystem-ihd-chest-pain-type-cs.html), shuningdek [qandli diabet](ValueSet-screening-diabetes-vs.html), [tamaki iste'moli](ValueSet-cvd-tobacco-use-vs.html), [bachadon bo'yni saratoni](ValueSet-cervical-cancer-screening-questionnaire-vs.html) va [fertillik](ValueSet-fertility-questionnaire-vs.html) javoblarining qiymatlar to'plamlarini qamrab oladi; oxirgi uchtasi SNOMED CT da kodlangan va o'zbekcha belgilarga ega.
 
-Bitta skrining dasturiga tegishli resurslar endi yangi [skrining dasturi turi](NamingSystem-screening-program-type-identifier-system.html) nom tizimidan identifikator olib yuradi, uning qiymati dasturning SNOMED CT kodidir. Uni ham DMed, ham OPV (ВПЧ) skrining tizimi klinik va ish jarayoni resurslariga yozadi, Patient, Practitioner va PractitionerRole ga esa yozmaydi.
+Bitta skrining dasturiga tegishli resurslar endi yangi [skrining dasturi turi](https://dhp.uz/fhir/core/uz/NamingSystem-uzb-health-program.html) nom tizimidan identifikator olib yuradi, uning qiymati dasturning SNOMED CT kodidir. Uni ham DMed, ham OPV (ВПЧ) skrining tizimi klinik va ish jarayoni resurslariga yozadi, Patient, Practitioner va PractitionerRole ga esa yozmaydi.
 
 Patomorfologik xulosa SNOMED CT qamramagan mahalliy kodlar bilan to'ldirildi: [bachadon bo'yni gistologiyasi morfologiyasi](CodeSystem-screening-cervical-histology-morphology-cs.html) kichik turlari, [bachadon bo'yni](CodeSystem-screening-cervical-material-type-cs.html) va [ko'krak bezi sitologiyasi](CodeSystem-screening-breast-cytology-material-type-cs.html) material turlari hamda [ko'krak beziga jarrohlik amaliyoti turlari](CodeSystem-screening-breast-surgical-procedure-type-cs.html). [Ko'krak bezi o'smasining gistologik turi](ValueSet-screening-breast-histologic-type-vs.html) sakkizta kichik tur bilan kengaydi.
 
@@ -219,7 +346,7 @@ SNOMED CT qamrab olgan mahalliy kodlar olib tashlandi va ularni qayta ifodalash 
 
 ##### Narkologiya
 
-Endi [narkologiya registri](narcology.html) qamrab olingan. [Narcology EpisodeOfCare](StructureDefinition-narcology-episode-of-care.html) - bu bemorning ro'yxatga olinishi bo'lib, u joylashtirilgan dinamik kuzatuv guruhini olib yuradi, [Narcology Observation](StructureDefinition-narcology-observation.html) - vrachlar-maslahat komissiyasining qarori, [Narcology and Psychiatry Flag](StructureDefinition-narcology-psychiatry-flag.html) esa - bemorni davolashdan oldin tibbiyot xodimi bilishi shart bo'lgan registr ma'lumotlari, masalan ijtimoiy xavflilik yoki majburiy davolash. Kuzatuv guruhlari [epizod turi guruhlari](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html) bilan, bayroqlar esa [registr bayrog'i](ValueSet-narcology-psychiatry-registry-flag-vs.html) va [bayroq holati](ValueSet-flag-status-vs.html) kodlari bilan kodlanadi; bu tizimlarning har biri SNOMED CT ga solishtirilgan: [tur guruhlari](ConceptMap-narcology-psychiatry-episode-of-care-type-group-to-snomed.html), [registr bayroqlari](ConceptMap-narcology-psychiatry-registry-flag-to-snomed.html) va [resurs turlari](ConceptMap-type-resource-to-snomed.html).
+Endi [narkologiya registri](narcology.html) qamrab olingan. [Narcology EpisodeOfCare](StructureDefinition-narcology-episode-of-care.html) - bu bemorning ro'yxatga olinishi bo'lib, u joylashtirilgan dinamik kuzatuv guruhini olib yuradi, [Narcology Observation](StructureDefinition-narcology-observation.html) - vrachlar-maslahat komissiyasining qarori, [Narcology and Psychiatry Flag](StructureDefinition-narcology-psychiatry-flag.html) esa - bemorni davolashdan oldin tibbiyot xodimi bilishi shart bo'lgan registr ma'lumotlari, masalan ijtimoiy xavflilik yoki majburiy davolash. Kuzatuv guruhlari [epizod turi guruhlari](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html) bilan, bayroqlar esa [registr bayrog'i](ValueSet-narcology-psychiatry-registry-flag-vs.html) va [bayroq holati](https://dhp.uz/fhir/core/uz/ValueSet-flag-status-vs.html) kodlari bilan kodlanadi; bu tizimlarning har biri SNOMED CT ga solishtirilgan: [tur guruhlari](ConceptMap-narcology-psychiatry-episode-of-care-type-group-to-snomed.html), [registr bayroqlari](ConceptMap-narcology-psychiatry-registry-flag-to-snomed.html) va [resurs turlari](ConceptMap-type-resource-to-snomed.html).
 
 ##### Psixiatriya
 

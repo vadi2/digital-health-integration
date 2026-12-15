@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "id": "orders-service-request-basis-vs",
+  "url": "https://terminology.dhp.uz/fhir/integrations/ValueSet/orders-service-request-basis-vs",
+  "name": "OrdersServiceRequestBasisVS",
+  "title": "ServiceRequest treatment bases",
+  "status": "draft",
+  "experimental": true,
+  "description": "ServiceRequest basis codes used in Uzbekistan healthcare workflow. Retired codes are left out, so new data cannot use them.",
+  "compose": {
+    "inactive": false,
+    "include": [
+      {
+        "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/orders-service-request-basis-cs"
+      }
+    ]
+  }
+}

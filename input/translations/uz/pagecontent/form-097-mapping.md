@@ -25,6 +25,8 @@ Composition'ning 11 ta bo'limining har biri o'z `section.code` qiymatiga ega (mo
 
 096 va 097-shakllar uchun umumiy bo'lgan tug'ruq ma'lumotlari subyekt sifatida onani va onaning tug'ruq Encounter'ini saqlaydi, shu sababli ikkala hujjat bir xil tug'ruqni bir xil biznes identifikatorlari bilan tavsiflaydi.
 
+Shakl 097 qachon yuboriladi: tirik tug'ilgan bola uchun - faqat yuboruvchi tizim chaqaloqni JShShIRga ega identifikatsiya qilingan bemorga bog'lagandan keyin; hujjatdagi Patient - JShShIR bo'yicha identifikatsiya qilingan shu bemor. Bunday bemorga bog'lanmagan chaqaloq yuborilmaydi, agar u bundan oldin vafot etmagan bo'lsa: bog'lanishdan oldin vafot etgan tirik tug'ilgan bola vafot qayd etilgandan so'ng darhol vaqtinchalik tibbiy karta raqami bilan yuboriladi, JShShIR esa berilsa keyingi versiyada qo'shiladi. O'lik tug'ilgan bola uchun shakl 097 tug'ruq bayonnomasidan so'ng darhol vaqtinchalik tibbiy karta raqami bilan yuboriladi, chunki unga JShShIR berilmaydi.
+
 To'liq namunaviy nusxa uchun [097-shakl misoli](Bundle-example-form-097-newborn-development.html)ga qarang.
 
 ---
@@ -41,12 +43,16 @@ To'liq namunaviy nusxa uchun [097-shakl misoli](Bundle-example-form-097-newborn-
 |----|----|------------|------|---------------|
 | Hujjat instansiyasi UUID | Идентификатор документа | Composition.identifier | `urn:ietf:rfc:3986` | urn:uuid:997f9511-f30c-52e5-b827-557766550097 |
 | Shakl raqami | Номер формы | Composition.identifier | `https://dhp.uz/fhir/core/sid/doc/uz/form-number` | 097 |
-| Hujjat holati | Статус документа | Composition.status | `preliminary` chaqaloq tug'ruqxonada bo'lganda, `final` chiqarish, o'tkazish yoki vafotda | final |
+| Hujjat holati | Статус документа | Composition.status | `final`, karta chiqarish, o'tkazish yoki vafotda yopilgach, o'lik tug'ilganda tug'ruq bayonnomasidan so'ng darhol, JShShIRga ega bemorga bog'lanishdan oldin vafot etgan tirik tug'ilgan bola uchun esa vafot qayd etilgandan so'ng darhol yuboriladi; avval yuborilgan hujjatning keyingi tahriri `amended` | final |
 | Hujjat turi | Тип документа | Composition.type | [Composition Type](https://terminology.dhp.uz/fhir/core/ValueSet/composition-type-vs) `emdoc-0010-0017` "Newborn development medical record", hamda LOINC `18842-5` "Discharge summary" | - |
 | Hujjat kategoriyasi | Категория документа | Composition.category | [Composition Category](https://terminology.dhp.uz/fhir/core/ValueSet/composition-category-vs) `Comp-001-0001` "Medical record" va [Document Category](ValueSet-document-category-vs.html) `form-097` "Newborn development medical record" | - |
 | Yangi tug'ilgan chaqaloq | Новорождённый | Composition.subject | [Patient](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-patient.html) | Karimov Aziz Shavkatovich |
+| Chaqaloqning JShShIRi | ПИНФЛ новорождённого | Patient.identifier[nationalId] | `system` `https://dhp.uz/fhir/core/sid/pid/uz/ni`<br>`type` `NI`; tirik tug'ilgan bola uchun majburiy: chaqaloq bog'langan identifikatsiya qilingan bemorning JShShIRi. O'lik tug'ilganda yo'q; bog'lanishdan oldin vafot etgan tirik tug'ilgan bolada faqat keyingi versiyada paydo bo'ladi | 50106260100012 |
+| Chaqaloqning vaqtinchalik identifikatori | Временный идентификатор новорождённого | Patient.identifier | `use` `temp`, `type` `MRT` "Temporary Medical Record Number"<br>`system` `https://dhp.uz/fhir/core/sid/pid/uz/prn/{soliq-id}/mrt` tug'ruqxona STIR bilan<br>`value` = yuboruvchi tizimdagi chaqaloqning ichki identifikatori. O'lik tug'ilgan bola va bog'lanishdan oldin vafot etgan tirik tug'ilgan bola uchun JShShIR o'rniga yuboriladi; STIR bo'lmasa, 097 yuborilmaydi. Hujjat avval faqat shu identifikator bilan yuborilgan bo'lsa, keyingi tahrirlarda u birinchi, JShShIR esa ikkinchi bo'lib qoladi | 3f6c2a9e-8b1d-4c7a-9e2f-5a1b7d0c4e88 |
+| Yozuv holati | Активность записи | Patient.active | JShShIR bo'yicha identifikatsiya qilingan chaqaloqda `true`; faqat vaqtinchalik identifikator bilan identifikatsiya qilingan chaqaloq uchun yuborilmaydi | true |
+| Vafot etgan | Умерший | Patient.deceased[x] | O'lik tug'ilgan yoki vafot etgan chaqaloqda: vafot vaqti ma'lum bo'lsa `deceasedDateTime` = vafot vaqti (o'lik tug'ilganda - tug'ilish vaqti), aks holda `deceasedBoolean` `true`; bola tirik ekan, yuborilmaydi | 2026-08-16 |
 | Tug'ruqxonada bo'lish davri | Пребывание в родильном доме | Composition.encounter | [Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html) | 2026-06-01 - 2026-06-07 |
-| Tibbiy karta raqami | Номер медицинской карты | [Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html).identifier | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | MRN-097-2026-0001 |
+| Tibbiy karta raqami | Номер медицинской карты | [Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html).identifier | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number`: axborot tizimi bergan gospitalizatsiya identifikatori | 20677 |
 | Davolovchi shifokor | Лечащий врач | Encounter.participant.actor | [PractitionerRole](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-practitioner-role.html) | Davolovchi neonatolog |
 | Hujjat shakllantirilgan sana | Дата составления документа | Composition.date | - | 2026-06-07T12:00:00+05:00 |
 | Hujjatni saqlagan foydalanuvchi | Пользователь, сохранивший документ | Composition.author | PractitionerRole, lavozimi noma'lum bo'lsa [Practitioner](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-practitioner.html) | Hamshira |
@@ -74,10 +80,16 @@ Bo'lim kodi: LOINC `57073-9` "Prenatal records".
 | Homiladorlik soni | Число беременностей | Observation.valueInteger | `code` LOINC `11996-6` "[#] Pregnancies" | 4 |
 | Tug'ruq soni | Число родов | Observation.valueInteger | `code` LOINC `11977-6` "[#] Parity" | 2 |
 | Homiladorlik muddati | Срок беременности | Observation.valueQuantity | `code` LOINC `18185-9` "Gestational age" | 40 wk |
+| Tug'ruqning alohida xususiyatlari | Особенности родов | Observation.valueString | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) `chr-0035-00012` "Special features of delivery", 111-shakldagi kabi | Spontaneous vaginal delivery, no complications |
 | Tug'ruqning birinchi davri | Первый период родов | Observation.valueString | `code` SNOMED CT `364329005` "Characteristic of first stage of labor" | First stage 6 h 20 min, regular contractions, no complications |
 | Tug'ruqning ikkinchi davri | Второй период родов | Observation.valueString | `code` SNOMED CT `364337002` "Characteristic of second stage of labor" | Second stage 25 min, spontaneous vaginal delivery |
+| I davr davomiyligi | Длительность I периода | Observation.valueQuantity (UCUM `min`) | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) SNOMED CT `169821004` "Duration of first stage of labor", daqiqalarda, 096-shakldagi kod | 380 min |
+| II davr davomiyligi | Длительность II периода | Observation.valueQuantity (UCUM `min`) | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) SNOMED CT `169822006` "Duration of second stage of labor", daqiqalarda, 096-shakldagi kod | 25 min |
+| III davr davomiyligi | Длительность III периода | Observation.valueQuantity (UCUM `min`) | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) SNOMED CT `169823001` "Duration of third stage of labor", daqiqalarda, 096-shakldagi kod | 10 min |
 | Homiladorlik asorati | Осложнение беременности | [Condition](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-condition.html).code | ICD-10 | `O24.4` "Diabetes mellitus arising in pregnancy" |
-| Amniotik suyuqlik ko'rinishi | Вид околоплодных вод | Observation.valueCodeableConcept | `code` LOINC `1887-9` "Appearance of amniotic fluid"<br>`value` [Amniotic Fluid Characteristic](ValueSet-amniotic-fluid-characteristic-vs.html) | Amniotic fluid - clear (`168090003`) |
+| Amniotik suyuqlik ko'rinishi | Вид околоплодных вод | Observation.valueCodeableConcept | `code` LOINC `1887-9` "Appearance of amniotic fluid"<br>`value` [Amniotic Fluid Characteristic](ValueSet-amniotic-fluid-characteristic-vs.html), yoki tavsif erkin matn bo'lsa, `valueString` | Amniotic fluid - clear (`168090003`) |
+| Onaning kuzatuvdagi muassasasi | Учреждение, где мать наблюдалась | Observation.valueBoolean; performer → [Organization](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-organization.html) | `code` [Medical and Obstetric History Codes](ValueSet-pregnancy-obstetric-history-code-vs.html) LOINC `75204-8` "Prenatal care indicator [CDC.CS]", 096-shakldagi bilan bir xil kod<br>`performer` = muassasa, shu bo'limda yuboriladi | true, Chilonzor tumani 5-son oilaviy poliklinika |
+| Suvsiz davr | Безводный период | Observation.valueQuantity (UCUM `h`), yoki qiymat erkin matn sifatida yuborilganda valueString | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) LOINC `106790-9` "Hours before delivery when membranes ruptured [Time]" | 6.5 h |
 | Naslli anamnez (ona) | Наследственный анамнез (мать) | FamilyMemberHistory.condition.code | `relationship` v3-RoleCode `MTH` "mother"<br>`code` ICD-10 | `E14.9` "Unspecified diabetes mellitus : Without complications" |
 | Naslli anamnez (ota) | Наследственный анамнез (отец) | FamilyMemberHistory.condition.code | `relationship` v3-RoleCode `FTH` "father"<br>`code` ICD-10 | `J45.9` "Asthma, unspecified" |
 
@@ -239,6 +251,10 @@ Bo'lim kodi: LOINC `8650-4` "Hospital discharge disposition note".
 | Chiqarishdagi umumiy holati | Общее состояние при выписке | Observation.valueCodeableConcept | `code` [Newborn Daily Monitoring](ValueSet-newborn-daily-monitoring-code-vs.html) `chr-0125-0009` "General condition of newborn"<br>`value` SNOMED CT `162669003` "Patient's condition satisfactory" yoki `162667001` "Patient's condition poor", per the Form 111 [general condition ConceptMap](ConceptMap-dmed-form-111-general-condition-cm.html) | Patient's condition satisfactory (`162669003`) |
 | Chiqarish tashxisi | Диагноз при выписке | Condition.code | ICD-10 | `Z38.0` "Singleton, born in hospital" |
 | Tavsiyalar | Рекомендации | Observation.valueString | `code` [Form 097 Observation Codes](ValueSet-form-097-observation-code-vs.html) `discharge-recommendations` "Recommendations at discharge" | Routine follow-up with district pediatrician within 3 days of discharge |
+| Chiqarilgan yoki o'tkazilgan sana | Дата выписки или перевода | Encounter.actualPeriod.end | - | 2026-06-07T10:00:00+05:00 |
+| Chiqarish natijasi | Исход (выписка, перевод, смерть) | Encounter.admission.dischargeDisposition | [Form 096 Hospitalization Outcome](ValueSet-form-096-hospitalization-outcome-vs.html), 096-shakldagi kabi | Discharged (`mserv-0004-00004`) |
+| O'tkazilgan muassasa | Учреждение перевода | Encounter.admission.destination → Organization | Organization | - |
+| Vafot etdi | Умер | Observation.valueDateTime | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) LOINC `81956-5` "Date and time of death [TimeStamp]", 096-shakldagi kabi<br>`value` = vafot etgan sana va vaqt. Chaqaloq Patient'i vafotni `deceased[x]`da ham yuboradi («Hujjat haqida ma'lumot» bo'limiga qarang). O'lik tug'ilish - homila natijasi `chr-0035-00013` (2-bo'lim) | 2026-06-03T04:20:00+05:00 |
 | Hamshiradan onaga topshirish | Передача от медсестры матери | [Provenance](https://hl7.org/fhir/R5/provenance.html).agent | `performer` hamshira, `custodian` ona | - |
 | Shifokor imzosi | Подпись врача | Provenance.signature | - | - |
 | Muassasalar orasida o'tkazish | Перевод между учреждениями | Provenance.agent | `informant` hamshira, `custodian` qabul qiluvchi tashkilot | - |
@@ -266,7 +282,7 @@ Bundle (document)
 ├── Patient (yangi tug'ilgan chaqaloq)
 ├── Patient[] (ona, ota)
 ├── RelatedPerson[] (ona, ota - chaqaloqning qonuniy vakillari sifatida)
-├── Organization (tug'ruqxona)
+├── Organization[] (tug'ruqxona, onaning kuzatuvdagi muassasasi)
 ├── Location (palata)
 ├── Encounter (chaqaloqning tug'ilishdan chiqarilishgacha bo'lishi; onaning tug'rug'i)
 ├── Practitioner[] / PractitionerRole[] (shifokor, hamshira)

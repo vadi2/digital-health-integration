@@ -162,3 +162,27 @@ Description: "Laterality of the anatomical site affected by the primary cancer."
 * value[x] 0..1
 * value[x] only CodeableConcept
 * valueCodeableConcept from CancerLateralityQualifierVS (required)
+
+Extension: OrdersFundingResolution
+Id: orders-funding-resolution
+Title: "Orders funding resolution"
+Description: "Legal resolution under which an Orders service is funded, additional to the UZ Core payment type."
+Context: ServiceRequest
+* ^status = #draft
+* ^experimental = true
+* extension 0..0
+* value[x] only CodeableConcept
+* value[x] 1..1
+* valueCodeableConcept from OrdersFundingResolutionVS (required)
+
+// dispensary registration (Д-учёт)
+Extension: DispensaryDiseaseEpisodicity
+Id: dispensary-disease-episodicity
+Title: "Dispensary Disease Episodicity"
+Description: "Whether the disease for which a patient is placed under dispensary observation was detected for the first time in the patient's life or for the first time in the current year."
+Context: Condition
+* ^status = #draft
+* ^experimental = true
+* value[x] 1..1
+* value[x] only CodeableConcept
+* valueCodeableConcept from DispensaryDiseaseEpisodicityVS (required)

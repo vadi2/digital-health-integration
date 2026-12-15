@@ -1,0 +1,22 @@
+@startuml orders-model-en
+hide circle
+hide empty members
+title How an Orders referral fits together
+
+class Patient [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-patient.html{Open the UZ Core Patient profile}]]
+class OrdersServiceRequest [[StructureDefinition-orders-servicerequest.html{Open the OrdersServiceRequest profile}]] #E8F0FE
+class OrdersReferralApprovalTask [[StructureDefinition-orders-referral-approval-task.html{Open the OrdersReferralApprovalTask profile}]] #E8F0FE
+class SocioeconomicObservation [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-socioeconomic-observation.html{Open the UZ Core SocioeconomicObservation profile}]]
+class Composition [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-composition.html{Open the UZ Core Composition profile}]]
+
+Patient "1" <-- "0..*" OrdersServiceRequest : « subject »
+OrdersServiceRequest "0..*" --> "0..*" SocioeconomicObservation : « supportingInfo »
+Patient "1" <-- "0..*" SocioeconomicObservation : « subject »
+OrdersReferralApprovalTask "0..*" --> "1" OrdersServiceRequest : « basedOn, focus »
+OrdersReferralApprovalTask "0..*" --> "0..*" OrdersReferralApprovalTask : « partOf »
+Patient "0..1" <-- "0..*" OrdersReferralApprovalTask : « for »
+Patient "0..*" <-- "0..*" Composition : « subject »
+
+caption Clinical graph: references to organizations, practitioners and other actors are left out to keep the diagram readable.
+
+@enduml

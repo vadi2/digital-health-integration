@@ -42,12 +42,13 @@ Bemorning Narkologiya registridagi ro‘yxati va dinamik kuzatuv guruhi [Narcolo
 
 **Examples:** [`example-narcology-episode-of-care`](EpisodeOfCare-example-narcology-episode-of-care.html)
 
-Episode bemorning ro‘yxatga olish holati, dinamik kuzatuv guruhi, epizod bilan bog‘liq tashxislar, bemor, mas'ul tashkilot, ro‘yxatga olish davri va mas'ul mutaxassisni o‘z ichiga oladi.
+Episode bemorning ro‘yxatga olish holati, xizmat turi, dinamik kuzatuv guruhi, epizod bilan bog‘liq tashxislar, bemor, mas'ul tashkilot, ro‘yxatga olish davri va mas'ul mutaxassisni o‘z ichiga oladi.
 
 | Qayd etiladigan ma'lumot | Value set | Misol kodi | Saqlanadi |
 | :--- | :--- | :--- | :--- |
 | Identifikator | - | `https://dhp.uz/fhir/core/sid/reg/uz/narco` | `identifier` |
 | Ro‘yxatga olish holati | [EpisodeOfCareStatusVS](https://terminology.dhp.uz/fhir/core/ValueSet/episode-of-care-status-vs) | `active` | `status` |
+| Xizmat turi | [EpisodeOfCareTypeVS](https://dhp.uz/fhir/core/ValueSet-episode-of-care-type-vs.html) | `chr-0130-0001` (Dispanser kuzatuvi) | `type[serviceType]` |
 | Dinamik kuzatuv guruhi | [NarcologyPsychiatryEpisodeOfCareTypeGroupVS](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html) | `narcr0001-00001` | `type[group]` |
 | Tashxis | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `F15.1` | `diagnosis.condition` |
 | Tashxisdan foydalanish turi | Encounter Diagnosis Use | `working` | `diagnosis.use` |
@@ -213,7 +214,7 @@ Tibbiyot xodimlari bemorni baholash va davolashda bilishi kerak bo‘lgan Narkol
 
 | Qayd etiladigan ma'lumot | Value set | Misol kodi | Saqlanadi |
 | :--- | :--- | :--- | :--- |
-| Flag holati | [FlagStatusVS](ValueSet-flag-status-vs.html) | `active` | `status` |
+| Flag holati | [FlagStatusVS](https://dhp.uz/fhir/core/uz/ValueSet-flag-status-vs.html) | `active` | `status` |
 | Registr flag kodi | [NarcologyPsychiatryRegistryFlagVS](ValueSet-narcology-psychiatry-registry-flag-vs.html) | `registri0001-00002` | `code` |
 | Bemor | - | [UZCorePatient](https://dhp.uz/fhir/core/StructureDefinition/uz-core-patient) ga reference | `subject` |
 | Amal qilish davri | - | `2026-03-12` | `period` |
@@ -259,7 +260,7 @@ To‘liq mapping [Narcology and Psychiatry Registry Flags to SNOMED CT](ConceptM
 | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `Condition.code` | Narkologik tashxis |
 | [DisabilityVS](https://terminology.dhp.uz/fhir/core/ValueSet/disability-vs) | `Condition.severity` | Nogironlik darajasi |
 | [NarcologyPsychiatryRegistryFlagVS](ValueSet-narcology-psychiatry-registry-flag-vs.html) | `Flag.code` | Narkologiya registri flaglari |
-| [FlagStatusVS](ValueSet-flag-status-vs.html) | `Flag.status` | Flag hayotiy sikli |
+| [FlagStatusVS](https://dhp.uz/fhir/core/uz/ValueSet-flag-status-vs.html) | `Flag.status` | Flag hayotiy sikli |
 
 ---
 

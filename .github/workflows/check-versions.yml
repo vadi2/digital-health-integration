@@ -4,6 +4,12 @@ on:
   push:
     branches: [ main ]
   pull_request:
+    # edited: the marker check reads the issues the description closes
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  issues: read
 
 jobs:
   versions:
@@ -11,6 +17,20 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+
+      - name: Check CORE-RELEASE markers against needs-core-release issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_REF: ${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # A PR that bumps version: is a prepare-release PR, which no stopgap may outlive.
+          ARGS=""
+          if [ -n "$BASE_REF" ]; then
+            git fetch --depth=1 origin "$BASE_REF"
+            if git diff FETCH_HEAD -- sushi-config.yaml | grep -qE '^[+-]version:'; then ARGS=--release; fi
+          fi
+          python3 .github/scripts/check_core_release_markers.py $ARGS
 
       - name: Install Sushi
         run: sudo npm install -g fsh-sushi

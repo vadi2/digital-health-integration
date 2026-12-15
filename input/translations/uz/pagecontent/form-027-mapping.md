@@ -23,7 +23,7 @@ Ushbu sahifada [027-shakl](forms-volume-03-diagnostics-laboratory.html) (Tibbiy 
 
 Composition'ning 8 ta bo'limining har biri o'z `section.code`iga ega va shaklning shu qismiga tegishli resurslarni sanab o'tadi.
 
-To'liq namunaviy nusxa uchun [027-shakl ko'chirma misoli](Bundle-example-form-027-medical-record-extract.html)ga qarang.
+027-shakl yoki ambulator qabuldan yo'llanmada yuboriladi - bunda Encounter qabulning o'zi (`class` `AMB`) va hujjat gospitalizatsiya ServiceRequest'ini o'z ichiga oladi, yoki yo'llanmasiz shoshilinch yotqizishda yuboriladi - bunda Encounter gospitalizatsiyaning o'zi (`class` `IMP`) va ServiceRequest yuborilmaydi. Namunaviy nusxalar: [yo'llanma misoli](Bundle-example-form-027-medical-record-extract.html) va [shoshilinch yotqizish misoli](Bundle-example-form-027-emergency-admission.html).
 
 ---
 
@@ -41,7 +41,7 @@ To'liq namunaviy nusxa uchun [027-shakl ko'chirma misoli](Bundle-example-form-02
 | Hujjat UUID | Идентификатор документа | Composition.identifier | `urn:ietf:rfc:3986` | urn:uuid:861f9511-f30c-52e5-b827-557766550027 |
 | Shakl raqami | Номер формы | Composition.identifier | `https://dhp.uz/fhir/core/sid/doc/uz/form-number` | 027 |
 | Hujjat holati | Статус документа | Composition.status | [Hujjat holatlari](document-statuses.html): ko'chirma imzolangach `final`, keyingi tuzatishlar uchun `amended`, qaytarib olinganda `entered-in-error` | final |
-| Hujjat turi | Тип документа | Composition.type | [Composition Type](https://terminology.dhp.uz/fhir/core/ValueSet/composition-type-vs) `emdoc-0010-0106` "Extract from inpatient medical record", shuningdek LOINC `34133-9` "Summary of episode note" | - |
+| Hujjat turi | Тип документа | Composition.type | [Composition Type](https://terminology.dhp.uz/fhir/core/ValueSet/composition-type-vs) `emdoc-0010-0106` ambulator yoki statsionar kartadan ko'chirma uchun (ularni `Encounter.class` `AMB` yoki `IMP` farqlaydi), shuningdek LOINC `34133-9` "Summary of episode note" | - |
 | Hujjat kategoriyasi | Категория документа | Composition.category | [Composition Category](https://terminology.dhp.uz/fhir/core/ValueSet/composition-category-vs) `Comp-001-0001` "Medical record" va [Document Category](CodeSystem-document-category-cs.html) `form-027` "Extract from patient's medical record" | - |
 | Bemor | Пациент | Composition.subject | [Patient](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-patient.html) | Yusupova Nilufar Rustamovna |
 | Murojaat yoki statsionarda davolanish | Обращение или пребывание в стационаре | Composition.encounter | [Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html) | 2026-02-08 - 2026-02-10 |
@@ -60,8 +60,9 @@ Bo'lim kodi: LOINC `LP74442-2` "Admission Information".
 |----|----|------------|------|---------------|
 | Muassasa kodi | Код учреждения | [Organization](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-organization.html).identifier[taxId] | `system` `https://dhp.uz/fhir/core/sid/org/uz/soliq`<br>`type` `TAX` | 310271027 |
 | Muassasa nomi | Наименование учреждения | Organization.name | - | Chilonzor tuman poliklinikasi |
-| Bemorning ro'yxatdan o'tish raqami | Регистрационный номер пациента | Encounter.identifier | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | MRN-027-2026-0124 |
-| Bemor turi | Тип пациента | Encounter.class | v3-ActCode | `AMB` "ambulatory" |
+| Bemorning ro'yxatdan o'tish raqami | Регистрационный номер пациента | Patient.identifier[healthCardId], Med ID raqami bilan bir xil qiymat | `system` `https://dhp.uz/fhir/core/sid/pid/uz/hc`<br>`type` `HC` | HC-2026-00027 |
+| Tibbiy holat raqami | Номер случая (эпизода) DMED | Encounter.identifier: ambulator tibbiy holat raqami; gospitalizatsiya identifikatoridan farq qiladi. Manbada tibbiy holat bo'lmasa uzatilmaydi. | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-case-number` | 2181164 |
+| Bemor turi | Тип пациента | Yo'llanma bo'yicha davolash turi, "7. Keyingi tadbirlar" dagi ServiceRequest.orderDetail ga yuboriladi. Qabulning Encounter.class qiymati `AMB`, tibbiy holat statsionar bo'lsa `IMP` | v3-ActCode | `AMB` "ambulatory" |
 | Murojaat sanasi | Дата подачи заявления | Encounter.actualPeriod.start | - | 2026-02-08T09:00:00+05:00 |
 | Chiqarilgan sana | Дата выписки | Encounter.actualPeriod.end | - | 2026-02-10T09:00:00+05:00 |
 
@@ -78,7 +79,7 @@ Bo'lim kodi: LOINC `45970-1` "Demographic information section".
 | Bemor FISh | ФИО пациента | Patient.name.text | - | Yusupova Nilufar Rustamovna |
 | Bemor tug'ilgan sanasi | Дата рождения | Patient.birthDate | - | 1988-07-22 |
 | Bemor jinsi | Пол пациента | Patient.gender; gender.extension[gender-other] | [Administrative Gender](https://dhp.uz/fhir/core/en/ValueSet-administrative-gender-vs.html); `other` uchun [Gender Other](https://dhp.uz/fhir/core/en/StructureDefinition-gender-other.html) kengaytmasi majburiy | `female` |
-| Bemor fuqaroligi | Гражданство пациента | Patient.extension[citizenship] | ISO 3166-1 | `UZ` "Uzbekistan" |
+| Bemor fuqaroligi | Гражданство пациента | Patient.extension[citizenship].extension[code] | [ISO 3166](https://dhp.uz/fhir/core/en/ValueSet-iso-3166-2-vs.html) | `UZ` "Uzbekistan" |
 | Bemor Pasport seriyasi va № | Серия и № паспорта | Patient.identifier[passportLocal] | `system` `https://dhp.uz/fhir/core/sid/pid/uz/ppn/local`<br>`type` `PPN` | AC7654321 |
 
 ---
@@ -99,14 +100,15 @@ Bo'lim kodi: LOINC `56799-0` "Address".
 
 Bo'lim kodi: LOINC `42349-1` "Reason for referral (narrative)".
 
-Har bir tashxis [Diagnosis Role](CodeSystem-diagnosis-role-integration.html) kod tizimidan `Condition.category` bilan belgilanadi va Composition'ning mos quyi bo'limiga joylashtiriladi: Asosiy tashxis - `main`, Asorati - `complication`, Yo'ldosh kasallik - `concomitant`.
+Har bir tashxis [Diagnosis Role](CodeSystem-diagnosis-role-integration.html) kod tizimidan `Condition.category` bilan belgilanadi va Composition'ning mos quyi bo'limiga joylashtiriladi: Asosiy tashxis - `main`, Asorati - `complication`, Yo'ldosh kasallik - `concomitant`. Qog'oz shaklda shu uchta rol bosiladi; fon va raqobat kasalliklari qayd etilgan bo'lsa, `background` va `competing` quyi bo'limlariga yoziladi. DMED tashxis turi rolga [ushbu ConceptMap](ConceptMap-dmed-form-027-diagnosis-type-cm.html) bo'yicha moslashtiriladi. 16-17-bandlardagi muassasa (Yo'llagan muassasa) - bemor yo'llangan shifoxona; u keyingi tadbirlar bo'limidagi ServiceRequest.performer ga yoziladi.
 
 | UZ | RU | FHIR yo'li | Kod | Misol qiymati |
 |----|----|------------|------|---------------|
-| Yo'llagan muassasa | Направившее учреждение | Encounter.admission.origin | Organization | Yakkasaroy tuman oilaviy poliklinikasi |
 | Asosiy tashxis | Основной диагноз | [Condition](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-condition.html).code | ICD-10 | `J18.9` "Pneumonia, unspecified" |
 | Asorati | Осложнение | Condition.code; category | ICD-10; [Diagnosis Role](CodeSystem-diagnosis-role-integration.html) `complication` | `J90` "Pleural effusion, not elsewhere classified" |
-| Yo'ldosh kasallik | Сопутствующее заболевание | Condition.code | ICD-10 | `E66.9` "Obesity, unspecified" |
+| Yo'ldosh kasallik | Сопутствующее заболевание | Condition.code; category | ICD-10; [Diagnosis Role](CodeSystem-diagnosis-role-integration.html) `concomitant` | `E66.9` "Obesity, unspecified" |
+| Fon tashxis | Фоновое заболевание | Condition.code; category | ICD-10; [Diagnosis Role](CodeSystem-diagnosis-role-integration.html) `background` | - |
+| Raqobat tashxis | Конкурирующее заболевание | Condition.code; category | ICD-10; [Diagnosis Role](CodeSystem-diagnosis-role-integration.html) `competing` | - |
 
 ---
 
@@ -131,7 +133,7 @@ Bo'lim kodi: LOINC `18776-5` "Plan of care note".
 
 | UZ | RU | FHIR yo'li | Kod | Misol qiymati |
 |----|----|------------|------|---------------|
-| Davolash | Лечение | [CarePlan](https://hl7.org/fhir/R5/careplan.html).activity.performedActivity.concept.text | - | Antipiretik terapiya, ko'p suyuqlik ichish |
+| Davolash | Лечение | [CarePlan](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-careplan.html).activity.performedActivity.concept.text | - | Antipiretik terapiya, ko'p suyuqlik ichish |
 | Tavsiyalar | Рекомендации | CarePlan.description | - | Statsionar davolash; 10-14 kundan keyin ko'krak qafasi rentgenogrammasini takrorlash |
 | Retsept | Рецепт | [MedicationRequest](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-medicationrequest.html).medication, [Medication](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-medication.html).code ga havola | XPN `https://terminology.dhp.uz/fhir/core/CodeSystem/inn-medication-name-cs` | `005325` "paracetamol" |
 | Dozalash | Дозировка | *(same MedicationRequest)* dosageInstruction.text; doseAndRate.doseQuantity | UCUM `mg` | 500 mg, harorat 38,5 °C dan oshganda, kuniga 3 martagacha |
@@ -145,8 +147,17 @@ Bo'lim kodi: LOINC `74213-0` "Discharge instructions".
 | UZ | RU | FHIR yo'li | Kod | Misol qiymati |
 |----|----|------------|------|---------------|
 | Kuzatuv | Наблюдение | CarePlan.description | - | Shifoxonadan chiqqandan keyin 1 oy davomida oilaviy poliklinikada kuzatuv |
-| Dispanserizatsiya | Диспансеризация | [EpisodeOfCare](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-episodeofcare.html).type[serviceType] | [Episode of Care Type](https://terminology.dhp.uz/fhir/core/ValueSet/episode-of-care-type-vs) | `mserv-0001-00001` "Preventive services" |
+| Dispanserizatsiya | Диспансеризация | [EpisodeOfCare](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-episodeofcare.html).type[serviceType] | [Episode of Care Type](https://terminology.dhp.uz/fhir/core/ValueSet/episode-of-care-type-vs) | `chr-0130-0001` "Dispensary observation" |
 | Shifoxonaga yotqazish | Госпитализация | [ServiceRequest](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-servicerequest.html).code | [Service Request Codes](https://terminology.dhp.uz/fhir/core/ValueSet/service-request-code-vs) | SNOMED CT `32485007` "Hospital admission" |
+| Statsionar tibbiy karta raqami | Номер стационарной медицинской карты | *(o'sha ServiceRequest)* identifier: axborot tizimi bergan gospitalizatsiya identifikatori, ushbu yo'llanma bo'yicha statsionar Encounter bilan bir xil qiymat | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | 20844 |
+| Yo'llangan muassasa | Учреждение, куда направлен пациент | *(o'sha ServiceRequest)* performer → Organization | `taxId` `https://dhp.uz/fhir/core/sid/org/uz/soliq` | Toshkent shahar 1-son klinik shifoxonasi |
+| Bo'lim | Отделение | *(o'sha ServiceRequest)* performer → Organization (bo'lim, shifoxonaning `partOf`) | `system` `https://dhp.uz/fhir/core/sid/uz/department-code` | 118, Pulmonologiya bo'limi |
+| Davolash turi | Вид лечения | *(o'sha ServiceRequest)* orderDetail.parameter: [Hospitalization referral order parameter](CodeSystem-hospitalization-referral-order-parameter-cs.html) dan `treatment-setting` kodi, valueCodeableConcept v3-ActCode `AMB` yoki `IMP`, [davolash turi ConceptMap](ConceptMap-dmed-form-027-hospitalization-type-cm.html) bo'yicha | v3-ActCode | `IMP` "inpatient encounter" |
+| Yo'llanma holati | Статус направления | *(o'sha ServiceRequest)* status | [Yo'llanma holati ConceptMap](ConceptMap-dmed-form-027-hospitalization-status-cm.html) bo'yicha; rad etish sababi note.text ga | `active` |
+| Gospitalizatsiya maqsadi | Цель госпитализации | *(o'sha ServiceRequest)* reason.concept, har bir maqsad uchun bittadan; `other` uchun matn reason.concept.text ga | [Hospitalization purpose](ValueSet-hospitalization-purpose-vs.html), [gospitalizatsiya maqsadi ConceptMap](ConceptMap-dmed-form-027-hospitalization-purpose-cm.html) bo'yicha | `mserv-0001-00004` "Davolash" |
+| Yotqazishga asos bo'lgan tashxis | Диагноз, обосновывающий госпитализацию | *(o'sha ServiceRequest)* reason.reference | Condition (asosiy tashxis) | J18.9 |
+| Izoh | Примечание | *(o'sha ServiceRequest)* note.text | - | Plevral suyuqlik nazorati uchun pulmonologiya bo'limiga. |
+| Yo'llovchi shifokor | Направивший врач | *(o'sha ServiceRequest)* requester | PractitionerRole | Ismoilova M.T. |
 
 ---
 
@@ -169,7 +180,7 @@ FHIR bu elementlarni talab qiladi, lekin qog'oz shaklda ular uchun maydon yo'q. 
 
 | Resurs | Element | Kod | Qiymat |
 |---|---|---|---|
-| Encounter | status | [Encounter Status](https://dhp.uz/fhir/core/en/ValueSet-encounter-status-vs.html) | `completed`, ko'chirma tegishli bo'lgan yotish yoki murojaat tugaganda |
+| Encounter | status | [Encounter Status](https://dhp.uz/fhir/core/en/ValueSet-encounter-status-vs.html) | `completed`, ko'chirma tegishli bo'lgan yotish yoki murojaat tugaganda; shoshilinch yotqizishda yotish davom etayotgan paytda `in-progress` |
 | Condition | clinicalStatus | [Clinical Status](https://dhp.uz/fhir/core/en/ValueSet-clinical-status-vs.html) | `active`, kasallik davom etayotganda, `resolved` - tugaganda |
 | Observation | status | [Observation Status](https://dhp.uz/fhir/core/en/ValueSet-observation-status-vs.html) | `final` |
 | DiagnosticReport | status | [Diagnostic Report Status](https://dhp.uz/fhir/core/en/ValueSet-diagnostic-report-status-vs.html) | `final`, natijalar berilganda |
@@ -177,7 +188,7 @@ FHIR bu elementlarni talab qiladi, lekin qog'oz shaklda ular uchun maydon yo'q. 
 | MedicationRequest | status; intent | [MedicationRequest Status](https://dhp.uz/fhir/core/en/ValueSet-medicationrequest-status-vs.html); [MedicationRequest Intent](https://dhp.uz/fhir/core/en/ValueSet-medicationrequest-intent-vs.html) | `active`; `order` (ko'chirma bilan berilgan retsept) |
 | CarePlan (kuzatuv) | status; intent | [RequestStatus](https://hl7.org/fhir/R5/valueset-request-status.html); [CarePlanIntent](https://hl7.org/fhir/R5/valueset-care-plan-intent.html) | `active`; `plan` |
 | EpisodeOfCare | status | [EpisodeOfCare Status](https://dhp.uz/fhir/core/en/ValueSet-episode-of-care-status-vs.html) | `active`, bemor dispanser hisobiga olinganda, undan oldin `planned` |
-| ServiceRequest | status; intent | [ServiceRequest Status](https://dhp.uz/fhir/core/en/ValueSet-service-request-status-vs.html); [Request Intent](https://dhp.uz/fhir/core/en/ValueSet-request-intent-vs.html) | `active`; `order` |
+| ServiceRequest | status; intent | [ServiceRequest Status](https://dhp.uz/fhir/core/en/ValueSet-service-request-status-vs.html); [Request Intent](https://dhp.uz/fhir/core/en/ValueSet-request-intent-vs.html) | [Yo'llanma holati ConceptMap](ConceptMap-dmed-form-027-hospitalization-status-cm.html) bo'yicha `active`, `completed` yoki `revoked`; `order` |
 
 ---
 
@@ -193,7 +204,7 @@ Bundle (hujjat)
 ├── Organization[] (ro'yxatga olgan va yo'llagan muassasa)
 ├── Practitioner[] (davolovchi shifokor, mas'ul shaxs)
 ├── PractitionerRole[] (davolovchi shifokor va mas'ul shaxs lavozimlari)
-├── Condition[] (asosiy tashxis, asorat, yo'ldosh kasallik)
+├── Condition[] (asosiy tashxis, asorat, yo'ldosh, fon va raqobat kasalliklari)
 ├── Observation[] (shikoyatlar, anamnez, klinik ko'rik, tahlil natijalari)
 ├── DiagnosticReport (diagnostik tekshiruvlar)
 ├── CarePlan[] (davolash va tavsiyalar, kuzatuv)

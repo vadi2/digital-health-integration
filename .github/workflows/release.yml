@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: read
 
 jobs:
   release:
@@ -46,6 +47,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check no stopgap still waits on a UZ Core release
+        run: python3 .github/scripts/check_core_release_markers.py --release
+
       - name: Install Jekyll
         run: sudo gem install jekyll
 
@@ -54,7 +58,7 @@ jobs:
 
       - name: Install IG publisher
         run: |
-          # Download the IG Publisher directly rather than via _updatePublisher.sh,
+          # Download the IG Publisher directly rather than via scripts/_updatePublisher.sh,
           # for the same reason as validate-docs.yml: that script gates on
           # `curl -sSf tx.fhir.org`, whose http root returns 404, aborting the build.
           mkdir -p input-cache
@@ -64,14 +68,27 @@ jobs:
 
       - name: Build IG
         env:
-          JAVA_TOOL_OPTIONS: "-Xmx6g -Dfile.encoding=UTF-8"
+          JAVA_TOOL_OPTIONS: "-Xmx8g -Dfile.encoding=UTF-8"
         run: |
           # Run the publisher directly against the working https terminology server;
-          # _genonce.sh would fall back to `-tx n/a` and skip terminology validation.
+          # scripts/_genonce.sh would fall back to `-tx n/a` and skip terminology validation.
           # -publish makes this a publication build. Without it the publisher marks
           # the package notForPublication with a file:// url, which packages2.fhir.org
           # rejects and which turns links from dependent guides into file:// links.
-          java -jar input-cache/publisher.jar -ig . -tx https://tx.fhir.org -publish https://dhp.uz/fhir/integrations
+          # -publish-allow-active-content: since IG Publisher 3.0.10 a publication build
+          # stops, as the HL7 ci-build does, on active content the ci-build forbids, such
+          # as scripts that aren't from a trusted template, so it would stop on the DHP
+          # theme's scripts and event handlers.
+          bash scripts/ci-publisher.sh -ig . -tx https://tx.fhir.org -publish https://dhp.uz/fhir/integrations -publish-allow-active-content
+
+      - name: Upload build resource diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ig-build-resources-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ig-build-resources.log
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Verify built package
         run: |

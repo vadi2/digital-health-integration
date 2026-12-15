@@ -1,0 +1,34 @@
+Element,Sub-element,Sub-element (level 2),Flags,Cardinality,Example (snapshot — остаток),Example (difference — утилизация),Type,Description & Constraints
+BloodInventoryReport,,,TU C,,,,UZCoreInventoryReport,"Профиль BloodInventoryReport (https://dhp.uz/fhir/integrations/StructureDefinition/blood-inventory-report) на основе UZCoreInventoryReport. Один профиль используется в двух случаях: остаток (countType = snapshot) и утилизация (countType = difference).
+Инварианты:
+bir-1: если countType = difference, обязательны operationType и operationTypeReason.
+bir-2: если countType = snapshot, operationType и operationTypeReason не заполняются.
+bir-3: если countType = snapshot, inventoryListing.item.item содержит concept; если difference — reference на UZCoreInventoryItem."
+status,,,?! Σ,1..1,active,active,code,"Статус отчёта. При создании — active; ошибочный отчёт переводится в entered-in-error.
+Binding: InventoryReportStatusVS — https://terminology.dhp.uz/fhir/core/ValueSet/inventory-report-status-vs (required)"
+countType,,,?! Σ C,1..1,snapshot,difference,code,"Вид отчёта: snapshot — остаток на складе; difference — утилизация единицы.
+Binding: InventoryCountTypeVS — https://terminology.dhp.uz/fhir/core/ValueSet/inventory-count-type-vs (required)"
+operationType,,,Σ C,0..1,— (не заполняется),invop-0001-00002,CodeableConcept,"Тип операции. Изменение: обязателен при countType = difference («Расход»); при snapshot не заполняется (bir-1, bir-2).
+Binding: InventoryOperationTypeVS — https://terminology.dhp.uz/fhir/core/ValueSet/inventory-operation-type-vs (extensible)"
+operationTypeReason,,,Σ C,0..1,— (не заполняется),invrs-0001-00012,CodeableConcept,"Причина утилизации. Изменение: обязательна при countType = difference; при snapshot не заполняется (bir-1, bir-2).
+Binding: InventoryOperationReasonVS — https://terminology.dhp.uz/fhir/core/ValueSet/inventory-operation-reason-vs (extensible)"
+reportedDateTime,,,Σ,1..1,2026-11-29T18:00:00+05:00,2026-11-29T15:20:00+05:00,dateTime,Дата и время формирования отчёта (момент события). Для countType = difference — дата и время утилизации.
+reporter,,,,0..1,"{""reference"":""PractitionerRole/4001""}","{""reference"":""PractitionerRole/4001""}",Reference(UZ Core Practitioner | UZ Core PractitionerRole | UZ Core Patient | UZ Core RelatedPerson | UZ Core Device),"Сотрудник, выполнивший операцию. Изменение: добавлен UZ Core PractitionerRole."
+inventoryListing,,,Σ,1..*,2 списка: мешки и литры,2 списка: мешки и литры,BackboneElement,Список по месту хранения. Для каждого места хранения передаются два списка с одинаковыми строками: в мешках и в литрах.
+,location,,,1..1,"{""reference"":""Location/1001""}","{""reference"":""Location/1001""}",Reference(UZ Core Location),Место хранения (UZCoreInventoryItem.instance.location).
+,itemStatus,,Σ,1..1,available,discarded,CodeableConcept,"Состояние учитываемых единиц: available — для snapshot; discarded — для difference. Изменение: кардинальность 0..1 → 1..1, привязка required.
+Binding: InventoryStatusVS — https://terminology.dhp.uz/fhir/core/ValueSet/inventoryitem-inventory-status-vs (required)"
+,item,,Σ,0..*,Строки: тип компонента × группа-Rh,Одна строка: утилизированная единица,BackboneElement,Строка отчёта: тип компонента × группа крови и резус-фактор → количество. Строки с нулевым количеством не передаются.
+,,category,Σ,1..1,278149003,278149003,CodeableConcept,"Группа крови и резус-фактор (один код SNOMED CT). Изменение: кардинальность 0..1 → 1..1, добавлена привязка.
+Binding: BloodGroupRhVS — https://terminology.dhp.uz/fhir/integrations/ValueSet/blood-group-rh-vs (required) — NEW"
+,,quantity,Σ,1..1,"Список 1: {""value"":42,""system"":""http://snomed.info/sct"",""code"":""732982009"",""unit"":""Bag""}
+Список 2: {""value"":18.9,""system"":""http://unitsofmeasure.org"",""code"":""L"",""unit"":""L""}","Список 1: {""value"":1,""system"":""http://snomed.info/sct"",""code"":""732982009"",""unit"":""Bag""}
+Список 2: {""value"":0.25,""system"":""http://unitsofmeasure.org"",""code"":""L"",""unit"":""L""}",Quantity,"Количество: мешки (SNOMED CT 732982009) или литры (UCUM L). Значения из разных списков не суммируются. Изменение: привязка единиц.
+Binding: BloodInventoryUnitVS — https://terminology.dhp.uz/fhir/integrations/ValueSet/blood-inventory-unit-vs (required) — NEW"
+,,item,Σ C,1..1,"{""concept"":{""coding"":[{""system"":""http://snomed.info/sct"",""code"":""431069006""}]}}","{""reference"":{""reference"":""InventoryItem/6001""}}",CodeableReference(UZ Core InventoryItem),"Тип компонента (concept) — для snapshot; ссылка на утилизированный UZCoreInventoryItem (reference) — для difference (bir-3). Изменение: цели ссылки ограничены UZ Core InventoryItem, привязка concept.
+Binding: BloodInventoryProductTypeVS — https://terminology.dhp.uz/fhir/integrations/ValueSet/blood-inventory-product-type-vs (required) — NEW"
+,,,,,,,,
+Legend,,,,,,,,
+,Изменённый элемент или ограничение (относительно UZCoreInventoryReport),,,,,,,
+,Новый ValueSet (integration IG) — синяя вкладка; отмечен «NEW» в строке Binding,,,,,,,
+,Внешний стандартный код (SNOMED CT / UCUM),,,,,,,

@@ -23,6 +23,8 @@ Each of the 11 sections of the Composition carries its own `section.code` (LOINC
 
 Delivery facts that Form 096 and Form 097 share keep the mother as their subject and the mother's delivery encounter, so the two documents describe the same delivery with the same business identifiers.
 
+When Form 097 is sent: for a live-born child, only after the sending system has linked the newborn to an identified patient with a PINFL; the document's Patient is that patient, identified by the PINFL. A newborn never linked to such a patient is not sent, unless the child dies first: a live-born child who dies before being linked is sent right after the death is recorded, with the temporary medical record number, and the PINFL is added in a later version if it is issued. For a stillborn child, Form 097 is sent right after the delivery record with the temporary medical record number, since no PINFL is issued.
+
 For a complete reference instance, see the [Form 097 newborn development example](Bundle-example-form-097-newborn-development.html).
 
 ---
@@ -39,12 +41,16 @@ For a complete reference instance, see the [Form 097 newborn development example
 |----|----|------------|------|---------------|
 | Hujjat instansiyasi UUID | Идентификатор документа | Composition.identifier | `urn:ietf:rfc:3986` | urn:uuid:997f9511-f30c-52e5-b827-557766550097 |
 | Shakl raqami | Номер формы | Composition.identifier | `https://dhp.uz/fhir/core/sid/doc/uz/form-number` | 097 |
-| Hujjat holati | Статус документа | Composition.status | `preliminary` while the newborn is in the maternity hospital, `final` at discharge, transfer or death | final |
+| Hujjat holati | Статус документа | Composition.status | `final`, sent once the record is closed at discharge, transfer or death, for a stillborn right after the delivery record, or for a live-born child who dies before being linked to a patient with a PINFL right after the death is recorded; a later revision of a document already sent is `amended` | final |
 | Hujjat turi | Тип документа | Composition.type | [Composition Type](https://terminology.dhp.uz/fhir/core/ValueSet/composition-type-vs) `emdoc-0010-0017` "Newborn development medical record", plus LOINC `18842-5` "Discharge summary" | - |
 | Hujjat kategoriyasi | Категория документа | Composition.category | [Composition Category](https://terminology.dhp.uz/fhir/core/ValueSet/composition-category-vs) `Comp-001-0001` "Medical record" and [Document Category](ValueSet-document-category-vs.html) `form-097` "Newborn development medical record" | - |
 | Yangi tug'ilgan chaqaloq | Новорождённый | Composition.subject | [Patient](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-patient.html) | Karimov Aziz Shavkatovich |
+| Chaqaloqning JShShIRi | ПИНФЛ новорождённого | Patient.identifier[nationalId] | `system` `https://dhp.uz/fhir/core/sid/pid/uz/ni`<br>`type` `NI`; required for a live-born child: the PINFL of the identified patient the newborn is linked to. A stillborn has none; a live-born child who died before being linked has it only in a later version | 50106260100012 |
+| Chaqaloqning vaqtinchalik identifikatori | Временный идентификатор новорождённого | Patient.identifier | `use` `temp`, `type` `MRT` "Temporary Medical Record Number"<br>`system` `https://dhp.uz/fhir/core/sid/pid/uz/prn/{soliq-id}/mrt` with the maternity hospital's tax ID<br>`value` = the internal newborn identifier assigned by the sending system. Sent instead of the PINFL for a stillborn and for a live-born child who died before being linked; no tax ID, no Form 097. A document already sent with only this identifier keeps it as the first identifier in later revisions, with the PINFL second | 3f6c2a9e-8b1d-4c7a-9e2f-5a1b7d0c4e88 |
+| Yozuv holati | Активность записи | Patient.active | `true` for a newborn identified by PINFL; not sent for a newborn identified only by the temporary identifier | true |
+| Vafot etgan | Умерший | Patient.deceased[x] | For a stillborn or a newborn who died: `deceasedDateTime` = the time of death (for a stillborn, the time of birth) when it is known, otherwise `deceasedBoolean` `true`; not sent while the child is alive | 2026-08-16 |
 | Tug'ruqxonada bo'lish davri | Пребывание в родильном доме | Composition.encounter | [Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html) | 2026-06-01 - 2026-06-07 |
-| Tibbiy karta raqami | Номер медицинской карты | [Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html).identifier | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | MRN-097-2026-0001 |
+| Tibbiy karta raqami | Номер медицинской карты | [Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html).identifier | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number`: the hospitalization identifier assigned by the information system | 20677 |
 | Davolovchi shifokor | Лечащий врач | Encounter.participant.actor | [PractitionerRole](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-practitioner-role.html) | Attending neonatologist |
 | Hujjat shakllantirilgan sana | Дата составления документа | Composition.date | - | 2026-06-07T12:00:00+05:00 |
 | Hujjatni saqlagan foydalanuvchi | Пользователь, сохранивший документ | Composition.author | PractitionerRole, or [Practitioner](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-practitioner.html) when the role is not known | Nurse |
@@ -72,10 +78,16 @@ Section code: LOINC `57073-9` "Prenatal records".
 | Homiladorlik soni | Число беременностей | Observation.valueInteger | `code` LOINC `11996-6` "[#] Pregnancies" | 4 |
 | Tug'ruq soni | Число родов | Observation.valueInteger | `code` LOINC `11977-6` "[#] Parity" | 2 |
 | Homiladorlik muddati | Срок беременности | Observation.valueQuantity | `code` LOINC `18185-9` "Gestational age" | 40 wk |
+| Tug'ruqning alohida xususiyatlari | Особенности родов | Observation.valueString | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) `chr-0035-00012` "Special features of delivery", as in Form 111 | Spontaneous vaginal delivery, no complications |
 | Tug'ruqning birinchi davri | Первый период родов | Observation.valueString | `code` SNOMED CT `364329005` "Characteristic of first stage of labor" | First stage 6 h 20 min, regular contractions, no complications |
 | Tug'ruqning ikkinchi davri | Второй период родов | Observation.valueString | `code` SNOMED CT `364337002` "Characteristic of second stage of labor" | Second stage 25 min, spontaneous vaginal delivery |
+| I davr davomiyligi | Длительность I периода | Observation.valueQuantity (UCUM `min`) | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) SNOMED CT `169821004` "Duration of first stage of labor", in minutes, same code as Form 096 | 380 min |
+| II davr davomiyligi | Длительность II периода | Observation.valueQuantity (UCUM `min`) | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) SNOMED CT `169822006` "Duration of second stage of labor", in minutes, same code as Form 096 | 25 min |
+| III davr davomiyligi | Длительность III периода | Observation.valueQuantity (UCUM `min`) | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) SNOMED CT `169823001` "Duration of third stage of labor", in minutes, same code as Form 096 | 10 min |
 | Homiladorlik asorati | Осложнение беременности | [Condition](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-condition.html).code | ICD-10 | `O24.4` "Diabetes mellitus arising in pregnancy" |
-| Amniotik suyuqlik ko'rinishi | Вид околоплодных вод | Observation.valueCodeableConcept | `code` LOINC `1887-9` "Appearance of amniotic fluid"<br>`value` [Amniotic Fluid Characteristic](ValueSet-amniotic-fluid-characteristic-vs.html) | Amniotic fluid - clear (`168090003`) |
+| Amniotik suyuqlik ko'rinishi | Вид околоплодных вод | Observation.valueCodeableConcept | `code` LOINC `1887-9` "Appearance of amniotic fluid"<br>`value` [Amniotic Fluid Characteristic](ValueSet-amniotic-fluid-characteristic-vs.html), or `valueString` when the description is free text | Amniotic fluid - clear (`168090003`) |
+| Onaning kuzatuvdagi muassasasi | Учреждение, где мать наблюдалась | Observation.valueBoolean; performer → [Organization](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-organization.html) | `code` [Medical and Obstetric History Codes](ValueSet-pregnancy-obstetric-history-code-vs.html) LOINC `75204-8` "Prenatal care indicator [CDC.CS]", same code as Form 096<br>`performer` = the facility, sent in this section | true, Chilonzor tumani 5-son oilaviy poliklinika |
+| Suvsiz davr | Безводный период | Observation.valueQuantity (UCUM `h`), or valueString when the value is supplied as free text | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) LOINC `106790-9` "Hours before delivery when membranes ruptured [Time]" | 6.5 h |
 | Naslli anamnez (ona) | Наследственный анамнез (мать) | FamilyMemberHistory.condition.code | `relationship` v3-RoleCode `MTH` "mother"<br>`code` ICD-10 | `E14.9` "Unspecified diabetes mellitus : Without complications" |
 | Naslli anamnez (ota) | Наследственный анамнез (отец) | FamilyMemberHistory.condition.code | `relationship` v3-RoleCode `FTH` "father"<br>`code` ICD-10 | `J45.9` "Asthma, unspecified" |
 
@@ -237,6 +249,10 @@ Section code: LOINC `8650-4` "Hospital discharge disposition note".
 | Chiqarishdagi umumiy holati | Общее состояние при выписке | Observation.valueCodeableConcept | `code` [Newborn Daily Monitoring](ValueSet-newborn-daily-monitoring-code-vs.html) `chr-0125-0009` "General condition of newborn"<br>`value` SNOMED CT `162669003` "Patient's condition satisfactory" or `162667001` "Patient's condition poor", per the Form 111 [general condition ConceptMap](ConceptMap-dmed-form-111-general-condition-cm.html) | Patient's condition satisfactory (`162669003`) |
 | Chiqarish tashxisi | Диагноз при выписке | Condition.code | ICD-10 | `Z38.0` "Singleton, born in hospital" |
 | Tavsiyalar | Рекомендации | Observation.valueString | `code` [Form 097 Observation Codes](ValueSet-form-097-observation-code-vs.html) `discharge-recommendations` "Recommendations at discharge" | Routine follow-up with district pediatrician within 3 days of discharge |
+| Chiqarilgan yoki o'tkazilgan sana | Дата выписки или перевода | Encounter.actualPeriod.end | - | 2026-06-07T10:00:00+05:00 |
+| Chiqarish natijasi | Исход (выписка, перевод, смерть) | Encounter.admission.dischargeDisposition | [Form 096 Hospitalization Outcome](ValueSet-form-096-hospitalization-outcome-vs.html), as in Form 096 | Discharged (`mserv-0004-00004`) |
+| O'tkazilgan muassasa | Учреждение перевода | Encounter.admission.destination → Organization | Organization | - |
+| Vafot etdi | Умер | Observation.valueDateTime | `code` [Labor, Delivery and Newborn Codes](ValueSet-labor-delivery-and-newborn-code-vs.html) LOINC `81956-5` "Date and time of death [TimeStamp]", as in Form 096<br>`value` = the date and time of death. The newborn Patient also carries the death in `deceased[x]` (see Document Information). A stillbirth is the birth outcome `chr-0035-00013` (section 2) | 2026-06-03T04:20:00+05:00 |
 | Hamshiradan onaga topshirish | Передача от медсестры матери | [Provenance](https://hl7.org/fhir/R5/provenance.html).agent | `performer` nurse, `custodian` mother | - |
 | Shifokor imzosi | Подпись врача | Provenance.signature | - | - |
 | Muassasalar orasida o'tkazish | Перевод между учреждениями | Provenance.agent | `informant` nurse, `custodian` receiving organization | - |
@@ -264,7 +280,7 @@ Bundle (document)
 ├── Patient (newborn)
 ├── Patient[] (mother, father)
 ├── RelatedPerson[] (mother, father - as legal relations to newborn)
-├── Organization (maternity hospital)
+├── Organization[] (maternity hospital, facility where the mother had prenatal care)
 ├── Location (ward)
 ├── Encounter (newborn's stay, birth to discharge; mother's delivery encounter)
 ├── Practitioner[] / PractitionerRole[] (physician, nurse)

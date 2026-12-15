@@ -1,5 +1,5 @@
 Profile: SickLeaveCarePlan
-Parent: CarePlan
+Parent: UZCoreCarePlan
 Id: sick-leave-careplan
 Title: "Sick Leave CarePlan"
 Description: "FHIR R5 CarePlan profile representing a Sick Leave case (LN lifecycle)"
