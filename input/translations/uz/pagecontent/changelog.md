@@ -1,3 +1,13 @@
+### Ishlab chiqilmoqda
+
+#### Qo'shildi
+
+[Shakllar ko'rgichi](form-explorer.html) har bir modellashtirilgan shaklni umumiy ko'rinish, ma'lumotlar jadvali, xarita va shakl ko'rinishida, maydon nomlari ingliz, o'zbek va rus tillarida ko'rsatadi. U moslashtirish sahifalari, Composition profillari va ular bog'langan terminologiya asosida yaratiladi, CI esa uning ma'lumotlari dolzarbligini tekshiradi.
+
+#### O'zgartirildi
+
+Documents menyusida har bir shaklning moslashtirish sahifasi o'rniga endi [shakllar sharhi](forms-overview.html) va shakllar ko'rgichi bor. Shakllar sharhiga ko'rgich va moslashtirish sahifalariga havola qiluvchi modellashtirilgan shakllar jadvali qo'shildi, [Questionnaires](forms.html) sahifasi esa ikkalasiga ham havola qiladi.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi
@@ -64,8 +74,6 @@ Integrations menyusidagi integratsiyalar alifbo tartibida joylashtirildi.
 
 [Dispensary Condition](StructureDefinition-dispensary-condition.html) bemor dispanser hisobiga olingan tashxisni qayd etadi. DMED `disease_nature` qiymati o'tkir va yarim o'tkir kasallik uchun HL7 `condition-diseaseCourse` kengaytmasida yoki hayotda yoki joriy yilda birinchi marta aniqlangan kasallik uchun yangi [Dispensary Disease Episodicity](StructureDefinition-dispensary-disease-episodicity.html) kengaytmasida, joriy yil uchun mahalliy `chr-0128-0005` dan tashqari SNOMED CT kodlari bilan yuboriladi. [DMED ConceptMap](ConceptMap-dmed-dispensary-disease-nature-to-dhp.html) har bir DMED qiymati uchun kodni beradi. Misollar [o'tkir miokard infarkti](Condition-example-dispensary-condition.html)ni uning [dispanser EpisodeOfCare](EpisodeOfCare-example-dispensary-episode-of-care.html)i bilan va [joriy yilda birinchi marta aniqlangan gipertenziya](Condition-example-dispensary-condition-first-this-year.html)ni ko'rsatadi.
 
-[Shakllar ko'rgichi](form-explorer.html) har bir modellashtirilgan shaklni umumiy ko'rinish, ma'lumotlar jadvali, xarita va shakl ko'rinishida, maydon nomlari ingliz, o'zbek va rus tillarida ko'rsatadi. U moslashtirish sahifalari, Composition profillari va ular bog'langan terminologiya asosida yaratiladi, CI esa uning ma'lumotlari dolzarbligini tekshiradi.
-
 #### O'zgartirildi
 
 [003-shakl](StructureDefinition-form-003-inpatient-medical-record-composition.html) bo'limlari va yakuniy tashxis rollari ixtiyoriy, shuning uchun hujjat faqat mavjud ma'lumotlarni yuboradi, yangi [qisman misol](Bundle-example-form-003-partial-inpatient-medical-record.html)dagi kabi. Vafotdan keyingi xulosa autopsiya hisoboti kodi o'rniga LOINC `47046-8` "Summary of death note" bilan kodlanadi, kasallik boshlanishidan yotqizishgacha o'tgan vaqt joriy DMED integratsiyasidan chiqarilgan, yillik yotqizishlar soni esa joriy yotqizishni ham o'z ichiga oladi. Encounter.identifier medical-record-number tizimida statsionar tibbiy karta raqamini saqlaydi; raqam bo'lim matnida ham qoladi. Encounter.length yuqoriga yaxlitlangan o'rin-kunlar sonini uzatadi. O'lchov sanasi bo'lmagan bo'y, vazn va harorat bo'lim matnida, og'riqsizlantirish usuli esa operatsiyaga izoh sifatida yuboriladi, shuning uchun og'riqsizlantirish usuli kod tizimi va qiymatlar to'plami olib tashlandi. Ma'muriy ma'lumotlar bo'limi to'lov turi uchun Coverage'ga ham havola qilishi mumkin, qabulda tekshiruv natijalari esa [Positive / Negative Result](ValueSet-positive-negative-result-vs.html) qiymatlar to'plamidan olinadi.
@@ -77,8 +85,6 @@ Integrations menyusidagi integratsiyalar alifbo tartibida joylashtirildi.
 [Blood Service Operations](CodeSystem-blood-component-processing-cs.html) (avvalgi nomi Blood component processing operations): qon mahsulotining sifat nazorati kodi qo'shildi.
 
 [Blood ServiceRequest](StructureDefinition-blood-servicerequest.html): active, completed va revoked holatlaridagi qon mahsuloti sifat nazorati misollari va ekspeditor PractitionerRole misoli qo'shildi.
-
-Documents menyusida har bir shaklning moslashtirish sahifasi o'rniga endi [shakllar sharhi](forms-overview.html) va shakllar ko'rgichi bor. Shakllar sharhiga ko'rgich va moslashtirish sahifalariga havola qiluvchi modellashtirilgan shakllar jadvali qo'shildi, [Questionnaires](forms.html) sahifasi esa ikkalasiga ham havola qiladi.
 
 Qo'llanma sahifalari [DHP dasturchilar hujjatlari](https://docs.dhp.uz/uz/) uslubida bezatilgan: Onest va JetBrains Mono shriftlari, DHP yashil ranglari va logotipi, yangilangan sarlavha, menyu, jadvallar, eslatmalar va nusxa olish tugmasi bilan kod bloklari. Sarlavhadagi mavzu menyusi yorug', qorong'i yoki tizimdagidek mavzuni tanlaydi.
 

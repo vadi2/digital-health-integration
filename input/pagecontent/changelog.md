@@ -1,3 +1,13 @@
+### In development
+
+#### Added
+
+[Form explorer](form-explorer.html) shows each modelled form as an overview, a data table, a mind map and a form preview, with field labels in English, Uzbek and Russian. It is generated from the mapping pages, the Composition profiles and the terminology they bind to, and CI checks that it stays current.
+
+#### Changed
+
+The Documents menu lists the [forms overview](forms-overview.html) and the form explorer instead of each form's mapping page. The forms overview gains a table of modelled forms that links to the explorer and the mapping pages, and the [Questionnaires](forms.html) page points to both.
+
 ### Version 0.15.0
 
 #### Added
@@ -64,8 +74,6 @@ DMED source code systems and [ConceptMaps](form-003-mapping.html) for Form 003 m
 
 DMED source code systems and [ConceptMaps](form-027-mapping.html) for Form 027 map diagnosis type and hospitalization type, purpose and status. The [Hospitalization purpose](CodeSystem-hospitalization-purpose-cs.html) and [Hospitalization referral order parameter](CodeSystem-hospitalization-referral-order-parameter-cs.html) code systems code the referral purposes that core `encounter-type-cs` lacks and the treatment setting, and a second [example](Bundle-example-form-027-emergency-admission.html) covers an emergency admission without a referral.
 
-[Form explorer](form-explorer.html) shows each modelled form as an overview, a data table, a mind map and a form preview, with field labels in English, Uzbek and Russian. It is generated from the mapping pages, the Composition profiles and the terminology they bind to, and CI checks that it stays current.
-
 #### Changed
 
 [Blood Service Operations](CodeSystem-blood-component-processing-cs.html), formerly Blood component processing operations, adds a code for blood product quality control.
@@ -79,8 +87,6 @@ DMED source code systems and [ConceptMaps](form-027-mapping.html) for Form 027 m
 [Form 027](StructureDefinition-form-027-medical-record-extract-composition.html) uses `emdoc-0010-0106` for both outpatient and inpatient extracts, and `Encounter.class` (`AMB` or `IMP`) tells them apart. The fixed `type` no longer carries the old display "Extract from inpatient medical record". Item 1 is the patient's Med ID, the outpatient visit is identified in the new [medical case number](NamingSystem-medical-case-number-system.html) system instead of the medical record number system, and background and competing diagnoses are sent alongside the three printed roles. The hospitalization request carries the assigned inpatient medical record number when available, the receiving hospital and department in `performer` and the treatment setting as an order detail.
 
 [Surgical procedure](StructureDefinition-form-066-surgical-procedure.html), formerly Form 066 Surgical Procedure, is no longer specific to form 066 and also profiles the operations in [form 003](form-003-mapping.html). Its id and canonical URL are unchanged.
-
-The Documents menu lists the [forms overview](forms-overview.html) and the form explorer instead of each form's mapping page. The forms overview gains a table of modelled forms that links to the explorer and the mapping pages, and the [Questionnaires](forms.html) page points to both.
 
 The guide depends on [UZ Core 0.14.0](https://dhp.uz/fhir/core/changelog.html).
 
