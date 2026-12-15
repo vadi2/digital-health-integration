@@ -1,0 +1,97 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 214,
+  "head_before": "5ead94a0b37f250cd62c2907e1e4609448caef3c",
+  "bucket": "author",
+  "fix_commits": [
+    {
+      "sha": "f1c0271",
+      "what": "Merged upstream main (0.15.0); resolved changelog conflicts by keeping main and moving the DMED entry into a new In development section (en/ru/uz)"
+    },
+    {
+      "sha": "d9c8069",
+      "what": "Stripped CRLF line endings from the 40 added ignoreWarnings.txt lines"
+    },
+    {
+      "sha": "ecb8ab6",
+      "what": "Replaced the new $medical-product-classification alias with the existing $atc alias"
+    },
+    {
+      "sha": "0c6a3c9",
+      "what": "Profile ids write the resource name as one word (dmed-inventoryitem, dmed-inventoryreport, dmed-supplydelivery, dmed-supplyrequest), changelog links updated"
+    },
+    {
+      "sha": "51c00ff",
+      "what": "Dropped 'Profile' and 'ValueSet' from the DMED profile and ValueSet titles"
+    }
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {
+      "kind": "mechanical",
+      "text": "Merged upstream main (0.15.0); resolved changelog conflicts by keeping main and moving the DMED entry into a new In development section (en/ru/uz)"
+    },
+    {
+      "kind": "mechanical",
+      "text": "Stripped CRLF line endings from the 40 added ignoreWarnings.txt lines"
+    },
+    {
+      "kind": "mechanical",
+      "text": "Replaced the new $medical-product-classification alias with the existing $atc alias"
+    },
+    {
+      "kind": "mechanical",
+      "text": "Profile ids write the resource name as one word (dmed-inventoryitem, dmed-inventoryreport, dmed-supplydelivery, dmed-supplyrequest), changelog links updated"
+    },
+    {
+      "kind": "mechanical",
+      "text": "Dropped 'Profile' and 'ValueSet' from the DMED profile and ValueSet titles"
+    },
+    {
+      "kind": "author",
+      "text": "DMEDDosageFormCS/VS and the ConceptMap duplicate the released dmed-prescription-dose-form-cs, dmed-prescription-dose-form-vs and dmed-prescription-dose-form-to-medication-doseform-cm (0.15.0): same 372 codes and displays. The two maps disagree on 36 source codes, e.g. DMED #1 'Aэрозоль для ингаляций' maps to AER102 'ingalyatsiya uchun dozalangan aerozol' in the released map and AER101 'aerozol' in the new one. Drop the new artifacts and fold any corrections into the existing map."
+    },
+    {
+      "kind": "author",
+      "text": "UnitOfPrimaryPackageCS (310 codes) and UnitOfSecondaryPackageCS (222 codes) mint local package units that core InventoryUnitVS already codes in SNOMED CT (e.g. pac-0001-00002 'Ampula' vs 732978007 'Ampule'). The DMED profiles rebind InventoryReport item.quantity, InventoryItem netContent/baseUnit, SupplyRequest quantity and SupplyDelivery suppliedItem.quantity away from core's extensible InventoryUnitVS to the local UnitOfPackageVS. Both lists also reuse one display for several codes (e.g. 'karton quti' on spac-0001-00006, -00072, -00222). Keep the DMED lists as source systems with a ConceptMap to InventoryUnitVS, or extend core."
+    },
+    {
+      "kind": "author",
+      "text": "DMEDMedication binds ingredient.strengthRatio numerator/denominator to package units, and the example encodes Diclofenac 75 mg/3 ml as 75 Ampoule / 1 Ampoule. Strength is mass per volume (UCUM mg / mL); the parent already binds the unit codes to MedicationTotalVolumeUnitsVS."
+    },
+    {
+      "kind": "author",
+      "text": "DMEDMedication rebinds doseForm from core MedicationDoseFormVS (extensible) to the local DMED ValueSet; the example sends only DMED #51 'Раствор для инъекций' (Injection solution) although it maps equivalent to SOL123 'inyeksiya uchun eritma', which the parent's extensible binding then requires. Also ask whether DMEDMedication is needed beside PrescriptionMedication."
+    },
+    {
+      "kind": "author",
+      "text": "FundingSourceExtension duplicates core MedicationAdministrationFundingSource (same FinancingSourceVS) but binds required where core binds extensible. Widen the core extension's context in a core PR, or justify a local one."
+    },
+    {
+      "kind": "author",
+      "text": "SupplyDeliveryReturnReason is free text, and nothing distinguishes a return from a transfer. Core InventoryOperationReasonVS already has invrs-0001-00007 'Return in', invrs-0001-00008 'Return to supplier' and invrs-0001-00011 'Write-off: damaged'. The id 'return-reason' is also very generic."
+    },
+    {
+      "kind": "author",
+      "text": "The examples do not tell one story. The SupplyRequest requests core example-neomycin-atc-medication (Neomycin) and is fulfilled with a Diclofenac lot. The InventoryItem 'Diclofenac ampoules' references core example-medication (Paracetamol). The PR's own example-dmed-medication-diclofenac is never referenced. One UUID 019a4b75-... is used as the requisition-line id, the delivery id and the report id, although they map to different DMED columns."
+    },
+    {
+      "kind": "author",
+      "text": "DMEDInventoryReport says countType = #snapshot but does not fix it."
+    },
+    {
+      "kind": "author",
+      "text": "The SupplyRequest groupIdentifier value is built as 'DMED-' + document_number, which modelling guidelines 2.8 forbids (scope the system by issuer instead). Is document_number unique across clinics?"
+    },
+    {
+      "kind": "author",
+      "text": "Naming: 'DMED' (the sending system) is in the profile names and ids, while sibling profiles are named after the integration area. Decide before release (breaking-change kind 1). The new profiles also have no intro/notes pages (guidelines 5.7)."
+    },
+    {
+      "kind": "author",
+      "text": "Three CodeSystems have more than 100 codes and are still in input/fsh (guidelines 5.1 / taxonomy 15 says to move them to input/manual-fsh with JSON in input/vocabulary). The move was not applied, because all three are expected to be dropped or reworked; apply it to whatever survives."
+    }
+  ]
+}
