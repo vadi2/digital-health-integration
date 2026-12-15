@@ -1,0 +1,14 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 205,
+  "head_before": "44b9ed8f63771913d3b01fa0082c9e74f5a8c646",
+  "bucket": "author",
+  "fix_commits": [],
+  "merged_main": false,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "Superseded by main: 0.15.0 release (#217, 75bcb1f) already has the workflow-statusReason extension, amend activity, aliases, en/ru/uz notes and changelog entry, and goes further with UZCoreProvenance (UZ Core 0.15.0 accepts a Flag target). All 8 files conflict; resolving to main leaves an empty diff. Close as superseded."},
+    {"kind": "author", "text": "CI ig-publisher red on the PR head; not investigated, moot because main already ships the change."}
+  ]
+}
