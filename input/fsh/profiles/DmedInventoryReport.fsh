@@ -1,6 +1,6 @@
 Profile: DMEDInventoryReport
 Parent: UZCoreInventoryReport
-Id: dmed-inventory-report
+Id: dmed-inventoryreport
 Title: "DMED InventoryReport Profile"
 Description: "Integration profile for absolute post-operation balance snapshot (countType = #snapshot) in DMED."
 * ^status = #active
@@ -34,7 +34,7 @@ Description: "Integration profile for absolute post-operation balance snapshot (
 * inventoryListing.item.quantity.value ^short = "Current remaining balance in package units"
 
 
-Instance: example-dmed-inventory-report-snapshot
+Instance: example-dmed-inventoryreport-snapshot
 InstanceOf: DMEDInventoryReport
 Title: "Example DMED InventoryReport - Snapshot"
 Description: "Example snapshot inventory report of warehouse stock balances after transaction execution."
@@ -52,6 +52,6 @@ Usage: #example
 * inventoryListing[0]
   * location = Reference(Location/example-location-2)
   * item[0]
-    * item.reference = Reference(InventoryItem/example-dmed-inventory-item-lot)
+    * item.reference = Reference(InventoryItem/example-dmed-inventoryitem-lot)
     * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
     * quantity.value = 120

@@ -1,6 +1,6 @@
 Profile: DMEDSupplyRequest
 Parent: UZCoreSupplyRequest
-Id: dmed-supply-request
+Id: dmed-supplyrequest
 Title: "DMED SupplyRequest Profile"
 Description: "Integration profile for department requisition line items (1 resource per requested line) in DMED."
 * ^status = #active
@@ -30,7 +30,7 @@ Description: "Integration profile for department requisition line items (1 resou
 * extension contains
     FundingSourceExtension named fundingSource 0..1 MS
 
-Instance: example-dmed-supply-request-line1
+Instance: example-dmed-supplyrequest-line1
 InstanceOf: DMEDSupplyRequest
 Title: "Example DMED SupplyRequest - Line Item 1"
 Description: "Example department supply requisition line item for medication."

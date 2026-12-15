@@ -2,7 +2,7 @@
 
 #### Added
 
-[DMED InventoryItem](StructureDefinition-dmed-inventory-item.html), [InventoryReport](StructureDefinition-dmed-inventory-report.html), [SupplyRequest](StructureDefinition-dmed-supply-request.html) and [SupplyDelivery](StructureDefinition-dmed-supply-delivery.html) carry DMED Sklad warehouse data: stock lots with their warehouse and funding source, stock snapshots after each operation, department requisition lines and transfers or returns between warehouses. Stocked items reference Pharmacommittee registry medications already in DHP. Quantities use the DMED [package units](ValueSet-unit-of-package-vs.html). Each inventory report is identified by its DMED transaction in the new [inventory report number](NamingSystem-uzb-inventory-report-number.html) naming system.
+[DMED InventoryItem](StructureDefinition-dmed-inventoryitem.html), [InventoryReport](StructureDefinition-dmed-inventoryreport.html), [SupplyRequest](StructureDefinition-dmed-supplyrequest.html) and [SupplyDelivery](StructureDefinition-dmed-supplydelivery.html) carry DMED Sklad warehouse data: stock lots with their warehouse and funding source, stock snapshots after each operation, department requisition lines and transfers or returns between warehouses. Stocked items reference Pharmacommittee registry medications already in DHP. Quantities use the DMED [package units](ValueSet-unit-of-package-vs.html). Each inventory report is identified by its DMED transaction in the new [inventory report number](NamingSystem-uzb-inventory-report-number.html) naming system.
 
 ### Version 0.15.0
 

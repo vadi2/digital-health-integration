@@ -1,6 +1,6 @@
 Profile: DMEDInventoryItem
 Parent: UZCoreInventoryItem
-Id: dmed-inventory-item
+Id: dmed-inventoryitem
 Title: "DMED InventoryItem Profile"
 Description: "Integration profile for warehouse lot tracking, serials, expiries, funding sources, and traceability in DMED."
 * ^status = #active
@@ -24,7 +24,7 @@ Description: "Integration profile for warehouse lot tracking, serials, expiries,
 * extension contains
     FundingSourceExtension named fundingSource 0..1 MS
 
-Instance: example-dmed-inventory-item-lot
+Instance: example-dmed-inventoryitem-lot
 InstanceOf: DMEDInventoryItem
 Title: "Example DMED InventoryItem - Ampoule Lot"
 Description: "Example inventory item lot of Diclofenac 75 mg/3 ml ampoules (10 ampoules per package) in Central Pharmacy warehouse."

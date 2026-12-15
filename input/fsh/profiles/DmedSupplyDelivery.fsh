@@ -1,6 +1,6 @@
 Profile: DMEDSupplyDelivery
 Parent: UZCoreSupplyDelivery
-Id: dmed-supply-delivery
+Id: dmed-supplydelivery
 Title: "DMED SupplyDelivery Profile"
 Description: "Integration profile for physical transfer of goods between warehouses and returns in DMED."
 * ^status = #active
@@ -31,7 +31,7 @@ Description: "Integration profile for physical transfer of goods between warehou
 * suppliedItem.extension contains
     SupplyDeliveryReturnReason named returnReason 0..1 MS
 
-Instance: example-dmed-supply-delivery-transfer
+Instance: example-dmed-supplydelivery-transfer
 InstanceOf: DMEDSupplyDelivery
 Title: "Example DMED SupplyDelivery - Transfer"
 Description: "Example physical supply delivery fulfillment for requested medication."
@@ -41,10 +41,10 @@ Usage: #example
 
 * identifier[delivery].value = "019a4b75-6e10-7bd0-96da-b49b87531024"
 
-* basedOn[0] = Reference(example-dmed-supply-request-line1)
+* basedOn[0] = Reference(example-dmed-supplyrequest-line1)
 
 * suppliedItem[0]
-  * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
+  * itemReference = Reference(InventoryItem/example-dmed-inventoryitem-lot)
   * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
   * quantity.value = 40
 
@@ -58,7 +58,7 @@ Usage: #example
 
 * receiver = Reference(Organization/example-organization)
 
-Instance: example-dmed-supply-delivery-return
+Instance: example-dmed-supplydelivery-return
 InstanceOf: DMEDSupplyDelivery
 Title: "Example DMED SupplyDelivery - Return"
 Description: "Example return of damaged ampoules from the receiving warehouse back to the source warehouse, with the return reason on the supplied item."
@@ -69,7 +69,7 @@ Usage: #example
 * identifier[delivery].value = "019a4b80-2c41-7d10-8e3a-3f6b1c2d9a51"
 
 * suppliedItem[0]
-  * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
+  * itemReference = Reference(InventoryItem/example-dmed-inventoryitem-lot)
   * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
   * quantity.value = 5
   * extension[returnReason].valueString = "Damaged ampoules found on receipt"

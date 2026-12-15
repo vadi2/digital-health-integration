@@ -2,7 +2,7 @@
 
 #### Добавлено
 
-[DMED InventoryItem](StructureDefinition-dmed-inventory-item.html), [InventoryReport](StructureDefinition-dmed-inventory-report.html), [SupplyRequest](StructureDefinition-dmed-supply-request.html) и [SupplyDelivery](StructureDefinition-dmed-supply-delivery.html) передают складские данные DMED Sklad: партии с их складом и источником финансирования, снимки остатков после каждой операции, строки требований отделений и перемещения или возвраты между складами. Партии ссылаются на лекарственные средства из реестра Фармкомитета, уже загруженные в DHP. Количества указываются в [единицах упаковки](ValueSet-unit-of-package-vs.html) DMED. Каждый отчёт об остатках идентифицируется транзакцией DMED в новой системе имён [номеров отчётов об остатках](NamingSystem-uzb-inventory-report-number.html).
+[DMED InventoryItem](StructureDefinition-dmed-inventoryitem.html), [InventoryReport](StructureDefinition-dmed-inventoryreport.html), [SupplyRequest](StructureDefinition-dmed-supplyrequest.html) и [SupplyDelivery](StructureDefinition-dmed-supplydelivery.html) передают складские данные DMED Sklad: партии с их складом и источником финансирования, снимки остатков после каждой операции, строки требований отделений и перемещения или возвраты между складами. Партии ссылаются на лекарственные средства из реестра Фармкомитета, уже загруженные в DHP. Количества указываются в [единицах упаковки](ValueSet-unit-of-package-vs.html) DMED. Каждый отчёт об остатках идентифицируется транзакцией DMED в новой системе имён [номеров отчётов об остатках](NamingSystem-uzb-inventory-report-number.html).
 
 ### Версия 0.15.0
 
