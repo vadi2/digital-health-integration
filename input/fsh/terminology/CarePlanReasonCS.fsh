@@ -15,7 +15,7 @@ Description: "Reasons for temporary incapacity of the DHP sick leave API"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Травма с временной утратой трудоспособности"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Temporary Disability"
+  * ^designation[=].value = "Injury with temporary loss of work capacity"
 
 * #MAT "Homiladorlik va tug'ruq ta'tili"
   * ^designation[0].language = #ru
