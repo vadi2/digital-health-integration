@@ -1,0 +1,22 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 169,
+  "head_before": "6ac4750e8108996520e2f09dc5e2df604436dc1e",
+  "bucket": "mechanical",
+  "fix_commits": [
+    {"sha": "875c38a", "what": "Merge upstream main; menu.xml keeps the PR's Form explorer entry in place of main's renamed per-form entries; sushi-config.yaml keeps main's form page titles and adds form-explorer.md"},
+    {"sha": "45c3bcd", "what": "Move the two form explorer changelog entries (en/ru/uz) from the released 0.14.0 section into a new In development section"},
+    {"sha": "2317ddb", "what": "Regenerate input/images/form-explorer/ data after the main merge so build_form_explorer.py --check passes"},
+    {"sha": "bbe4128", "what": "Add English explorer labels for 30 fields main added to the 003/096/097 mapping pages, drop 3 labels main renamed away, regenerate data"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "mechanical", "text": "Conflicts with main in input/includes/menu.xml and sushi-config.yaml (main renamed form page titles and menu entries in #208). Resolved by keeping the PR's menu change and main's titles."},
+    {"kind": "mechanical", "text": "After the merge the PR's changelog entries sat under the released Version 0.14.0 (main released 0.14.0 and 0.15.0). Moved to a new In development section in all three languages."},
+    {"kind": "mechanical", "text": "After the merge the new CI step build_form_explorer.py --check failed: explorer JSON stale for 003, 011, 027, 066, 066-1, 096, 097, 111, 130 and index. Regenerated."},
+    {"kind": "mechanical", "text": "30 field labels from main's mapping page changes had no English label in form-explorer-labels-en.json, 3 were unused. Added and removed."},
+    {"kind": "author", "text": "Non-blocking suggestion: the --check step runs after the 80+ minute IG Publisher build in validate-docs.yml and release.yml; it needs only SUSHI output, so it could run right after SUSHI to fail fast. Every future mapping page or profile change to a form must regenerate the data."}
+  ]
+}
