@@ -1,0 +1,69 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 9,
+  "head_before": "d1105097511b90d14d5cc29dd1f0dd4b8f7c796b",
+  "bucket": "author",
+  "fix_commits": [
+    {
+      "sha": "c12b98c",
+      "what": "PR commits replayed onto upstream main (unrelated histories); Aliases.fsh and Rulesets.fsh conflicts resolved additively in this commit"
+    },
+    {
+      "sha": "850326f",
+      "what": "Move UZSMIFContract.fsh into input/fsh/profiles"
+    },
+    {
+      "sha": "ebc4771",
+      "what": "Add changelog entries (en/ru/uz)"
+    }
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {
+      "kind": "mechanical",
+      "text": "PR branch is built on the pre-rewrite history and shares no merge base with current main. Its 4 commits were replayed onto main; Aliases.fsh (both sides added aliases) and Rulesets.fsh (main already has the PR's OriginalCodeSystem rulesets) were resolved additively."
+    },
+    {
+      "kind": "mechanical",
+      "text": "Profile file sat in input/fsh/ instead of input/fsh/profiles/ (AGENTS.md); moved."
+    },
+    {
+      "kind": "mechanical",
+      "text": "No changelog entries; added an In development > Added entry in en/ru/uz (main had no In development section after 0.15.0)."
+    },
+    {
+      "kind": "author",
+      "text": "Identifier systems break modelling guidelines 2.8: $smif-contract-id-system = https://dhp.uz/fhir/integrations/sid/smif/contract uses the integrations base and a non-existent namespace (a contract number belongs in core sid/doc/uz/...), no NamingSystem is added, the system is fixed on the whole identifier array instead of an open slice, and term.identifier (supplementary agreement number) has no system in profile or example."
+    },
+    {
+      "kind": "author",
+      "text": "Example signer[1].type uses $v3-ParticipationType#CONS, which does not exist in v3-ParticipationType (checked in hl7.terminology 7.5.0), so the IG Publisher will report a validation error; Contract.signer.type prefers contractsignertypecodes. No CI ran on this PR, so this was never validated."
+    },
+    {
+      "kind": "author",
+      "text": "Naming: UZ Core already calls the fund SHIF (State Health Insurance Fund: UZCoreOrganization identifier[shifId], example-organization-shif) while this PR uses SMIF in the profile, 5 CodeSystems, 5 ValueSets and the alias; the profile also uses a core-style UZ prefix (UZSMIFContract / uz-smif-contract / \"UZSMIF Contract\") that AGENTS.md says integration profiles drop. Author should pick the acronym, then rename (unreleased, so free now)."
+    },
+    {
+      "kind": "author",
+      "text": "Contract.term.asset modelling: scope and valuedItem.entityCodeableConcept are bound to the same SMIFAssetScopeVS and the example repeats the same code in both; unitPrice carries a per-period total without quantity/net; term.offer.decision ^short describes a Fund decision although the base binding is v3-ActConsentDirective; term.offer.party 2..2 restates subject/authority on every term without enforcing roles."
+    },
+    {
+      "kind": "author",
+      "text": "Terminology quality: codes are meaningful English words (budget-limit, oncology-fixed) rather than the xxx-0001-000NN style, and the axes overlap (oncology-fixed mixes funding article and payment model; reimbursement appears as contract type, funding article and payment model; fixed-payment asset scope vs fixed-monthly payment model). Recoding after release is breaking."
+    },
+    {
+      "kind": "author",
+      "text": "Reference target: author only Reference(UZCoreOrganization or Practitioner) should use UZCorePractitioner (guidelines 4)."
+    },
+    {
+      "kind": "author",
+      "text": "Example organizations: the Fund organization duplicates core example-organization-shif under a different Uzbek name (fondi vs jamg'armasi) with placeholder tax ID 000000000; the provider has no shifId."
+    },
+    {
+      "kind": "author",
+      "text": "No intro/notes pages for the profile (guidelines 5.7) and no integration page describing the SMIF/SHIF contract exchange."
+    }
+  ]
+}
