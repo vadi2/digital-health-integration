@@ -75,7 +75,20 @@ jobs:
           # -publish makes this a publication build. Without it the publisher marks
           # the package notForPublication with a file:// url, which packages2.fhir.org
           # rejects and which turns links from dependent guides into file:// links.
-          java -jar input-cache/publisher.jar -ig . -tx https://tx.fhir.org -publish https://dhp.uz/fhir/integrations
+          # -publish-allow-active-content: since IG Publisher 3.0.10 a publication build
+          # stops, as the HL7 ci-build does, on active content the ci-build forbids, such
+          # as scripts that aren't from a trusted template, so it would stop on the DHP
+          # theme's scripts and event handlers.
+          bash scripts/ci-publisher.sh -ig . -tx https://tx.fhir.org -publish https://dhp.uz/fhir/integrations -publish-allow-active-content
+
+      - name: Upload build resource diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ig-build-resources-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ig-build-resources.log
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Check form explorer data is current
         run: python3 .github/scripts/build_form_explorer.py --check

@@ -31,7 +31,7 @@ Epizod hisobga olish holatini, xizmat turini, dinamik kuzatuv guruhini, epizod b
 | :--- | :--- | :--- | :--- |
 | Identifikator | - | `https://dhp.uz/fhir/core/sid/reg/uz/psychiatry` | `identifier` |
 | Hisobga olish holati | [EpisodeOfCareStatusVS](https://terminology.dhp.uz/fhir/core/ValueSet/episode-of-care-status-vs) | `active` | `status` |
-| Xizmat turi | Episode Of Care Type | `mserv-0001-00004` (Davolash xizmatlari) | `type[serviceType]` |
+| Xizmat turi | [EpisodeOfCareTypeVS](https://dhp.uz/fhir/core/ValueSet-episode-of-care-type-vs.html) | `chr-0130-0001` (Dispanser kuzatuvi) | `type[serviceType]` |
 | Dinamik kuzatuv guruhi | [NarcologyPsychiatryEpisodeOfCareTypeGroupVS](ValueSet-narcology-psychiatry-episode-of-care-type-group-vs.html) | `psycr0001-00001` | `type[group]` |
 | Tashxis | [ConditionCodeVS](https://terminology.dhp.uz/fhir/core/ValueSet/condition-code-vs) | `F15.1` | `diagnosis.condition` |
 | Tashxisning maqsadi | Encounter Diagnosis Use | `working` | `diagnosis.use` |

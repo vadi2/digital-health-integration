@@ -264,7 +264,7 @@ InstanceOf: MedicationAdministration
 Usage: #inline
 * language = #en
 * status = #completed
-* medication.concept = $sct#372877000 "Heparin"
+* medication.concept = $inn-medication-name-cs#001646 "heparin sodium"
 * medication.concept.text = "Heparin"
 * subject = Reference(urn:uuid:b2c3d4e5-f6a7-8901-bcde-f12345678901)
 * encounter = Reference(urn:uuid:c3d4e5f6-a7b8-9012-cdef-123456789012)

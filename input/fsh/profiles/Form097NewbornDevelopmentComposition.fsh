@@ -8,7 +8,7 @@ Description: "Composition profile for Form 097 (Yangi tug'ilgan chaqaloq rivojla
 * identifier 1..*
 * identifier ^short = "Document instance UUID and form number (097)"
 
-* status ^short = "Document status: preliminary while the newborn is in the maternity hospital, final at discharge, transfer or death"
+* status ^short = "Document status: final, sent once the record is closed at discharge, transfer or death, for a stillborn right after the delivery record, or for a live-born child who dies before being linked to a patient with a PINFL right after the death is recorded; a later revision of a document already sent is amended"
 
 * type = $composition-type-cs#emdoc-0010-0017 "Newborn development medical record"
 * type ^short = "Form 097 document type (newborn development medical record); LOINC 18842-5 \"Discharge summary\" may be sent as an additional coding"
@@ -63,8 +63,8 @@ Description: "Composition profile for Form 097 (Yangi tug'ilgan chaqaloq rivojla
 * section[motherInformation].code = $loinc#57073-9 "Prenatal records"
 * section[motherInformation].code ^short = "Mother's PINFL, full name, date of birth, marital status, address, nationality, occupation, blood group and Rh of mother and father, gravidity, parity, gestational age, pregnancy complications, amniotic fluid, family history"
 * section[motherInformation].entry 1..*
-* section[motherInformation].entry only Reference(UZCorePatient or UZCoreRelatedPerson or UZCoreLocation or UZCoreObservation or UZCoreCondition or UZCoreProcedure or FamilyMemberHistory)
-* section[motherInformation].entry ^short = "Mother, father, maternal observations, pregnancy complications and family history"
+* section[motherInformation].entry only Reference(UZCorePatient or UZCoreRelatedPerson or UZCoreLocation or UZCoreOrganization or UZCoreObservation or UZCoreCondition or UZCoreProcedure or FamilyMemberHistory)
+* section[motherInformation].entry ^short = "Mother, father, facility where the mother had prenatal care, maternal observations, pregnancy complications and family history"
 
 // 2. Tug'ruq haqida ma'lumot
 * section[birthEvent].title 1..1

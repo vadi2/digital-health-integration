@@ -27,31 +27,37 @@
     </a>
     <ul class="dropdown-menu">
       <li>
+        <a href="ambulance.html">Ambulance</a>
+      </li>
+      <li>
+        <a href="blood-service.html">Blood Service</a>
+      </li>
+      <li>
+        <a href="cancer.html">Cancer</a>
+      </li>
+      <li>
         <a href="cervical-breast-cancer-screening.html">Cervical and Breast Cancer Screening</a>
+      </li>
+      <li>
+        <a href="hepatitis.html">Hepatitis</a>
+      </li>
+      <li>
+        <a href="narcology.html">Narcology</a>
+      </li>
+      <li>
+        <a href="orders.html">Orders</a>
+      </li>
+      <li>
+        <a href="prescription.html">Prescription</a>
+      </li>
+      <li>
+        <a href="psychiatry.html">Psychiatry</a>
       </li>
       <li>
         <a href="sick-leave.html">Sick Leave</a>
       </li>
       <li>
         <a href="dhis-tuberculosis.html">Tuberculosis (DHIS)</a>
-      </li>
-      <li>
-        <a href="narcology.html">Narcology</a>
-      </li>
-      <li>
-        <a href="psychiatry.html">Psychiatry</a>
-      </li>
-      <li>
-        <a href="cancer.html">Cancer</a>
-      </li>
-      <li>
-        <a href="hepatitis.html">Hepatitis</a>
-      </li>
-      <li>
-        <a href="blood-service.html">Blood Service</a>
-      </li>
-      <li>
-        <a href="orders.html">Orders</a>
       </li>
     </ul>
   </li>

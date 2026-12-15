@@ -60,7 +60,7 @@ InstanceOf: UZCoreEncounter
 Usage: #inline
 * status = #in-progress
 * identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
-* identifier.value = "412-2026" // Same inpatient medical record number as the section narrative
+* identifier.value = "20762" // Hospitalization identifier; card number 412-2026 is in the section text
 * type[nationalType] = $encounter-type-cs#mserv-0001-00004 "Treatment services"
 * class = $v3-ActCode#IMP "inpatient encounter"
 * subject = Reference(urn:uuid:00310002-0000-4000-8000-000000000000)

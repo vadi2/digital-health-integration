@@ -34,7 +34,7 @@ Usage: #example
 
 * language = #uz
 * status = #active
-* type[serviceType] = $episode-of-care-type#mserv-0001-00001 "Profilaktik"
+* type[serviceType] = $episode-of-care-type#chr-0130-0001 "Dispanser kuzatuvi"
 * diagnosis[0].condition = Reference(Condition/example-dispensary-condition)
 * diagnosis[0].use = $encounter-diagnosis-use-cs#final "Final"
 * patient = Reference(example-salim)

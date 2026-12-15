@@ -421,3 +421,50 @@ Usage: #example
 * location = Reference(Location/example-blood-service-laboratory)
 * focus = Reference(BiologicallyDerivedProduct/example-blood-component-product)
 * note.text = "Ehtiyotkorlik bilan qayta ishlang."
+
+Instance: example-blood-plasma-fractionation-order
+InstanceOf: BloodServiceRequest
+Title: "Example Blood ServiceRequest - Plasma Fractionation"
+Description: "A request from the blood service to send a fresh frozen plasma unit from its stock to a fractionation plant. The subject is the blood service location, the performer is the plant and the focus is the plasma unit."
+Usage: #example
+* language = #uz
+* status = #active
+* intent = #order
+* identifier[orderNumber].value = "XON-SR-2026-0016"
+* identifier[orderNumber].assigner = Reference(Organization/xonobod-medical-association)
+* requisition.value = "DON-2025-0088231"
+* requisition.assigner = Reference(Organization/xonobod-medical-association)
+* code.concept = BloodComponentProcessingCS#bcproc-0001-00005 "Fraksiyalashga yo‘naltirish"
+* subject = Reference(Location/example-blood-service-laboratory)
+* authoredOn = "2026-11-20T09:00:00+05:00"
+* requester = Reference(PractitionerRole/example-practitionerrole)
+* priority = #routine
+* occurrenceDateTime = "2026-11-25"
+* performer = Reference(Organization/example-plasma-fractionation-plant)
+* focus = Reference(BiologicallyDerivedProduct/example-blood-plasma-product)
+
+Instance: example-blood-plasma-product
+InstanceOf: UZCoreBiologicallyDerivedProduct
+Title: "Fresh frozen plasma component"
+Description: "A fresh frozen plasma unit separated from a whole blood donation and held in blood service stock until it is sent for fractionation."
+Usage: #example
+* identifier[unitNumber].value = "BB-COMP-2026-0002"
+* biologicalSourceEvent.system = $blood-donation-number
+* biologicalSourceEvent.value = "DON-2025-0088231"
+* productCategory = $product-category#fluid "Fluid"
+* productCode = $sct#346447007 "Fresh frozen plasma"
+* parent = Reference(BiologicallyDerivedProduct/example-blood-donation-product)
+* productStatus = $biologicallyderived-product-status#available "Available"
+
+Instance: example-plasma-fractionation-plant
+InstanceOf: UZCoreOrganization
+Title: "Plasma fractionation plant"
+Description: "A plant that fractionates plasma from blood services into plasma-derived medicinal products."
+Usage: #example
+* identifier[taxId].use = #official
+* identifier[taxId].type.coding[0].system = $identifier-type
+* identifier[taxId].type.coding[0].code = #TAX
+* identifier[taxId].system = $organization-tax-id-system-dhp
+* identifier[taxId].value = "309999999"
+* active = true
+* name = "Plazmani fraksiyalash korxonasi"

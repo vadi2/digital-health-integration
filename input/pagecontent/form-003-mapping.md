@@ -58,7 +58,7 @@ The same mapping can also be browsed as an overview, a data table, a mind map an
 | UZ | RU | FHIR Path | Code | Example |
 |----|----|------------|------|---------|
 | Muassasa nomi | Наименование учреждения | Organization.name | - | Toshkent shahar klinik shifoxonasi |
-| Statsionar bemorning tibbiy karta raqami | Медицинская карта стационарного больного | Encounter.identifier; Composition.section[administrativeInformation].text | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number`; assigned inpatient medical record number | 38-2026 |
+| Statsionar bemorning tibbiy karta raqami | Медицинская карта стационарного больного | Encounter.identifier; Composition.section[administrativeInformation].text | `system` `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number`: the hospitalization identifier assigned by the information system. The card number printed on the form goes into the section text | 20761; card 38-2026 |
 | Kasalxonaga yotqizilgan kun va vaqti | Дата и время поступления в стационар | Encounter.actualPeriod.start | - | 2026-02-08T10:00:00+05:00 |
 | Kasalxonadan chiqarilgan kun va vaqti | Дата и время выписки из стационара | Encounter.actualPeriod.end | - | 2026-02-18T09:00:00+05:00 |
 | Statsionar bo'limi | Отделение стационара | Encounter.location.location → [Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html) | - | Therapeutic department |

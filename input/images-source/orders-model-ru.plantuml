@@ -1,0 +1,22 @@
+@startuml orders-model-ru
+hide circle
+hide empty members
+title Как устроено направление Orders
+
+class Patient [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-patient.html{Открыть профиль UZ Core Patient}]]
+class OrdersServiceRequest [[StructureDefinition-orders-servicerequest.html{Открыть профиль OrdersServiceRequest}]] #E8F0FE
+class OrdersReferralApprovalTask [[StructureDefinition-orders-referral-approval-task.html{Открыть профиль OrdersReferralApprovalTask}]] #E8F0FE
+class SocioeconomicObservation [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-socioeconomic-observation.html{Открыть профиль UZ Core SocioeconomicObservation}]]
+class Composition [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-composition.html{Открыть профиль UZ Core Composition}]]
+
+Patient "1" <-- "0..*" OrdersServiceRequest : « subject »
+OrdersServiceRequest "0..*" --> "0..*" SocioeconomicObservation : « supportingInfo »
+Patient "1" <-- "0..*" SocioeconomicObservation : « subject »
+OrdersReferralApprovalTask "0..*" --> "1" OrdersServiceRequest : « basedOn, focus »
+OrdersReferralApprovalTask "0..*" --> "0..*" OrdersReferralApprovalTask : « partOf »
+Patient "0..1" <-- "0..*" OrdersReferralApprovalTask : « for »
+Patient "0..*" <-- "0..*" Composition : « subject »
+
+caption Клинический граф: ссылки на организации, медработников и других участников не показаны, чтобы схема оставалась читаемой.
+
+@enduml

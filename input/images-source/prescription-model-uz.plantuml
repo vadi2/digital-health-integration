@@ -1,0 +1,34 @@
+@startuml prescription-model-uz
+hide circle
+hide empty members
+title Retsept qanday tuzilgan
+
+class PrescriptionMedicationRequest [[StructureDefinition-prescription-medicationrequest.html{PrescriptionMedicationRequest profilini ochish}]] #E8F0FE
+class PrescriptionMedication [[StructureDefinition-prescription-medication.html{PrescriptionMedication profilini ochish}]] #E8F0FE
+class PrescriptionProvenance [[StructureDefinition-prescription-provenance.html{PrescriptionProvenance profilini ochish}]] #E8F0FE
+class PrescriptionMedicationDispense [[StructureDefinition-prescription-medicationdispense.html{PrescriptionMedicationDispense profilini ochish}]] #E8F0FE
+class PrescriptionMedicationAdministration [[StructureDefinition-prescription-medicationadministration.html{PrescriptionMedicationAdministration profilini ochish}]] #E8F0FE
+class Patient [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-patient.html{UZ Core Patient profilini ochish}]]
+class Condition [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-condition.html{UZ Core Condition profilini ochish}]]
+class Encounter [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-encounter.html{UZ Core Encounter profilini ochish}]]
+class CarePlan [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-careplan.html{UZ Core CarePlan profilini ochish}]]
+class ChargeItem [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-chargeitem.html{UZ Core ChargeItem profilini ochish}]]
+
+Patient "1" <-- "0..*" PrescriptionMedicationRequest : « subject »
+PrescriptionMedicationRequest "0..*" --> "1" PrescriptionMedication : « medication »
+PrescriptionMedicationRequest "0..*" --> "0..*" Condition : « reason »
+PrescriptionMedicationRequest "0..*" --> "0..1" Encounter : « encounter »
+PrescriptionProvenance "0..*" --> "1..*" PrescriptionMedicationRequest : « target »
+PrescriptionMedicationDispense "0..*" --> "1" PrescriptionMedicationRequest : « authorizingPrescription »
+PrescriptionMedicationDispense "0..*" --> "1" PrescriptionMedication : « medication »
+Patient "1" <-- "0..*" PrescriptionMedicationDispense : « subject »
+ChargeItem "0..1" --> "1" PrescriptionMedicationDispense : « service »
+PrescriptionMedicationAdministration "0..*" --> "0..1" PrescriptionMedication : « medication »
+PrescriptionMedicationAdministration "0..*" --> "0..1" CarePlan : « basedOn »
+PrescriptionMedicationAdministration "0..*" --> "0..1" Encounter : « encounter »
+Patient "1" <-- "0..*" PrescriptionMedicationAdministration : « subject »
+CarePlan "0..*" --> "0..*" Condition : « addresses »
+
+caption Klinik graf: diagramma o'qilishi oson bo'lishi uchun tashkilotlar, tibbiyot xodimlari va boshqa ishtirokchilarga havolalar ko'rsatilmagan.
+
+@enduml

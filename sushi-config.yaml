@@ -9,7 +9,7 @@ name: DHPintegrations
 title: Uzbekistan Digital Health Platform - Integrations
 description: Profiles for DHP integrations with systems in Uzbekistan
 status: draft # draft | active | retired | unknown
-version: 0.13.1
+version: 0.15.0
 fhirVersion: 5.0.0 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2025+
 releaseLabel: ci-build
@@ -25,11 +25,11 @@ publisher:
 # use cases, the value can be an object with keys for id, uri, and version.
 #
 dependencies:
-  # Match the UTG and extensions versions that uz.dhp.core 0.14.0 depends on.
+  # Match the UTG and extensions versions that uz.dhp.core 0.15.0 depends on.
   hl7.terminology.r5: 7.5.0
   hl7.fhir.uv.extensions.r5: 5.4.0
   hl7.fhir.uv.tools.r5: 1.3.0
-  uz.dhp.core: 0.14.0
+  uz.dhp.core: 0.15.0
   # R4-only package used cross-version for sdc-questionnaire-calculatedExpression (same as uz.dhp.core);
   # the resulting version-mismatch messages are suppressed in ignoreWarnings.txt
   hl7.fhir.uv.sdc: 3.0.0
@@ -78,6 +78,10 @@ parameters:
 
   produce-jekyll-data: true # resources in _data feed search-index.json for search.html
 
+  # DHP is published at dhp.uz, not on the HL7 ci-build: don't report what only the ci-build
+  # forbids, such as the theme's own scripts (IG Publisher 3.0.10+ checks every page for them)
+  no-cibuild-issues: true
+
   language-translations-mode: preserve # per-language JSON copies keep the other languages as translation extensions
 
   # multi-lingual support
@@ -99,25 +103,25 @@ pages:
   document-statuses.md:
     title: Document Statuses
   form-003-mapping.md:
-    title: Form 003 Mapping
+    title: Form 003 Inpatient Medical Record Card
   form-011-mapping.md:
-    title: Form 011 Mapping
+    title: Form 011 Hemodialysis Session Protocol
   form-027-mapping.md:
-    title: Form 027 Mapping
+    title: Form 027 Medical Record Extract
   form-044-mapping.md:
-    title: Form 044 Mapping
+    title: Form 044 Medical Certificate for Travelers Abroad
   form-066-mapping.md:
-    title: Form 066 Mapping
+    title: Form 066 Hospital Discharge Statistical Card
   form-066-1-mapping.md:
-    title: Form 066 1 Mapping
+    title: Form 066-1 Psychiatric/Narcological Hospital Discharge Statistical Card
   form-096-mapping.md:
-    title: Form 096 Mapping
+    title: Form 096 Maternity Medical Record
   form-097-mapping.md:
-    title: Form 097 Mapping
+    title: Form 097 Newborn Development Medical Record
   form-130-mapping.md:
-    title: Form 130 Mapping
+    title: Form 130 Laboratory Test Results
   form-111-mapping.md:
-    title: Form 111 Mapping
+    title: Form 111 Individual Card of a Pregnant and Postpartum Woman
   form-explorer.md:
     title: Form Explorer
   cervical-breast-cancer-screening.md:
@@ -134,10 +138,14 @@ pages:
     title: Cancer
   hepatitis.md:
     title: Hepatitis
+  prescription.md:
+    title: Prescription
   blood-service.md:
     title: Blood Service
   orders.md:
     title: Orders
+  ambulance.md:
+    title: Ambulance
   forms.md:
     title: Questionnaires
   forms-overview.md:

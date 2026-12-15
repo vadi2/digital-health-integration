@@ -4,6 +4,8 @@ on:
   push:
     branches: [ main ]
   pull_request:
+    # edited: the marker check reads the issues the description closes
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -20,6 +22,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_REF: ${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           # A PR that bumps version: is a prepare-release PR, which no stopgap may outlive.
           ARGS=""

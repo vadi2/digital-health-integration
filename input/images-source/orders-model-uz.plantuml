@@ -1,0 +1,22 @@
+@startuml orders-model-uz
+hide circle
+hide empty members
+title Orders yo'llanmasi qanday tuzilgan
+
+class Patient [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-patient.html{UZ Core Patient profilini ochish}]]
+class OrdersServiceRequest [[StructureDefinition-orders-servicerequest.html{OrdersServiceRequest profilini ochish}]] #E8F0FE
+class OrdersReferralApprovalTask [[StructureDefinition-orders-referral-approval-task.html{OrdersReferralApprovalTask profilini ochish}]] #E8F0FE
+class SocioeconomicObservation [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-socioeconomic-observation.html{UZ Core SocioeconomicObservation profilini ochish}]]
+class Composition [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-composition.html{UZ Core Composition profilini ochish}]]
+
+Patient "1" <-- "0..*" OrdersServiceRequest : « subject »
+OrdersServiceRequest "0..*" --> "0..*" SocioeconomicObservation : « supportingInfo »
+Patient "1" <-- "0..*" SocioeconomicObservation : « subject »
+OrdersReferralApprovalTask "0..*" --> "1" OrdersServiceRequest : « basedOn, focus »
+OrdersReferralApprovalTask "0..*" --> "0..*" OrdersReferralApprovalTask : « partOf »
+Patient "0..1" <-- "0..*" OrdersReferralApprovalTask : « for »
+Patient "0..*" <-- "0..*" Composition : « subject »
+
+caption Klinik graf: diagramma o'qilishi oson bo'lishi uchun tashkilotlar, tibbiyot xodimlari va boshqa ishtirokchilarga havolalar ko'rsatilmagan.
+
+@enduml

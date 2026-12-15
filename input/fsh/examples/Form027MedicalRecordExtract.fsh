@@ -178,7 +178,7 @@ Usage: #inline
 * language = #en
 * status = #completed
 // DMED medical_case_id of the outpatient visit. Not the medical record number system:
-// that one carries inpatient medical record numbers, not technical hospitalization ids.
+// that one carries hospitalization identifiers, a different number sequence.
 * identifier[0].system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-case-number"
 * identifier[=].value = "2181164"
 // Class of the DMED medical case the extract is written in (is_inpatient_patient = false), not the referral type.
@@ -395,7 +395,7 @@ InstanceOf: UZCoreEpisodeOfCare
 Usage: #inline
 * language = #en
 * status = #active
-* type[serviceType] = $episode-of-care-type#mserv-0001-00001 "Preventive services"
+* type[serviceType] = $episode-of-care-type#chr-0130-0001 "Dispensary observation"
 * patient = Reference(urn:uuid:02700002-1111-2222-3333-444444444444)
 * managingOrganization = Reference(urn:uuid:02700004-1111-2222-3333-444444444444)
 
@@ -404,10 +404,9 @@ Instance: servicerequest-027
 InstanceOf: UZCoreServiceRequest
 Usage: #inline
 * language = #en
-// Inpatient medical record number associated with the referral, when assigned.
-// Do not substitute a technical hospitalization id if the number is not assigned.
+// Hospitalization identifier; the inpatient Encounter for this referral carries the same value.
 * identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
-* identifier.value = "MRN-027-2026-0001"
+* identifier.value = "20844"
 * status = #active
 * intent = #order
 * subject = Reference(urn:uuid:02700002-1111-2222-3333-444444444444)

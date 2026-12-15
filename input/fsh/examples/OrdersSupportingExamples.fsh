@@ -46,16 +46,39 @@ Usage: #example
 * name = "Viloyat tibbiy komissiyasi"
 
 
+Instance: example-orders-national-commission
+InstanceOf: UZCoreOrganization
+Title: "Example UZ Core Organization - Orders national-commission"
+Description: "Synthetic organization participating in the Orders referral workflow."
+Usage: #example
+* language = #uz
+* identifier[taxId].value = "201234563"
+* active = true
+* name = "Respublika tibbiy komissiyasi"
+
+
 Instance: example-orders-practitioner
 InstanceOf: UZCorePractitioner
-Title: "Example UZ Core Practitioner - Orders Physician"
-Description: "Synthetic physician participating in the Orders referral workflow."
+Title: "Example UZ Core Practitioner - Orders family doctor"
+Description: "Synthetic family doctor who issues the Orders referral."
 Usage: #example
 * language = #uz
 * active = true
 * name.text = "Aziz Karimov"
 * name.family = "Karimov"
 * name.given = "Aziz"
+
+
+Instance: example-orders-urologist
+InstanceOf: UZCorePractitioner
+Title: "Example UZ Core Practitioner - Orders urologist"
+Description: "Synthetic urologist who approves the Orders referral and writes the discharge summary."
+Usage: #example
+* language = #uz
+* active = true
+* name.text = "Dilshod Rahimov"
+* name.family = "Rahimov"
+* name.given = "Dilshod"
 
 Instance: example-orders-urology-service
 InstanceOf: UZCoreHealthcareService
@@ -78,7 +101,6 @@ Usage: #example
 * practitioner = Reference(Practitioner/example-orders-practitioner)
 * organization = Reference(Organization/example-orders-clinic)
 * code.coding[role] = https://terminology.dhp.uz/fhir/core/CodeSystem/position-and-profession-cs#2211.1 "Umumiy amaliyot vrachi"
-* healthcareService = Reference(HealthcareService/example-orders-urology-service)
 
 
 Instance: example-orders-specialist-role
@@ -88,7 +110,7 @@ Description: "Physician role participating in the Orders referral workflow."
 Usage: #example
 * language = #uz
 * active = true
-* practitioner = Reference(Practitioner/example-orders-practitioner)
+* practitioner = Reference(Practitioner/example-orders-urologist)
 * organization = Reference(Organization/example-orders-hospital)
-* code.coding[role] = https://terminology.dhp.uz/fhir/core/CodeSystem/position-and-profession-cs#2211.1 "Umumiy amaliyot vrachi"
+* code.coding[role] = https://terminology.dhp.uz/fhir/core/CodeSystem/position-and-profession-cs#2212.122 "Vrach urolog"
 * healthcareService = Reference(HealthcareService/example-orders-urology-service)

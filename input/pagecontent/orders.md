@@ -1,41 +1,151 @@
-Orders exchanges referrals, state-funded treatment grounds and the approval tasks that lead to hospitalization. The integration profiles [Orders ServiceRequest](StructureDefinition-orders-servicerequest.html) and [Orders Referral Approval Task](StructureDefinition-orders-referral-approval-task.html) keep integration-specific rules outside UZ Core.
+<style>
+/* Even, full-width mapping tables (sections vary in column count). */
+.col-12 table { table-layout: fixed; width: 100%; }
+.col-12 th, .col-12 td { overflow-wrap: anywhere; word-break: break-word; vertical-align: top; }
+</style>
 
-### Workflow
+This page documents how a state-funded referral and its approval workflow are represented as FHIR resources.
 
-1. Record the diagnosis and any benefit entitlement with UZ Core resources.
-2. Create one Orders ServiceRequest with the referral purpose, clinical specialty and requested service.
-3. Add a treatment basis in `orderDetail.parameter[basis]` and an SBDL criterion in `reason[sbdl]` where applicable.
-4. Link each approval Task to the request through both `basedOn` and `focus`; `partOf` links successive approval stages.
-5. Record return for revision, commission referral, facility selection, admission and discharge in `businessStatus`. Use `statusReason` for the reason behind a status.
+### Overview {#overview}
 
-### Representation and terminology
+Orders covers referrals for state-funded treatment and the approval steps that lead from the referring doctor to hospitalization and discharge, following the state health insurance referral procedure (Annex 1 to Resolution of the Cabinet of Ministers No. 694 of 04.11.2025). The data is added to the DHP as individual, atomic FHIR resources. Resources conform to the Orders profiles linked in each section, and to [UZ Core](https://dhp.uz/fhir/core/en/artifacts.html) profiles otherwise.
 
-| Artifact | Use |
-|---|---|
-| [Orders ServiceRequest](StructureDefinition-orders-servicerequest.html) | Referral, specialty, treatment basis and SBDL |
-| [Orders Referral Approval Task](StructureDefinition-orders-referral-approval-task.html) | Approval workflow |
-| [Referral purpose](ValueSet-orders-service-request-referral-purpose-vs.html) | `category[referralPurpose]` |
-| [Specialty](ValueSet-orders-service-request-specialty-vs.html) | `category[specialty]` |
-| [Treatment basis](ValueSet-orders-service-request-basis-vs.html) | `orderDetail.parameter[basis].valueCodeableConcept` |
-| [SBDL](ValueSet-orders-sbdl-vs.html) | `reason[sbdl]` |
-| [Task business status](ValueSet-orders-task-business-status-vs.html) | `Task.businessStatus` |
-| [Task status reason](ValueSet-orders-task-status-reason-vs.html) | `Task.statusReason` |
-| [Funding resolution](ValueSet-orders-funding-resolution-vs.html) | `extension[fundingResolution]` |
-| [Discharge sections](ValueSet-orders-discharge-summary-section-vs.html) | `Composition.section.code` |
-| [Local specialty mapping](ConceptMap-orders-service-request-specialty-to-snomed-cm.html) | Legacy specialty codes → SNOMED CT |
+The referral carries the purpose, the clinical specialty it is addressed to, the diagnosis and the legal grounds under which the treatment is state-funded. Where a standard concept exists it is used directly: SNOMED CT for the referral code and specialty, ICD-10 for the diagnosis and LOINC for the treatment basis parameter and discharge summary sections. The referral purpose, the SBDL criteria and treatment bases, the approval business statuses and their reasons and the funding resolutions are specific to the Uzbek procedure and use local codes with Uzbek, Russian and English designations. Each section below gives the governing profile, a concrete example resource, and a table of the value set and an example code for every field that carries a code.
 
-The inherited UZ Core payment type remains in `extension[paymentType]`. Resolutions 5199 and 311 are additional legal funding grounds in [Orders funding resolution](StructureDefinition-orders-funding-resolution.html), carried as `extension[fundingResolution]`. This avoids adding concepts to a CodeSystem owned by UZ Core.
+A typical record links together: the [referral](#making-a-referral) itself, the [benefit](#recording-the-benefit) that supports it, one [approval task](#tracking-approval) per workflow step, and the [discharge summary](#discharge-summary) written when the patient leaves hospital. Every resource names the same [patient](#supporting-resources).
 
-The ICD-10 diagnosis and SBDL treatment criterion are separate `reason` repetitions. UZ Core 0.12.0 fixes every coding in `reason[icd10]` to ICD-10, so placing an SBDL coding inside that slice would violate the parent profile. A benefit supporting the referral is a UZ Core Socioeconomic Observation referenced by `supportingInfo`.
+<div>{% include orders-model-en.svg %}</div><br clear="all"/>
 
-OrdersReferralApprovalTask derives from FHIR Task because UZ Core 0.12.0 restricts `businessStatus` to a required set that does not contain the Orders stages. The profile preserves the national task roles, lifecycle and patient/organization reference restrictions, and binds business status to the core codes plus Orders codes.
+### Making a referral (ServiceRequest) {#making-a-referral}
 
-### Examples
+The referral for state-funded diagnostics or treatment. One ServiceRequest carries the referral purpose and specialty in `category`, the ICD-10 diagnosis and the SBDL criterion as separate `reason` repetitions, and the treatment basis as an order detail parameter.
 
-[Hospitalization referral](ServiceRequest-example-orders-hospitalization-referral.html) · [Returned for revision](Task-example-orders-task-specialist-returned.html) · [Hospitalization and discharge](Task-example-orders-task-hospitalization.html) · [Benefit observation](Observation-example-orders-nodira-benefits.html) · [Discharge sections](Composition-example-orders-discharge-summary.html)
+Profile: [OrdersServiceRequest](StructureDefinition-orders-servicerequest.html)
 
-### Source and migration
+Example: [example-orders-hospitalization-referral](ServiceRequest-example-orders-hospitalization-referral.html)
 
-Migrated from UZ Core PR [#402](https://github.com/uzinfocom-org/digital-health-ig/pull/402), commit `cc439937e85a91b2ec5c1d94a6676ef242a0b2ee`. PR [#468](https://github.com/uzinfocom-org/digital-health-ig/pull/468) removes that integration-specific functionality from UZ Core. Local artifact names and ids are prefixed with Orders; profile and terminology canonicals use the Integrations namespaces. Core identifiers, code systems, payment types and task action codes are reused.
+| Information to record | Value set | Example code | Stored in |
+| :--- | :--- | :--- | :--- |
+| Referral identifier | - | `urn:uuid:90cae480-b963-469d-a2d0-5c5af6b00318` (`system` and `value` both required when present) | `identifier` |
+| Status | [ServiceRequestStatusVS](https://dhp.uz/fhir/core/ValueSet-service-request-status-vs.html) | `active` | `status` |
+| Intent | [RequestIntentVS](https://dhp.uz/fhir/core/ValueSet-request-intent-vs.html) | `order` | `intent` |
+| Service category | [ServiceRequestCategoriesVS](https://dhp.uz/fhir/core/ValueSet-service-request-categories-vs.html) | `SNOMED CT#32485007` (Admission to hospital) | `category[dhpCategory]` |
+| Referral purpose | [OrdersServiceRequestReferralPurposeVS](ValueSet-orders-service-request-referral-purpose-vs.html) | `orders-service-request-referral-purpose-cs#purpose-0001-0003` (Treatment) | `category[referralPurpose]` |
+| Specialty | [OrdersServiceRequestSpecialtyVS](ValueSet-orders-service-request-specialty-vs.html) | `SNOMED CT#394612005` (Urology) | `category[specialty]` |
+| Requested service | [ServiceRequestCodeVS](https://dhp.uz/fhir/core/ValueSet-service-request-code-vs.html), additionally [OrdersServiceRequestCodeVS](ValueSet-orders-service-request-code-vs.html) | `SNOMED CT#310449005` (Referral to hospital) | `code` |
+| Priority | [RequestPriorityVS](https://dhp.uz/fhir/core/ValueSet-request-priority-vs.html) | `routine` | `priority` |
+| Diagnosis (ICD-10) | [ConditionCodeVS](https://dhp.uz/fhir/core/ValueSet-condition-code-vs.html) | `ICD-10#N20.0` | `reason[icd10]` |
+| SBDL criterion | [OrdersSBDLVS](ValueSet-orders-sbdl-vs.html) | `orders-sbdl-cs#SBDL-000001-0` (Solitary kidney stone (uncomplicated course)) | `reason[sbdl]` |
+| Treatment basis | [OrdersServiceRequestBasisVS](ValueSet-orders-service-request-basis-vs.html) | `orders-service-request-basis-cs#basis-0001-00001` (Single kidney stone (uncomplicated course)) | `orderDetail.parameter[basis].valueCodeableConcept`, with `code` fixed to `LOINC#86947-9` |
+| Payment type | [PaymentTypeVS](https://dhp.uz/fhir/core/ValueSet-payment-type-vs.html) | `payment-type-cs#paytype-0001-0004` (State tariff) | `extension[paymentType]` |
+| Funding resolution | [OrdersFundingResolutionVS](ValueSet-orders-funding-resolution-vs.html) | `orders-funding-resolution-cs#paytype-0001-0006` (Resolution No. 5199) | `extension[fundingResolution]` |
+| Requested period | - | `2026-03-10` to `2026-03-31` | `occurrencePeriod` |
+| Authored on | - | `2026-03-05T13:00:00+05:00` | `authoredOn` |
+| Referring clinician | - | reference to [PractitionerRole](#supporting-resources) | `requester` |
+| Receiving service | - | reference to [HealthcareService](#supporting-resources) | `performer` |
+| Patient | - | reference to [Patient](#supporting-resources) | `subject` |
+| Benefit | - | reference to [Observation](#recording-the-benefit) | `supportingInfo` |
 
-The large SBDL and treatment-basis CodeSystems are kept as pre-rendered JSON in `input/vocabulary/`, with editable FSH in `input/manual-fsh/`. Their concepts, translations, ICD-10 associations, organization levels and validity dates are preserved. The local specialty mapping retains the legacy source codes; new referrals use SNOMED CT where an equivalent exists and local specialties otherwise.
+The ICD-10 diagnosis and the SBDL criterion are separate `reason` repetitions because UZ Core fixes every coding in `reason[icd10]` to ICD-10, so an SBDL coding cannot sit in that slice. The SBDL criterion and the treatment basis only apply to state-funded treatment for a qualifying diagnosis, so leave them out otherwise.
+
+`extension[paymentType]` keeps the inherited UZ Core payment type. Resolutions 5199 and 311 are additional legal funding grounds and go in the [OrdersFundingResolution](StructureDefinition-orders-funding-resolution.html) extension, so the UZ Core payment type code system is not extended.
+
+The specialty uses SNOMED CT where it has an equivalent concept and a local code from [OrdersServiceRequestSpecialtyCS](CodeSystem-orders-service-request-specialty-cs.html) where SNOMED CT has no equivalent, only a broader, narrower or related concept (for example phthisiatry or hemodialysis). [OrdersServiceRequestSpecialtyToSNOMEDCM](ConceptMap-orders-service-request-specialty-to-snomed-cm.html) maps every local specialty code to SNOMED CT, so the equivalent ones are sent as SNOMED CT.
+
+### Tracking approval steps (Task) {#tracking-approval}
+
+Each step of the approval chain is one Task. Every Task points to the referral it approves through both `basedOn` and `focus`, and to the step that handed the referral on to it through `partOf`. The step is identified by `code`, the outcome of the step by `businessStatus`, and the reason behind a return or refusal by `statusReason`.
+
+Profile: [OrdersReferralApprovalTask](StructureDefinition-orders-referral-approval-task.html)
+
+Example: [example-orders-task-specialist-returned](Task-example-orders-task-specialist-returned.html)
+
+| Information to record | Value set | Example code | Stored in |
+| :--- | :--- | :--- | :--- |
+| Task identifier | - | `system` and `value` both required when present | `identifier` |
+| Approval step | [TaskCodesVS](https://dhp.uz/fhir/core/ValueSet-task-codes-vs.html) | `task-codes-cs#approve-specialist` (Approval by specialist) | `code` |
+| Referral being approved | - | reference to [OrdersServiceRequest](#making-a-referral) | `basedOn` and `focus` (both required, same referral) |
+| Step that handed the referral on | - | reference to [OrdersReferralApprovalTask](#tracking-approval) | `partOf` |
+| Status | [TaskStatusVS](https://dhp.uz/fhir/core/ValueSet-task-status-vs.html) | `completed` | `status` |
+| Business status | [OrdersTaskBusinessStatusVS](ValueSet-orders-task-business-status-vs.html) | `orders-task-business-status-cs#bstatus-0001-00001` (Returned for revision) | `businessStatus` |
+| Status reason | [OrdersTaskStatusReasonVS](ValueSet-orders-task-status-reason-vs.html) | `orders-task-status-reason-cs#reason-0001-00005` (Additional examinations are required) | `statusReason` |
+| Comment | - | `Buyrak va siydik yo'llarining UTT natijasi biriktirilmagan` | `note.text` |
+| Intent | [TaskIntentVS](https://dhp.uz/fhir/core/ValueSet-task-intent-vs.html) | `order` | `intent` |
+| Patient | - | reference to [Patient](#supporting-resources) | `for` |
+| Responsible organization | - | reference to [Organization](#supporting-resources) (or PractitionerRole) | `owner` |
+| Clinician who performed the step | - | reference to [PractitionerRole](#supporting-resources) | `performer.actor` |
+| Requesting organization | - | reference to [Organization](#supporting-resources) | `requester` |
+| Organization asked to perform the step | - | reference to [Organization](#supporting-resources) | `requestedPerformer` |
+| Deadline | - | `2026-03-05T14:00:00+05:00` to `2026-03-07T18:00:00+05:00` | `requestedPeriod` |
+| Actual execution | - | `2026-03-06T10:15:00+05:00` to `2026-03-06T11:00:00+05:00` | `executionPeriod` |
+| Created | - | `2026-03-05T14:00:00+05:00` | `authoredOn` |
+
+The profile derives from FHIR Task rather than the UZ Core referral approval Task because UZ Core binds `businessStatus` to a required value set without the Orders steps. It keeps the UZ Core task codes, status, intent and reference restrictions, and binds `businessStatus` to the UZ Core business statuses plus the Orders codes. When a Task is still open after its `requestedPeriod.end`, set `businessStatus` to `task-business-status-cs#overdue` (Overdue); the profile warns when this is missing.
+
+#### Approval steps {#approval-steps}
+
+The examples follow one referral through every step. Each step is completed with the business status that hands it on to the next:
+
+| Step | `code` | `businessStatus` when the step ends | Example |
+| :--- | :--- | :--- | :--- |
+| Family doctor approves | `approve-family-doctor` | `task-business-status-cs#confirmed` (Confirmed) | [example-orders-task-family-doctor](Task-example-orders-task-family-doctor.html) |
+| Specialist returns the referral | `approve-specialist` | `bstatus-0001-00001` (Returned for revision), with `statusReason` | [example-orders-task-specialist-returned](Task-example-orders-task-specialist-returned.html) |
+| Specialist approves the revised referral | `approve-specialist` | `bstatus-0001-00002` (Request sent to the regional commission) | [example-orders-task-specialist](Task-example-orders-task-specialist.html) |
+| Regional commission approves | `approve-regional-commission` | `bstatus-0001-00003` (Request sent to the republican commission) | [example-orders-task-regional-commission](Task-example-orders-task-regional-commission.html) |
+| National commission approves | `approve-national-commission` | `bstatus-0001-00004` (Awaiting selection of a medical institution) | [example-orders-task-national-commission](Task-example-orders-task-national-commission.html) |
+| Receiving clinic admits and discharges | `approve-hospitalization` | `bstatus-0001-00005` to `bstatus-0001-00007` while in progress, then `bstatus-0001-00009` (Discharged) or `bstatus-0001-00008` (Refusal of treatment) | [example-orders-task-hospitalization](Task-example-orders-task-hospitalization.html) |
+
+Status reasons `reason-0001-00001` to `reason-0001-00006` explain why a referral is returned for revision; `reason-0001-00007` to `reason-0001-00011` record why the patient refuses or cannot take up the treatment.
+
+### Recording the benefit (Observation) {#recording-the-benefit}
+
+A benefit that entitles the patient to state-funded treatment is recorded as a UZ Core socioeconomic Observation and referenced from the referral's `supportingInfo`.
+
+Profile: [UZCoreSocioeconomicObservation](https://dhp.uz/fhir/core/StructureDefinition-uz-core-socioeconomic-observation.html)
+
+Example: [example-orders-nodira-benefits](Observation-example-orders-nodira-benefits.html)
+
+| Information to record | Value set | Example code | Stored in |
+| :--- | :--- | :--- | :--- |
+| Observation code | [SocioeconomicObservationCodesVS](https://dhp.uz/fhir/core/ValueSet-socioeconomic-observation-codes-vs.html) | `SNOMED CT#1303306008` (Eligible for benefit) | `code` |
+| Benefit | [BenefitsVS](https://dhp.uz/fhir/core/ValueSet-benefits-vs.html) | `benefits-cs#regis0004.00009` (Persons from low-income families established through the Unified register of Social Protection) | `valueCodeableConcept` |
+| Recorded on | - | `2026-03-05` | `effectiveDateTime` |
+| Patient | - | reference to [Patient](#supporting-resources) | `subject` |
+
+### Writing the discharge summary (Composition) {#discharge-summary}
+
+When the patient is discharged, the receiving clinic writes a discharge summary (epicrisis) as a UZ Core Composition. Its sections use LOINC codes where LOINC has an equivalent and local codes otherwise.
+
+Profile: [UZCoreComposition](https://dhp.uz/fhir/core/StructureDefinition-uz-core-composition.html)
+
+Example: [example-orders-discharge-summary](Composition-example-orders-discharge-summary.html)
+
+| Information to record | Value set | Example code | Stored in |
+| :--- | :--- | :--- | :--- |
+| Document type | [CompositionTypeVS](https://dhp.uz/fhir/core/ValueSet-composition-type-vs.html) | `composition-type-cs#emdoc-0010-0106` (Extract from patient medical record) and `LOINC#18842-5` (Discharge summary) | `type` |
+| Status | [CompositionStatusVS](https://dhp.uz/fhir/core/ValueSet-composition-status-vs.html) | `final` | `status` |
+| Title | - | `Chiqish epikrizi` | `title` |
+| Date | - | `2026-03-24T12:00:00+05:00` | `date` |
+| Author | - | reference to [PractitionerRole](#supporting-resources) | `author` |
+| Patient | - | reference to [Patient](#supporting-resources) | `subject` |
+| Section | [OrdersDischargeSummarySectionVS](ValueSet-orders-discharge-summary-section-vs.html) | `LOINC#10154-3` (Chief complaint Narrative - Reported), `orders-discharge-summary-section-cs#epicris-0001-00002` (Life history (Anamnesis vitae)) | `section.code` |
+| Section text | - | narrative | `section.text` |
+
+UZ Core gives `section.code` only an example binding, so OrdersDischargeSummarySectionVS lists the expected sections without being enforced.
+
+### Supporting resources {#supporting-resources}
+
+These resources are referenced by the records above.
+
+| Resource | Referenced as | Example | Role |
+| :--- | :--- | :--- | :--- |
+| Patient | [UZCorePatient](https://dhp.uz/fhir/core/StructureDefinition-uz-core-patient.html) | [example-orders-patient](Patient-example-orders-patient.html) | The person referred for treatment (`subject`, `for`) |
+| Organization | [UZCoreOrganization](https://dhp.uz/fhir/core/StructureDefinition-uz-core-organization.html) | [example-orders-clinic](Organization-example-orders-clinic.html) | The referring clinic (`requester` on each Task, `owner` of the family doctor step) |
+| Organization | [UZCoreOrganization](https://dhp.uz/fhir/core/StructureDefinition-uz-core-organization.html) | [example-orders-hospital](Organization-example-orders-hospital.html) | The receiving hospital (`owner` and `requestedPerformer` of the specialist and hospitalization steps) |
+| Organization | [UZCoreOrganization](https://dhp.uz/fhir/core/StructureDefinition-uz-core-organization.html) | [example-orders-regional-commission](Organization-example-orders-regional-commission.html) | The regional commission (`owner` and `requestedPerformer` of its step) |
+| Organization | [UZCoreOrganization](https://dhp.uz/fhir/core/StructureDefinition-uz-core-organization.html) | [example-orders-national-commission](Organization-example-orders-national-commission.html) | The national (republican) commission (`owner` and `requestedPerformer` of its step) |
+| HealthcareService | [UZCoreHealthcareService](https://dhp.uz/fhir/core/StructureDefinition-uz-core-healthcareservice.html) | [example-orders-urology-service](HealthcareService-example-orders-urology-service.html) | The service the referral is addressed to (`performer`) |
+| PractitionerRole | [UZCorePractitionerRole](https://dhp.uz/fhir/core/StructureDefinition-uz-core-practitioner-role.html) | [example-orders-family-doctor-role](PractitionerRole-example-orders-family-doctor-role.html) | The referring family doctor (`requester` on the referral) |
+| PractitionerRole | [UZCorePractitionerRole](https://dhp.uz/fhir/core/StructureDefinition-uz-core-practitioner-role.html) | [example-orders-specialist-role](PractitionerRole-example-orders-specialist-role.html) | The urologist at the receiving hospital (`performer.actor`, `author`) |
+| Practitioner | [UZCorePractitioner](https://dhp.uz/fhir/core/StructureDefinition-uz-core-practitioner.html) | [example-orders-practitioner](Practitioner-example-orders-practitioner.html) | The family doctor (`practitioner` of the family doctor role) |
+| Practitioner | [UZCorePractitioner](https://dhp.uz/fhir/core/StructureDefinition-uz-core-practitioner.html) | [example-orders-urologist](Practitioner-example-orders-urologist.html) | The urologist (`practitioner` of the specialist role) |

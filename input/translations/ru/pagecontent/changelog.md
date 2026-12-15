@@ -1,4 +1,58 @@
-### В разработке
+### Версия 0.15.0
+
+#### Добавлено
+
+[Ambulance Encounter](StructureDefinition-ambulance-encounter.html) на основе [UZ Core Encounter](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-encounter.html) фиксирует вызов скорой медицинской помощи: номер карты вызова, пациента, ответственную организацию СМП, участников, повод вызова, фактический период, диагнозы, исход и место направления пациента, а также место вызова, с [примером](Encounter-example-ambulance-call-encounter.html). Страница [Ambulance](ambulance.html) сопоставляет с ним поля карты вызова. Номер карты вызова использует новую систему идентификаторов [номеров карт вызова СМП](NamingSystem-ambulance-call-card-number-system.html) `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
+
+[Procedure priority](ValueSet-procedure-priority-vs.html) - новый набор значений: он отмечает основную операцию кодом `1` (основное вмешательство), а сопутствующие - кодом `2` (сопутствующее вмешательство) таблицы HL7 v2 0418, с русскими и узбекскими названиями в [дополнении](CodeSystem-procedure-priority-cs.html). В [Surgical procedure](StructureDefinition-form-066-surgical-procedure.html) для него добавлен необязательный срез `category[priority]`, который заполняет маппинг [Формы 066](form-066-mapping.html).
+
+Добавлены [исходные коды оснований лечения DMED](CodeSystem-dmed-orders-service-request-basis-cs.html), их [набор значений](ValueSet-dmed-orders-service-request-basis-vs.html) и [ConceptMap](ConceptMap-dmed-orders-service-request-basis-to-dhp.html), который сопоставляет все 3411 оснований лечения DMED с эквивалентными кодами DHP.
+
+[Интеграция рецептов](prescription.html) описывает, как DMED передаёт в DHP электронные рецепты, отпуск и введение препаратов, с пятью профилями Prescription. ConceptMap переводят тип и статус рецепта DMED, МНН, лекарственную форму, путь введения, режим приёма, период кратности и причину отмены в коды UZ Core и международные коды. Публикуются только бесспорные соответствия, поэтому значение DMED без соответствия отклоняется, пока его не проверят. Введение ссылается на позицию склада поста DMED, из которой введён препарат: это одна партия с серией и сроком годности, её идентификатор - в новой системе идентификаторов [позиции склада курса лечения DMED](NamingSystem-dmed-treatment-item-identifier-system.html). Введение ссылается на Encounter приёма, в котором создан курс, и на CarePlan курса, если они есть в DHP, и всегда передаёт id курса и назначения курса в новых системах идентификаторов [курса лечения DMED](NamingSystem-dmed-treatment-course-identifier-system.html) и [назначения курса лечения DMED](NamingSystem-dmed-treatment-course-order-identifier-system.html). Рецепт так же может ссылаться на Encounter приёма, на котором он выписан. Отпуск передаёт GTIN и коды Асл белгиси отдельными идентификаторами, ключ выдачи - только ID DMED, а отказ в отпуске передаётся со статусом `declined` и причиной. Provenance подписи может ссылаться и на UZ Core DeviceRequest - для рецепта на внутриматочную систему.
+
+[Карта действующих веществ реестра Фармкомитета](ConceptMap-pharmcom-registry-substance-to-inn-cm.html) сопоставляет 1 426 из 1 802 [действующих веществ реестра](CodeSystem-pharmcom-registry-substance-cs.html) в препаратах с кодами МНН, включая соли и гидраты, с кодами МНН UZ Core для `Medication.ingredient`.
+
+[Карта кодов АТХ реестра Фармкомитета](ConceptMap-pharmcom-registry-atc-to-who-atc-cm.html) сопоставляет 76 [устаревших кодов АТХ реестра](CodeSystem-pharmcom-registry-atc-cs.html), которых нет в WHO ATC 2026, с текущими кодами WHO ATC.
+
+[Карта лекарственных форм реестра Фармкомитета](ConceptMap-pharmcom-registry-dose-form-to-medication-doseform-cm.html) сопоставляет 650 форм реестра с формами UZ Core.
+
+[Форма 066](form-066-mapping.html) получила исходные кодовые системы DMED и ConceptMap, которые сопоставляют форму медицинской помощи, срок доставки, тип койки, состояние при выписке, тип оплаты, социальный статус, категорию льготы и устойчивость к противотуберкулёзным препаратам с кодами, которые передаёт форма.
+
+#### Изменено
+
+[Blood Service Operations](CodeSystem-blood-component-processing-cs.html) дополнены кодом `bcproc-0001-00005` («Направление на фракционирование») для плазмы.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html) получил [пример направления на фракционирование](ServiceRequest-example-blood-plasma-fractionation-order.html) с единицей свежезамороженной плазмы и предприятием по фракционированию в качестве исполнителя.
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) приведены в соответствие со списком DHP, 188 кодов переименованы.
+
+Примеры EpisodeOfCare диспансерного учёта и страницы [Форма 027](form-027-mapping.html), [Наркология](narcology.html), [Психиатрия](psychiatry.html) и [Гепатит](hepatitis.html) используют тип Core `chr-0130-0001` («Диспансерное наблюдение») вместо `mserv-0001-00004` («Лечебные услуги») или `mserv-0001-00001` («Профилактические услуги»).
+
+[Причины отвода доноров](CodeSystem-donor-deferral-reason-cs.html) дополнены кодом `donrsn-0001-00042` («Отказ в приёмке пробирки»).
+
+[Форма 003](form-003-mapping.html), [Форма 011](form-011-mapping.html) и [Форма 096](form-096-mapping.html) в примерах кодируют лекарственные средства кодами INN вместо кодов веществ SNOMED CT, как теперь рекомендует UZ Core MedicationRequest.
+
+[Форма 096](form-096-mapping.html) и [Форма 097](form-097-mapping.html) теперь отправляются со статусом `final` после закрытия записи и `amended` при последующих редакциях, а не `preliminary` во время пребывания в стационаре. Форма 097 отправляется, когда у живорождённого ребёнка появился ПИНФЛ или он умер, а для мертворождённого - сразу после родов. Ребёнок без ПИНФЛ идентифицируется по идентификатору `MRT` (Temporary Medical Record Number). Обе формы также получили коды для интеграции с DMED: новые предлежания плода, десять анализов LOINC при поступлении, коды для полей, которые передавались без кода, и роль диагноза `discharge` («Диагноз при выписке»).
+
+#### Несовместимые изменения
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) выводят из употребления 48 кодов, которых нет в списке DHP, поэтому в новых данных их использовать нельзя.
+
+[Форма 003](form-003-mapping.html) и [Форма 027](form-027-mapping.html) теперь передают в системе `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` идентификатор госпитализации, присвоенный информационной системой, а не номер стационарной карты, который остаётся в тексте раздела Формы 003. Формы 066, 066-1, 096 и 097 уже передают его.
+
+[Форма 096](form-096-mapping.html) идентифицирует Patient каждого новорождённого так же, как форма 097: по ПИНФЛ вместо номера медкарты DMED, а мертворождённого или умершего до получения ПИНФЛ - по идентификатору `MRT` (Temporary Medical Record Number). Форма отправляется, когда у каждого живорождённого есть ПИНФЛ. У каждого новорождённого есть панель Observation `chr-0035-00013` («Ребёнок родился живым/мёртвым») на Patient ребёнка, в `hasMember` которой перечислены наблюдения ребёнка, например порядок рождения, пол и вид родов. Профилактика гонобленнореи теперь одно из этих наблюдений вместо Procedure. Опросники `form-096-history` и `form-096-current-pregnancy` удалены, и разделы анамнеза и текущей беременности принимают Observation вместо QuestionnaireResponse. Начало родовой деятельности (LOINC `56866-7` Onset of painful contractions) передаётся датой, а не текстом, а смерть матери - исходом госпитализации `exp` (Expired) вместо `Patient.deceased[x]`.
+
+#### Документация
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html): обоснование досрочного снятия отвода записывается в расширение флага [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html), а [пример Provenance](Provenance-example-blood-donor-deferral-lifted-provenance.html) теперь является UZ Core Provenance с `activity` `amend`, поскольку UZ Core 0.15.0 допускает Flag в `target` Provenance.
+
+В меню Documents формы названы по их заголовку, например Form 096 Maternity Medical Record вместо Form 096 Mapping.
+
+Интеграции в меню Integrations перечислены в алфавитном порядке.
+
+Страница [Orders](orders.html) переписана в формате остальных страниц интеграций: схема ресурсов и по одной таблице соответствия на каждый ресурс - направление, каждый этап согласования, льготу и выписной эпикриз. Пример льготы теперь - социально-экономическое наблюдение UZ Core, как и описано на странице.
+
+### Версия 0.14.0
 
 #### Добавлено
 

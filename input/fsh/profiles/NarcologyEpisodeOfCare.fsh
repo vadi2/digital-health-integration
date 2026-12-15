@@ -23,7 +23,7 @@ Usage: #example
 
 * status = #active
 
-* type[serviceType] = $episode-of-care-type#mserv-0001-00004 "Treatment services"
+* type[serviceType] = $episode-of-care-type#chr-0130-0001 "Dispensary observation"
 * type[group] = narcology-psychiatry-episode-of-care-type-group-cs#narcr0001-00001 "Preventive group"
 
 * diagnosis[0].condition = Reference(Condition/example-narcology-condition)

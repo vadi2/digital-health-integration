@@ -152,7 +152,7 @@ Description: "Composition profile for Form 027 (Tibbiy muassasadagi bemorning ti
 * section[nextSteps].code ^short = "Follow-up, dispensary observation, hospitalization"
 * section[nextSteps].entry 0..*
 * section[nextSteps].entry only Reference(UZCoreCarePlan or UZCoreEpisodeOfCare or UZCoreServiceRequest)
-* section[nextSteps].entry ^short = "Follow-up plan, dispensary episode and hospitalization request (medical-record-number carries the assigned inpatient medical record number; performer = the hospital and department the patient is referred to)"
+* section[nextSteps].entry ^short = "Follow-up plan, dispensary episode and hospitalization request (medical-record-number carries the hospitalization identifier; performer = the hospital and department the patient is referred to)"
 
 * section[responsiblePersons].title 1..1
 * section[responsiblePersons].title ^short = "8. Responsible persons"

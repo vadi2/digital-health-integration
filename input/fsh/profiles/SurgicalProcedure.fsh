@@ -8,6 +8,15 @@ Description: "An operation recorded in the surgical procedures section of a form
 * ^date = "2026-09-28"
 * ^publisher = "Uzinfocom"
 
+* category ^slicing.discriminator.type = #value
+* category ^slicing.discriminator.path = "$this"
+* category ^slicing.rules = #open
+* category ^slicing.description = "Whether the operation is the main or a concomitant one; other category codes are allowed alongside it"
+* category ^slicing.ordered = false
+* category contains priority 0..1 MS
+* category[priority] from ProcedurePriorityVS (required)
+* category[priority] ^short = "Main (1) or concomitant (2) operation"
+
 * code 1..1 MS
 // Admits the withdrawn codes DMED still holds, so records already in DMED stay valid.
 // Use the core $ichi-vs for anything the platform codes itself.

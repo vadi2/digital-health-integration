@@ -29,15 +29,15 @@ Description: "Example state-insurance referral for planned hospitalization; its 
 
 
 Instance: example-orders-nodira-benefits
-InstanceOf: UZCoreObservation
+InstanceOf: UZCoreSocioeconomicObservation
 Title: "Example Orders - Nodira Benefits"
 Description: "Example benefits observation for Nodira, supporting her state-funded hospitalization referral"
 Usage: #example
 * language = #uz
 * status = #final
-* code.text = "Eligibility for state-funded treatment assessment"
+* code = $sct#1303306008 "Eligible for benefit"
 * subject = Reference(Patient/example-orders-patient)
-* valueCodeableConcept = https://terminology.dhp.uz/fhir/core/CodeSystem/benefits-cs#regis0004.00009 "\"Ijtimoiy himoya yagona reyestri\" axborot tizimi orqali kam ta'minlangan deb e'tirof etilgan oilalarning a'zolari."
+* valueCodeableConcept = $benefit-cs#regis0004.00009 "\"Ijtimoiy himoya yagona reyestri\" axborot tizimi orqali kam ta'minlangan deb e'tirof etilgan oilalarning a'zolari."
 * effectiveDateTime = "2026-03-05"
 
 
@@ -159,10 +159,10 @@ Usage: #example
 * intent = #order
 * focus = Reference(ServiceRequest/example-orders-hospitalization-referral)
 * for = Reference(Patient/example-orders-patient)
-* owner = Reference(Organization/example-orders-hospital)
+* owner = Reference(Organization/example-orders-national-commission)
 * authoredOn = "2026-03-09T16:00:00+05:00"
 * requester = Reference(Organization/example-orders-clinic)
-* requestedPerformer.reference = Reference(Organization/example-orders-hospital)
+* requestedPerformer.reference = Reference(Organization/example-orders-national-commission)
 * requestedPeriod
   * start = "2026-03-09T16:00:00+05:00"
   * end = "2026-03-12T18:00:00+05:00"

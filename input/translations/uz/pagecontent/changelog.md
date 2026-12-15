@@ -1,4 +1,58 @@
-### Ishlab chiqilmoqda
+### Versiya 0.15.0
+
+#### Qo'shildi
+
+[066-shakl](form-066-mapping.html) uchun DMED manba kod tizimlari va ConceptMap'lar qo'shildi, ular tibbiy yordam shakli, yetkazish muddati, o'rin turi, chiqarishdagi holat, to'lov turi, ijtimoiy holat, imtiyoz toifasi va silga qarshi dorilarga chidamlilikni shakl yuboradigan kodlarga moslaydi.
+
+[Ambulance Encounter](StructureDefinition-ambulance-encounter.html) [UZ Core Encounter](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-encounter.html) asosida tez tibbiy yordam chaqiruvini qayd etadi: chaqiruv kartasi raqami, bemor, mas'ul TTY tashkiloti, ishtirokchilar, chaqiruv sababi, haqiqiy davr, tashxislar, natija va bemor yo'naltirilgan joy, shuningdek chaqiruv joyi, [misol](Encounter-example-ambulance-call-encounter.html) bilan. [Ambulance](ambulance.html) sahifasi chaqiruv kartasi maydonlarini unga moslashtiradi. Chaqiruv kartasi raqami yangi [TTY chaqiruv kartasi raqamlari](NamingSystem-ambulance-call-card-number-system.html) identifikator tizimidan foydalanadi: `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
+
+[DMED davolash asoslari kodlari](CodeSystem-dmed-orders-service-request-basis-cs.html), ularning [qiymatlar to'plami](ValueSet-dmed-orders-service-request-basis-vs.html) va [ConceptMap](ConceptMap-dmed-orders-service-request-basis-to-dhp.html) qo'shildi, ular barcha 3411 ta DMED davolash asosini ekvivalent DHP kodlariga moslashtiradi.
+
+[Farmatsevtika qo'mitasi reyestri ATX kodlari xaritasi](ConceptMap-pharmcom-registry-atc-to-who-atc-cm.html) WHO ATC 2026 da yo'q 76 ta [eskirgan reyestr ATX kodini](CodeSystem-pharmcom-registry-atc-cs.html) joriy WHO ATC kodlari bilan bog'laydi.
+
+[Farmatsevtika qo'mitasi reyestri dori shakllari xaritasi](ConceptMap-pharmcom-registry-dose-form-to-medication-doseform-cm.html) reyestrning 650 ta dori shaklini UZ Core dori shakllari bilan bog'laydi.
+
+[Farmatsevtika qo'mitasi reyestri faol moddalar xaritasi](ConceptMap-pharmcom-registry-substance-to-inn-cm.html) INN kodlari bor preparatlardagi 1 802 ta [reyestr faol moddasidan](CodeSystem-pharmcom-registry-substance-cs.html) 1 426 tasini, tuzlar va gidratlar bilan birga, `Medication.ingredient` uchun UZ Core INN kodlari bilan bog'laydi.
+
+[Procedure priority](ValueSet-procedure-priority-vs.html) - yangi qiymatlar to'plami, u asosiy operatsiyani HL7 v2 0418 jadvalining `1` (asosiy aralashuv) kodi, yondosh operatsiyalarni esa `2` (yondosh aralashuv) kodi bilan belgilaydi, ularning rus va o'zbek tillaridagi nomlari [qo'shimchada](CodeSystem-procedure-priority-cs.html) berilgan. [Surgical procedure](StructureDefinition-form-066-surgical-procedure.html) ga u uchun ixtiyoriy `category[priority]` kesimi qo'shildi, uni [066-shakl](form-066-mapping.html) moslashtirishi to'ldiradi.
+
+[Retseptlar integratsiyasi](prescription.html) DMED elektron retseptlar, tasdiqlash, dori berish va dori yuborish ma'lumotlarini DHP ga qanday yuborishini beshta Prescription profili bilan tavsiflaydi. ConceptMap lar DMED retsept turi va holati, INN, dori shakli, yuborish yo'li, qabul qilish vaqti, chastota davri va bekor qilish sababini UZ Core va xalqaro kodlarga o'tkazadi. Faqat shubhasiz moslik e'lon qilinadi, shuning uchun mosligi yo'q DMED qiymati tekshirilguncha rad etiladi. Dori yuborish DMED post omboridagi dori yuborilgan pozitsiyaga havola qiladi: bu seriya raqami va yaroqlilik muddati bo'lgan bitta partiya, uning identifikatori yangi [DMED davolash kursi ombor pozitsiyasi](NamingSystem-dmed-treatment-item-identifier-system.html) identifikator tizimida. Dori yuborish, agar DHP da mavjud bo'lsa, kurs yaratilgan qabul Encounter iga va kursning CarePlan iga havola qiladi va kurs hamda kurs tayinlovi id larini doim yangi [DMED davolash kursi](NamingSystem-dmed-treatment-course-identifier-system.html) va [DMED davolash kursi tayinlovi](NamingSystem-dmed-treatment-course-order-identifier-system.html) identifikator tizimlarida yuboradi. Retsept ham u yozilgan qabul Encounter iga havola qilishi mumkin. Dori berish GTIN va Asl Belgisi kodlarini alohida identifikatorlarda uzatadi, berish hodisasining kaliti faqat DMED identifikatoridir, berishdan bosh tortish esa `declined` holati va sabab bilan uzatiladi. Imzo Provenance i UZ Core DeviceRequest ga ham havola qila oladi - bachadon ichi tizimiga retsept uchun.
+
+#### O'zgartirildi
+
+[003-shakl](form-003-mapping.html), [011-shakl](form-011-mapping.html) va [096-shakl](form-096-mapping.html) misollari dori vositalarini SNOMED CT modda kodlari o'rniga INN kodlari bilan kodlaydi, UZ Core MedicationRequest endi shuni tavsiya qiladi.
+
+[096-shakl](form-096-mapping.html) va [097-shakl](form-097-mapping.html) endi statsionarda bo'lish davomida `preliminary` holatida emas, balki yozuv yopilgach `final` holatida, keyingi tahrirlarda esa `amended` holatida yuboriladi. 097-shakl tirik tug'ilgan bolaga JShShIR berilgach yoki u vafot etganda, o'lik tug'ilgan bola uchun esa tug'ruqdan so'ng darhol yuboriladi. JShShIRsiz bola `MRT` (Temporary Medical Record Number) identifikatori bilan identifikatsiya qilinadi. Ikkala shakl DMED integratsiyasi uchun yangi kodlarni ham oldi: homila oldinda keluvchi qismining qo'shimcha turlari, qabul paytidagi o'nta LOINC tahlili, ilgari kodsiz yuborilgan maydonlar uchun kodlar va `discharge` (Chiqarishdagi tashxis) tashxis roli.
+
+[Blood Service Operations](CodeSystem-blood-component-processing-cs.html) plazma uchun `bcproc-0001-00005` (Fraksiyalashga yo'naltirish) kodi bilan to'ldirildi.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html) uchun yangi muzlatilgan plazma birligi va ijrochi sifatida fraksiyalash korxonasi ko'rsatilgan [fraksiyalashga yo'naltirish misoli](ServiceRequest-example-blood-plasma-fractionation-order.html) qo'shildi.
+
+Dispanser hisobi EpisodeOfCare misollari hamda [027-shakl](form-027-mapping.html), [Narkologiya](narcology.html), [Psixiatriya](psychiatry.html) va [Gepatit](hepatitis.html) sahifalari `mserv-0001-00004` (Davolash xizmatlari) yoki `mserv-0001-00001` (Profilaktik xizmatlar) o'rniga Core `chr-0130-0001` (Dispanser kuzatuvi) turidan foydalanadi.
+
+[Donorni chetlatish sabablari](CodeSystem-donor-deferral-reason-cs.html) `donrsn-0001-00042` (Probirkani qabul qilishdan rad etish) kodi bilan to'ldirildi.
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) DHP ro'yxatiga moslashtirildi: 188 ta kod qayta nomlandi.
+
+#### Buzuvchi o'zgarishlar
+
+[003-shakl](form-003-mapping.html) va [027-shakl](form-027-mapping.html) endi `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` tizimida statsionar karta raqami o'rniga axborot tizimi bergan gospitalizatsiya identifikatorini uzatadi, karta raqami esa 003-shakl bo'limi matnida qoladi. 066, 066-1, 096 va 097-shakllar uni allaqachon uzatadi.
+
+[096-shakl](form-096-mapping.html) har bir chaqaloq Patient'ini 097-shakldagi kabi DMED tibbiy karta raqami o'rniga JShShIR bo'yicha, o'lik tug'ilgan yoki JShShIR olgunga qadar vafot etgan bolani esa `MRT` (Temporary Medical Record Number) identifikatori bo'yicha identifikatsiya qiladi. Shakl har bir tirik tug'ilgan bolaga JShShIR berilgach yuboriladi. Har bir chaqaloqning bolaning Patient'iga tegishli `chr-0035-00013` (Bola tirik / o'lik tug'ilgani) panel Observation'i bor, uning `hasMember`i bolaning kuzatuvlarini sanaydi, masalan tug'ilish tartibi, jinsi va tug'ruq turi. Gonoblenoreya profilaktikasi endi Procedure o'rniga shu kuzatuvlardan biri. `form-096-history` va `form-096-current-pregnancy` so'rovnomalari olib tashlandi, anamnez va joriy homiladorlik bo'limlari QuestionnaireResponse o'rniga Observation qabul qiladi. Tug'ruq faoliyatining boshlanishi (LOINC `56866-7` Onset of painful contractions) matn emas, sana sifatida, onaning o'limi esa `Patient.deceased[x]` o'rniga `exp` (Expired) chiqarish natijasi bilan yuboriladi.
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) DHP ro'yxatida yo'q 48 ta kodni foydalanishdan chiqardi, shuning uchun ularni yangi ma'lumotlarda ishlatib bo'lmaydi.
+
+#### Hujjatlashtirish
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html): chetlatishni muddatidan oldin olib tashlash asosi flagning [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) kengaytmasiga yoziladi, [Provenance misoli](Provenance-example-blood-donor-deferral-lifted-provenance.html) esa endi `activity` `amend` bilan UZ Core Provenance, chunki UZ Core 0.15.0 Provenance `target` ida Flag ga ruxsat beradi.
+
+Documents menyusida shakllar sarlavhasi bilan nomlanadi, masalan Form 096 Mapping o'rniga Form 096 Maternity Medical Record.
+
+Integrations menyusidagi integratsiyalar alifbo tartibida joylashtirildi.
+
+[Orders](orders.html) sahifasi boshqa integratsiya sahifalari shaklida qayta yozildi: resurslar diagrammasi va har bir resurs uchun bitta moslik jadvali - yo'llanma, har bir tasdiqlash bosqichi, imtiyoz va chiqish epikrizi. Imtiyoz misoli endi sahifada tavsiflanganidek UZ Core ijtimoiy-iqtisodiy kuzatuvi.
+
+### Versiya 0.14.0
 
 #### Qo'shildi
 

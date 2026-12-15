@@ -13,7 +13,9 @@ Every run:
   shows what the new core release may unblock.
 
 With --release (a PR that bumps `version:`, and the Release workflow) it
-also fails while any marker or open labelled issue remains.
+also fails while any marker or open labelled issue remains, except an issue
+with no marker left that the PR description closes (`Fixes #123`, read from
+PR_BODY): the PR that bumps uz.dhp.core can then also bump `version:`.
 
 Usage: check_core_release_markers.py [--release]
 Run from the repository root; needs `gh` with a token that can read issues.
@@ -26,6 +28,8 @@ import sys
 
 LABEL = "needs-core-release"
 MARKER = re.compile(r"CORE-RELEASE #(\d+)")
+# GitHub's closing keywords: each issue needs its own, "Fixes #1, #2" closes only #1.
+CLOSES = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+#(\d+)\b", re.IGNORECASE)
 SKIP = (".github/", "RELEASING.md")
 
 
@@ -65,6 +69,7 @@ def main():
     release = "--release" in sys.argv[1:]
     r = repo()
     markers = find_markers()
+    fixed = {int(n) for n in CLOSES.findall(os.environ.get("PR_BODY", ""))}
     labelled = gh_json("issue", "list", "--repo", r, "--label", LABEL, "--state", "open",
                        "--limit", "200", "--json", "number,title") or []
     open_issues = {i["number"]: i["title"] for i in labelled}
@@ -85,15 +90,17 @@ def main():
         rows.append((num, issue["title"] if issue else "?", places))
 
     for num, title in sorted(open_issues.items()):
-        if num not in markers:
+        if num not in markers and num not in fixed:
             warnings.append(f"#{num} ({title}) is labelled {LABEL} but no CORE-RELEASE #{num} marker is left - close it once the change is merged")
 
     if release:
         for num, title, places in rows:
             errors.append(f"release blocked: CORE-RELEASE #{num} ({title}) still at {', '.join(places)}")
         for num, title in sorted(open_issues.items()):
-            if num not in markers:
-                errors.append(f"release blocked: #{num} ({title}) is still open")
+            if num in fixed and num not in markers:
+                print(f"#{num} ({title}) has no marker left and closes with this PR")
+            elif num not in markers:
+                errors.append(f"release blocked: #{num} ({title}) is still open - close it, or say Fixes #{num} in the PR description")
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary and rows:

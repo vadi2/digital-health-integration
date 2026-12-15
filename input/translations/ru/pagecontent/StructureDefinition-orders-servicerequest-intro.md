@@ -193,7 +193,7 @@ Must Support means the system must populate the element when the data is availab
 }
 ```
 
-Диагноз МКБ-10 и критерий SBDL передаются отдельными повторениями `reason`. UZ Core 0.12.0 фиксирует систему каждого кодирования внутри `reason[icd10]` как МКБ-10, поэтому SBDL внутри этого среза нарушал бы родительский профиль. Льготы оформляются UZ Core Socioeconomic Observation со ссылкой из `supportingInfo`.
+Диагноз МКБ-10 и критерий SBDL передаются отдельными повторениями `reason`. UZ Core фиксирует систему каждого кодирования внутри `reason[icd10]` как МКБ-10, поэтому SBDL внутри этого среза нарушал бы родительский профиль. Льготы оформляются UZ Core Socioeconomic Observation со ссылкой из `supportingInfo`.
 
 Тип оплаты UZ Core сохраняется в `extension[paymentType]`. Постановления 5199 и 311 передаются как дополнительные правовые основания в [Orders funding resolution](StructureDefinition-orders-funding-resolution.html), в `extension[fundingResolution]`. Кодовая система UZ Core при этом не изменяется.
 

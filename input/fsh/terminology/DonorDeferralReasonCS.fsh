@@ -220,3 +220,9 @@ Description: "Local blood service categories used to record reasons for donor de
   * ^designation[=].value = "Решение врача отделения переработки"
   * ^designation[+].language = #en
   * ^designation[=].value = "Blood processing department physician's decision"
+
+* #donrsn-0001-00042 "Probirkani qabul qilishdan rad etish"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Отказ в приёмке пробирки"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Sample tube rejected at reception"

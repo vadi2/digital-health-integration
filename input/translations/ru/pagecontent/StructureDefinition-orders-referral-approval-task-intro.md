@@ -123,6 +123,6 @@ Must Support means the system must populate the element when the data is availab
 }
 ```
 
-OrdersReferralApprovalTask наследуется от FHIR Task: обязательный набор businessStatus в UZ Core 0.12.0 не содержит этапов Orders. Профиль сохраняет национальные роли, жизненный цикл и ограничения ссылок на пациента и организации, а businessStatus включает коды ядра и дополнительные коды Orders.
+OrdersReferralApprovalTask наследуется от FHIR Task: обязательный набор businessStatus в UZ Core не содержит этапов Orders. Профиль сохраняет национальные роли, жизненный цикл и ограничения ссылок на пациента и организации, а businessStatus включает коды ядра и дополнительные коды Orders.
 
 [Complete example](Task-example-orders-task-specialist-returned.html) · [Orders workflow](orders.html) · [Quick Start](#quick-start)

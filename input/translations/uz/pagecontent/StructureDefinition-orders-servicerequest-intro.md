@@ -193,7 +193,7 @@ Meros olingan UZ Core elementlari, yo'llanma maqsadlari, mutaxassislik, davolash
 }
 ```
 
-ICD-10 tashxisi va SBDL mezoni `reason` ning alohida takrorlanishlarida beriladi. UZ Core 0.12.0 `reason[icd10]` ichidagi barcha kodlashlarni ICD-10 bilan cheklaydi; bu kesimga SBDL joylashtirish ota profilni buzadi. Imtiyozlar UZ Core Socioeconomic Observation da qayd etilib, `supportingInfo` orqali bog'lanadi.
+ICD-10 tashxisi va SBDL mezoni `reason` ning alohida takrorlanishlarida beriladi. UZ Core `reason[icd10]` ichidagi barcha kodlashlarni ICD-10 bilan cheklaydi; bu kesimga SBDL joylashtirish ota profilni buzadi. Imtiyozlar UZ Core Socioeconomic Observation da qayd etilib, `supportingInfo` orqali bog'lanadi.
 
 UZ Core to'lov turi `extension[paymentType]` da saqlanadi. 5199 va 311-sonli qarorlar qo'shimcha huquqiy moliyalashtirish asosi sifatida [Orders funding resolution](StructureDefinition-orders-funding-resolution.html) kengaytmasining `extension[fundingResolution]` kesimida beriladi. UZ Core kod tizimi o'zgartirilmaydi.
 

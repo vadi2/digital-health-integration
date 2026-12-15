@@ -121,6 +121,6 @@ Support the action code, patient, owner, performer, requester, requested perform
 }
 ```
 
-OrdersReferralApprovalTask derives from FHIR Task because UZ Core 0.12.0 restricts `businessStatus` to a required set that does not contain the Orders stages. The profile preserves the national task roles, lifecycle and patient/organization reference restrictions, and binds business status to the core codes plus Orders codes.
+OrdersReferralApprovalTask derives from FHIR Task because UZ Core restricts `businessStatus` to a required set that does not contain the Orders stages. The profile preserves the national task roles, lifecycle and patient/organization reference restrictions, and binds business status to the core codes plus Orders codes.
 
 [Complete example](Task-example-orders-task-specialist-returned.html) · [Orders workflow](orders.html) · [Quick Start](#quick-start)

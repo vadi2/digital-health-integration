@@ -33,7 +33,7 @@ Description: "Example EpisodeOfCare for a patient registered for acute hepatitis
 
 * status = #active
 
-* type[serviceType] = $episode-of-care-type#mserv-0001-00004 "Treatment services"
+* type[serviceType] = $episode-of-care-type#chr-0130-0001 "Dispensary observation"
 
 
 * diagnosis.condition = Reference(example-hepatitis-condition)

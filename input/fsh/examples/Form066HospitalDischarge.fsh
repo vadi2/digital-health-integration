@@ -302,7 +302,7 @@ Usage: #inline
 * language = #en
 * status = #completed
 * identifier[0].system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
-* identifier[=].value = "MRN-066-2026-0001"
+* identifier[=].value = "20612" // Hospitalization identifier
 * class = $v3-ActCode#IMP "inpatient encounter"
 * type = $encounter-type-cs#mserv-0001-00004 // Treatment
 * subject = Reference(urn:uuid:06600002-1111-2222-3333-444444444444)
@@ -673,7 +673,8 @@ InstanceOf: SurgicalProcedure
 Usage: #inline
 * language = #en
 * status = #completed
-* category = $sct#387713003 "Surgical procedure (procedure)"
+* category[0] = $sct#387713003 "Surgical procedure (procedure)"
+* category[priority] = $v2-0418#1 "the primary procedure"
 * code = $ichi|2026.9.17#JBB.AE.AD "Bronchoscopy"
 * code.text = "Diagnostic bronchoscopy"
 * subject = Reference(urn:uuid:06600002-1111-2222-3333-444444444444)

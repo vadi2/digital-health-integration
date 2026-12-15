@@ -1,4 +1,58 @@
-### In development
+### Version 0.15.0
+
+#### Added
+
+[Ambulance Encounter](StructureDefinition-ambulance-encounter.html), based on [UZ Core Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html), records an emergency medical service (ambulance) call: the call card number, patient, responsible ambulance organization, participants, reason for the call, actual period, diagnoses, discharge disposition and destination, and the call location, with an [example](Encounter-example-ambulance-call-encounter.html). The [Ambulance](ambulance.html) page maps the call card fields onto it. The call card number uses the new [ambulance call card number](NamingSystem-ambulance-call-card-number-system.html) identifier system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
+
+[DMED treatment basis codes](CodeSystem-dmed-orders-service-request-basis-cs.html), with their [value set](ValueSet-dmed-orders-service-request-basis-vs.html) and [ConceptMap](ConceptMap-dmed-orders-service-request-basis-to-dhp.html), are added and map all 3411 DMED treatment bases to equivalent DHP codes.
+
+[Form 066](form-066-mapping.html) adds DMED source code systems and ConceptMaps that map medical care form, delay to admission, bed type, health state at discharge, payment type, social status, benefit category and tuberculosis drug resistance to the codes the form sends.
+
+[Procedure priority](ValueSet-procedure-priority-vs.html) is a new value set that marks the main operation with HL7 v2 table 0418 code `1` (the primary procedure) and concomitant ones with `2` (for ranked secondary procedures), with Russian and Uzbek names in its [supplement](CodeSystem-procedure-priority-cs.html). [Surgical procedure](StructureDefinition-form-066-surgical-procedure.html) adds an optional `category[priority]` slice for it, which the [Form 066](form-066-mapping.html) mapping fills.
+
+The [Pharmaceutical Committee registry ATC map](ConceptMap-pharmcom-registry-atc-to-who-atc-cm.html) maps the 76 [outdated registry ATC codes](CodeSystem-pharmcom-registry-atc-cs.html), which are not in WHO ATC 2026, to current WHO ATC codes.
+
+The [Pharmaceutical Committee registry dose form map](ConceptMap-pharmcom-registry-dose-form-to-medication-doseform-cm.html) maps the 650 registry dose forms to UZ Core dose forms.
+
+The [Pharmaceutical Committee registry substance map](ConceptMap-pharmcom-registry-substance-to-inn-cm.html) maps 1,426 of the 1,802 [registry active substances](CodeSystem-pharmcom-registry-substance-cs.html) of products that have INN codes, including salts and hydrates, to UZ Core INN codes for `Medication.ingredient`.
+
+The [Prescription integration](prescription.html) describes how DMED sends electronic prescriptions, dispenses and administrations to DHP, with five Prescription profiles. ConceptMaps translate the DMED prescription type, status, INN, dose form, route, intake timing, frequency period and cancellation reason to UZ Core and international codes. Only mappings without doubt are published, so a DMED value without one is rejected until it is reviewed. An administration points to the DMED ward stock item it was given from, one batch with its lot number and expiry date, identified in the new [DMED treatment course stock item](NamingSystem-dmed-treatment-item-identifier-system.html) identifier system. An administration refers to the appointment Encounter the course was created in and to the course CarePlan when DHP has them, and always carries the course and course order ids in the new [DMED treatment course](NamingSystem-dmed-treatment-course-identifier-system.html) and [DMED treatment course order](NamingSystem-dmed-treatment-course-order-identifier-system.html) identifier systems. A prescription may likewise refer to the appointment Encounter it was written in. A dispense carries the source-reported GTIN and Asl Belgisi package codes as separate identifiers, only the DMED dispense identifier is the event key, and a refusal to dispense is sent with status `declined` and a reason. A signature Provenance can also target a UZ Core DeviceRequest, for a prescription of an intrauterine system.
+
+#### Changed
+
+[Blood Service Operations](CodeSystem-blood-component-processing-cs.html) adds `bcproc-0001-00005` (Plasma fractionation) for sending plasma to fractionation.
+
+[Blood ServiceRequest](StructureDefinition-blood-servicerequest.html) adds a [plasma fractionation example](ServiceRequest-example-blood-plasma-fractionation-order.html) with a fresh frozen plasma unit and the fractionation plant as performer.
+
+Dispensary EpisodeOfCare examples and the [Form 027](form-027-mapping.html), [Narcology](narcology.html), [Psychiatry](psychiatry.html) and [Hepatitis](hepatitis.html) pages use the Core type `chr-0130-0001` (Dispensary observation) instead of `mserv-0001-00004` (Treatment services) or `mserv-0001-00001` (Preventive services).
+
+[Donor deferral reasons](CodeSystem-donor-deferral-reason-cs.html) add `donrsn-0001-00042` (Sample tube rejected at reception).
+
+[Form 003](form-003-mapping.html), [Form 011](form-011-mapping.html) and [Form 096](form-096-mapping.html) examples code medicines with INN codes instead of SNOMED CT substance codes, as UZ Core MedicationRequest now recommends.
+
+[Form 096](form-096-mapping.html) and [Form 097](form-097-mapping.html) are now sent as `final` when the record is closed and as `amended` for later revisions, no longer as `preliminary` during the stay. Form 097 is sent once a live-born child has a PINFL or dies, and for a stillborn child right after delivery, and a child without a PINFL is identified by an `MRT` (Temporary Medical Record Number) identifier. Both forms also gain codes for the DMED integration: more fetal presentations, ten LOINC admission tests, codes for fields that had none, and a `discharge` (Discharge diagnosis) diagnosis role.
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) follow the DHP list, and 188 codes are renamed.
+
+#### Breaking changes
+
+[Form 003](form-003-mapping.html) and [Form 027](form-027-mapping.html) now send the hospitalization identifier assigned by the information system in the `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` system instead of the inpatient card number, which stays in the Form 003 section text. Forms 066, 066-1, 096 and 097 already send it.
+
+[Form 096](form-096-mapping.html) identifies each newborn Patient as Form 097 does, by the PINFL instead of the DMED medical-card number, or by an `MRT` (Temporary Medical Record Number) identifier for a stillborn child or one who died before getting a PINFL. The form is sent once every live-born child has a PINFL. Each newborn has a panel Observation `chr-0035-00013` (Live/stillbirth status) on the child's Patient, whose `hasMember` lists the child's observations, such as birth order, sex and delivery method. Eye prophylaxis is now one of these observations instead of a Procedure. The `form-096-history` and `form-096-current-pregnancy` questionnaires are removed, so the history and current pregnancy sections take Observations instead of QuestionnaireResponse. Onset of labor (LOINC `56866-7` Onset of painful contractions) is a date instead of text, and a maternal death is the discharge disposition `exp` (Expired) instead of `Patient.deceased[x]`.
+
+[ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) retire the 48 codes not on the DHP list, so new data can no longer use them.
+
+#### Documentation
+
+[Blood Donor Eligibility Flag](StructureDefinition-blood-donor-eligibility-flag.html) puts the justification for lifting a deferral early in the flag's [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) extension, and its [Provenance example](Provenance-example-blood-donor-deferral-lifted-provenance.html) is now a UZ Core Provenance with `activity` `amend`, since UZ Core 0.15.0 accepts a Flag as a Provenance target.
+
+[Orders](orders.html) is rewritten in the same layout as the other integration pages: a resource diagram and one mapping table per resource, covering the referral, each approval step, the benefit and the discharge summary. The benefit example is now a UZ Core Socioeconomic Observation, as the page describes.
+
+The Documents menu names each form by its title, such as Form 096 Maternity Medical Record instead of Form 096 Mapping.
+
+The Integrations menu lists the integrations in alphabetical order.
+
+### Version 0.14.0
 
 #### Added
 

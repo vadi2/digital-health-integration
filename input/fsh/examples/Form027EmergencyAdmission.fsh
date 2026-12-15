@@ -1,7 +1,7 @@
 // Form 027, variant B: the extract DMED prints when the emergency room admits a
 // patient without a referral (Priyomniy pokoy -> "Oformit patsienta bez napravleniya").
 // The document describes the hospitalization itself: the Encounter is the stay that
-// subsequent documents describe (identifier = inpatient medical record number), and no
+// subsequent documents describe (identifier = the hospitalization identifier in the medical record number system), and no
 // hospitalization ServiceRequest is sent because the patient is already admitted.
 
 Instance: example-form-027-emergency-admission
@@ -122,7 +122,7 @@ Usage: #inline
 * language = #en
 * status = #in-progress
 * identifier[0].system = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
-* identifier[=].value = "MRN-027-2026-0002" // Inpatient medical record number, not hospitalization.id
+* identifier[=].value = "20845" // Hospitalization identifier
 * class = $v3-ActCode#IMP "inpatient encounter"
 * type[nationalType] = encounter-type-cs#mserv-0001-00004 "Treatment services"
 * subject = Reference(urn:uuid:027b0002-1111-2222-3333-444444444444)

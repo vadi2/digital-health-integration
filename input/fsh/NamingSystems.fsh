@@ -77,10 +77,10 @@ Usage: #definition
 * name = "UzbekistanMedicalRecordNumberSystem"
 * status = #active
 * kind = #identifier
-* date = "2026-06-22"
+* date = "2026-12-08"
 * publisher = "Uzinfocom"
 * responsible = "Uzinfocom"
-* description = "Identifier system used for medical record numbers assigned to encounters and inpatient records in the Digital Health Platform."
+* description = "This system identifies an inpatient stay. The DMED mapping uses the value of hospitalization.id. Each value must identify a single stay across the DHP, including across sending systems and organizations. Inpatient Forms 003, 027, 066, 066-1, 096 and 097 send it in Encounter.identifier, and Form 027 also in the hospitalization ServiceRequest.identifier, so documents about one stay carry the same value. The printed card number can be shared by different stays and is excluded from this system."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
@@ -97,7 +97,7 @@ Usage: #definition
 * publisher = "Uzinfocom"
 * responsible = "Uzinfocom"
 * date = "2026-11-23"
-* description = "Number of a medical case: the episode of outpatient visits a medical information system (DMED `medical_case_id`) opens for a patient. Medical case numbers and inpatient record numbers come from different number sequences, so a medical case is never identified in the medical record number system."
+* description = "Number of a medical case: the episode of outpatient visits a medical information system (DMED `medical_case_id`) opens for a patient. Medical case numbers and hospitalization identifiers come from different number sequences, so a medical case is never identified in the medical record number system."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
 * usage = "Used in Encounter.identifier of the outpatient visit a Form 027 extract is written from"
 * uniqueId[0].type = #uri
@@ -282,6 +282,110 @@ Usage: #definition
 * usage = "Used to identify hepatitis-related records and questionnaires in Uzbekistan"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/reg/uz/hepatitis"
+Instance: dmed-prescription-identifier-system
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "DMED Prescription Identifier System"
+Description: "Business identifier assigned to an electronic prescription by DMED."
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/dmed-prescription-identifier-system"
+* name = "DMEDPrescriptionIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-09-17"
+* publisher = "Uzinfocom"
+* responsible = "DMED"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in PrescriptionMedicationRequest.identifier for the number field shown by DMED. Prescription type is exchanged separately and consumers must not infer it from an undocumented number format."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dmed-prescription-id
+* uniqueId[=].preferred = true
+
+Instance: dmed-prescription-uuid-system
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "DMED Prescription UUID System"
+Description: "Technical UUID assigned to a prescription by the DMED Prescription API."
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/dmed-prescription-uuid-system"
+* name = "DMEDPrescriptionUUIDSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-09-17"
+* publisher = "Uzinfocom"
+* responsible = "DMED"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used as an additional MedicationRequest.identifier for the uuid field returned by the DMED Prescription API."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dmed-prescription-uuid
+* uniqueId[=].preferred = true
+
+Instance: dmed-medication-identifier-system
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "DMED Medication Dictionary Identifier System"
+Description: "Identifier assigned to a medication dictionary entry used by DMED Prescription."
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/dmed-medication-identifier-system"
+* name = "DMEDMedicationIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-09-17"
+* publisher = "Uzinfocom"
+* responsible = "DMED"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in PrescriptionMedication.identifier in addition to national pharmaceutical identifiers carried by UZCoreMedication."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dmed-medication-id
+* uniqueId[=].preferred = true
+
+Instance: dmed-dispense-identifier-system
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "DMED Medication Dispense Identifier System"
+Description: "Identifier assigned to a medication dispense event received from DMED or a connected pharmacy system."
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/dmed-dispense-identifier-system"
+* name = "DMEDDispenseIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-09-17"
+* publisher = "Uzinfocom"
+* responsible = "DMED"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dmed-dispense-id
+* uniqueId[=].preferred = true
+
+Instance: dmed-administration-identifier-system
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "DMED Medication Administration Identifier System"
+Description: "Identifier assigned to a medication administration event performed by healthcare personnel."
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/dmed-administration-identifier-system"
+* name = "DMEDAdministrationIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-09-17"
+* publisher = "Uzinfocom"
+* responsible = "DMED"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dmed-administration-id
+* uniqueId[=].preferred = true
+
+Instance: dmed-treatment-item-identifier-system
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "DMED Treatment Course Stock Item Identifier System"
+Description: "Identifier of a DMED ward stock item administered in a treatment course. One stock item is one batch of a medicine."
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/dmed-treatment-item-identifier-system"
+* name = "DMEDTreatmentItemIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-12-01"
+* publisher = "Uzinfocom"
+* responsible = "DMED"
+* description = "DMED ward stock item identifier. The value is the DMED ID of the stock item, which represents one batch of a medicine."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dmed-treatment-item-id
 * uniqueId[=].preferred = true
 
 Instance: blood-registration-number-system
@@ -318,4 +422,56 @@ Usage: #definition
 * usage = "Used in ServiceRequest.identifier[orderNumber]. The value must be unique within the issuing organization, identified in Identifier.assigner."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/blood-service-request"
+* uniqueId[=].preferred = true
+
+Instance: ambulance-call-card-number-system
+InstanceOf: NamingSystem
+Description: "Identifier system for ambulance call card numbers in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/ambulance-call-card-number-system"
+* name = "UzbekistanAmbulanceCallCardNumber"
+* status = #active
+* kind = #identifier
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* date = "2026-11-25"
+* description = "Call card number assigned to an emergency medical service (ambulance) call in the ambulance MIS. The number has three parts, as in `01.CM5742/26`: the region code before the dot, which is the region's vehicle registration code (for example `01` Tashkent, `30` Samarkand, `95` Republic of Karakalpakstan); a sequential number after the dot, which starts from `AA0000` and restarts every year; and the last two digits of the year after the slash (`26` for 2026). Because the region code and the year are part of the number, it is unique across Uzbekistan: send the whole number as `value`, exactly as the ambulance MIS issues it."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Encounter.identifier of the Ambulance Encounter"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card"
+* uniqueId[=].preferred = true
+
+Instance: dmed-treatment-course-identifier-system
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "DMED Treatment Course Identifier System"
+Description: "Identifier of a DMED treatment course. A medication administration carries it whether or not DHP has the course CarePlan."
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/dmed-treatment-course-identifier-system"
+* name = "DMEDTreatmentCourseIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-12-01"
+* publisher = "Uzinfocom"
+* responsible = "DMED"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dmed-treatment-course-id
+* uniqueId[=].preferred = true
+
+Instance: dmed-treatment-course-order-identifier-system
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "DMED Treatment Course Order Identifier System"
+Description: "Identifier of a medication order within a DMED treatment course. Each administration of that order carries it."
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/dmed-treatment-course-order-identifier-system"
+* name = "DMEDTreatmentCourseOrderIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-12-01"
+* publisher = "Uzinfocom"
+* responsible = "DMED"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dmed-treatment-course-order-id
 * uniqueId[=].preferred = true

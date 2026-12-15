@@ -123,6 +123,6 @@ Harakat kodi, bemor, mas'ul, ijrochi, so'rovchi, so'ralgan ijrochi, yaratilgan s
 }
 ```
 
-OrdersReferralApprovalTask FHIR Task dan meros oladi: UZ Core 0.12.0 ning majburiy businessStatus to'plamida Orders bosqichlari yo'q. Profil milliy rollar, hayot sikli va bemor hamda tashkilot havolalari cheklovlarini saqlaydi; businessStatus yadro va Orders kodlarini birlashtiradi.
+OrdersReferralApprovalTask FHIR Task dan meros oladi: UZ Core ning majburiy businessStatus to'plamida Orders bosqichlari yo'q. Profil milliy rollar, hayot sikli va bemor hamda tashkilot havolalari cheklovlarini saqlaydi; businessStatus yadro va Orders kodlarini birlashtiradi.
 
 [Complete example](Task-example-orders-task-specialist-returned.html) · [Orders workflow](orders.html) · [Quick Start](#quick-start)

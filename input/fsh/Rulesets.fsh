@@ -51,3 +51,15 @@ RuleSet: ScreeningMetaSource
 * meta.source ^short = "https://dhp.uz/fhir/source/screening | https://dhp.uz/fhir/source/dmed"
 * meta.source ^comment = "Identifies which system created this resource: the HPV (ВПЧ) screening system or DMED. Do not infer source system from the presence of an identifier from screening-identifier-system -- that system's usage does not indicate which system produced a resource; DMED currently not writing to it is an implementation detail, not a guarantee."
 * obeys smeta-1
+
+Invariant: prescription-meta-1
+Description: "Prescription integration resources identify DMED as their source"
+Severity: #error
+Expression: "meta.source.replaceMatches('#.*$', '') = 'https://dhp.uz/fhir/source/dmed'"
+
+RuleSet: PrescriptionMetaSource
+* meta 1..1 MS
+* meta.source 1..1 MS
+* meta.source ^short = "https://dhp.uz/fhir/source/dmed"
+* meta.source ^comment = "Identifies DMED as the system that created this resource. A fragment may identify the DMED module."
+* obeys prescription-meta-1

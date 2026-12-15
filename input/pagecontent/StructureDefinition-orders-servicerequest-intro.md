@@ -191,7 +191,7 @@ Support the inherited UZ Core elements, plus referral purposes, clinical special
 }
 ```
 
-The ICD-10 diagnosis and SBDL treatment criterion are separate `reason` repetitions. UZ Core 0.12.0 fixes every coding in `reason[icd10]` to ICD-10, so placing an SBDL coding inside that slice would violate the parent profile. A benefit supporting the referral is a UZ Core Socioeconomic Observation referenced by `supportingInfo`.
+The ICD-10 diagnosis and SBDL treatment criterion are separate `reason` repetitions. UZ Core fixes every coding in `reason[icd10]` to ICD-10, so placing an SBDL coding inside that slice would violate the parent profile. A benefit supporting the referral is a UZ Core Socioeconomic Observation referenced by `supportingInfo`.
 
 The inherited UZ Core payment type remains in `extension[paymentType]`. Resolutions 5199 and 311 are additional legal funding grounds in [Orders funding resolution](StructureDefinition-orders-funding-resolution.html), carried as `extension[fundingResolution]`. This avoids adding concepts to a CodeSystem owned by UZ Core.
 
