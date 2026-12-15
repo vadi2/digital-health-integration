@@ -44,7 +44,7 @@ PUT [base]/Encounter/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](https://dhp.uz/fhir/core/ru/CapabilityStatement-DHPCapabilityStatement.html#Encounter1-7).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](https://dhp.uz/fhir/core/ru/CapabilityStatement-DHPCapabilityStatement.html#Encounter1-19).
 
 ### Связанные материалы
 

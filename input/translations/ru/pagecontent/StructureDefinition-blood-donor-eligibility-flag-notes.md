@@ -58,7 +58,7 @@ If-Match: W/"2"   # the ETag from your last read; 412 if it changed since
 
 Обоснование записывается в расширение флага [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) как `valueCodeableConcept.text`, а кто и когда снял отвод - в [UZ Core Provenance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-provenance.html): `target` - флаг, `agent.who` - врач, `activity` - `amend` ([пример](Provenance-example-blood-donor-deferral-lifted-provenance.html)).
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](https://dhp.uz/fhir/core/ru/CapabilityStatement-DHPCapabilityStatement.html#Flag1-42).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](https://dhp.uz/fhir/core/ru/CapabilityStatement-DHPCapabilityStatement.html#Flag1-21).
 
 ### Связанные разделы
 

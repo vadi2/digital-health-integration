@@ -53,7 +53,7 @@ If-Match: W/"2"   # the ETag from your last read; 412 if it changed since
 }
 ```
 
-See the [CapabilityStatement](https://dhp.uz/fhir/core/en/CapabilityStatement-DHPCapabilityStatement.html#Condition1-5) for the full list of supported search parameters.
+See the [CapabilityStatement](https://dhp.uz/fhir/core/en/CapabilityStatement-DHPCapabilityStatement.html#Condition1-15) for the full list of supported search parameters.
 
 ### Related
 

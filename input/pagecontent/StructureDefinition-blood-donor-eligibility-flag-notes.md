@@ -56,7 +56,7 @@ If-Match: W/"2"   # the ETag from your last read; 412 if it changed since
 
 Put the justification in the flag's [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) extension as `valueCodeableConcept.text`, and record who lifted the deferral and when in a [UZ Core Provenance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-provenance.html): `target` is the flag, `agent.who` the clinician and `activity` `amend` ([example](Provenance-example-blood-donor-deferral-lifted-provenance.html)).
 
-Flag is listed in the [CapabilityStatement](https://dhp.uz/fhir/core/en/CapabilityStatement-DHPCapabilityStatement.html#Flag1-42); see it for the full list of supported search parameters.
+Flag is listed in the [CapabilityStatement](https://dhp.uz/fhir/core/en/CapabilityStatement-DHPCapabilityStatement.html#Flag1-21); see it for the full list of supported search parameters.
 
 ### Related
 
