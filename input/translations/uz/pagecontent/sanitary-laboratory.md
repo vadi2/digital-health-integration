@@ -23,13 +23,11 @@ graph LR
     OBS["Observation<br/>namuna natijasi,<br/>ko'rsatkichlar component da"]
     DR["DiagnosticReport<br/>bayonnoma"]
     LOC["Location<br/>namuna olish obyekti"]
-    SUB["Substance<br/>tekshirilayotgan modda"]
 
     SR -->|specimen| SP
     SP -->|request| SR
     OBS -->|basedOn| SR
     OBS -->|specimen| SP
-    OBS -->|focus| SUB
     DR -->|basedOn| SR
     DR -->|specimen| SP
     DR -->|result| OBS
@@ -69,8 +67,6 @@ Misol: [ichimlik suvi namunasi](Specimen-example-sanitary-lab-specimen.html).
 Bitta namunaning natijasi - [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html), namunada o'lchangan har bir ko'rsatkich esa uning `component` laridan biri. `component.code` dagi ko'rsatkich o'zbek, rus va ingliz tillaridagi 3 027 ta SEX LIS ko'rsatkichini o'z ichiga olgan [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) kod tizimidan olinadi. Ikkinchi kategoriya [Sanitary research types](ValueSet-sanitary-research-type-vs.html) dan tadqiqot turini beradi: oziq-ovqat, havo, tuproq yoki suv. Ko'rsatkich natijasi Quantity yoki hid, rang kabi organoleptik natijalar uchun satr bo'ladi; natija yo'q yoki yaroqsiz bo'lsa, `component.dataAbsentReason` `not-performed` bo'ladi. Me'yor `component.referenceRange` da, SEX LIS normativining standarti ("Standartlar") `component.referenceRange.text` da uzatiladi: FHIR R5 da component da `method` yo'q.
 
 Har bir ko'rsatkichning SEX LIS moslik holati [moslik holati ConceptMap](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html) bo'yicha `component.interpretation` da uzatiladi: `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`; `UNKNOWN` va `NOT_APPLICABLE` uchun interpretatsiya yuborilmaydi.
-
-Har bir natija `focus` da tekshirilayotgan moddaga ishora qiladi: namuna raqamiga ega [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html), masalan [ichimlik suvi](Substance-example-sanitary-substance-drinking-water.html).
 
 Misol: me'yordan past qoldiq xlor va me'yor doirasidagi nitratlar bilan [ichimlik suvi natijasi](Observation-example-sanitary-lab-result-drinking-water.html).
 

@@ -36,6 +36,6 @@ Yangilashda `If-Match` da serverdan olingan versiyani ko'rsating. Qo'llab-quvvat
 
 ### Bog'liq bo'limlar
 
-- [UZ Core Observation](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-observation.html) &middot; [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html) &middot; [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html)
+- [UZ Core Observation](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-observation.html) &middot; [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html)
 - [Sanitary Laboratory ServiceRequest](StructureDefinition-sanitary-lab-servicerequest.html) &middot; [Sanitary Laboratory Specimen](StructureDefinition-sanitary-lab-specimen.html) &middot; [Sanitary Laboratory DiagnosticReport](StructureDefinition-sanitary-lab-diagnosticreport.html)
 - [Sanitary laboratory indicator](ValueSet-sanitary-lab-indicator-vs.html) &middot; [Sanitary research types](ValueSet-sanitary-research-type-vs.html) &middot; [Moslik holatidan interpretatsiyaga](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html) &middot; [Sanitariya laboratoriyasi natija raqami](NamingSystem-sanitary-lab-result-number-system.html)

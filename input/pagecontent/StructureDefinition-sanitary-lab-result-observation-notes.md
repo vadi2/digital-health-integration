@@ -34,6 +34,6 @@ Use the version received from the server in `If-Match` when updating. See the [C
 
 ### Related
 
-- [UZ Core Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-observation.html) &middot; [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html) &middot; [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html)
+- [UZ Core Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-observation.html) &middot; [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html)
 - [Sanitary Laboratory ServiceRequest](StructureDefinition-sanitary-lab-servicerequest.html) &middot; [Sanitary Laboratory Specimen](StructureDefinition-sanitary-lab-specimen.html) &middot; [Sanitary Laboratory DiagnosticReport](StructureDefinition-sanitary-lab-diagnosticreport.html)
 - [Sanitary laboratory indicator](ValueSet-sanitary-lab-indicator-vs.html) &middot; [Sanitary research types](ValueSet-sanitary-research-type-vs.html) &middot; [Compliance status to interpretation](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html) &middot; [Sanitary laboratory result number](NamingSystem-sanitary-lab-result-number-system.html)

@@ -21,13 +21,11 @@ graph LR
     OBS["Observation<br/>sample result,<br/>indicators in component"]
     DR["DiagnosticReport<br/>report"]
     LOC["Location<br/>sampling object"]
-    SUB["Substance<br/>examined substance"]
 
     SR -->|specimen| SP
     SP -->|request| SR
     OBS -->|basedOn| SR
     OBS -->|specimen| SP
-    OBS -->|focus| SUB
     DR -->|basedOn| SR
     DR -->|specimen| SP
     DR -->|result| OBS
@@ -67,8 +65,6 @@ Example: [drinking water sample](Specimen-example-sanitary-lab-specimen.html).
 The result of one sample is a [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html), and each indicator measured in the sample is one of its `component`s. The indicator in `component.code` comes from the [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) code system, with 3,027 LIS SES indicators in Uzbek, Russian and English. A second category gives the research type from [Sanitary research types](ValueSet-sanitary-research-type-vs.html): food, air, soil or water. The indicator result is a Quantity, or a string for organoleptic results such as smell or colour; when it is missing or invalid, `component.dataAbsentReason` is `not-performed`. The norm goes in `component.referenceRange`, with the standard from the LIS SES norm ("Standartlar") in `component.referenceRange.text`: a component has no `method` in FHIR R5.
 
 The LIS SES compliance status of each indicator is sent as `component.interpretation`, mapped with the [compliance status ConceptMap](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html): `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`, and no interpretation for `UNKNOWN` or `NOT_APPLICABLE`.
-
-Each result points to the examined substance in `focus`, a [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html) with the sample number, such as [drinking water](Substance-example-sanitary-substance-drinking-water.html).
 
 Example: [drinking water result](Observation-example-sanitary-lab-result-drinking-water.html) with residual chlorine below the norm and nitrates within it.
 

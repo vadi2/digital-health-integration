@@ -23,13 +23,11 @@ graph LR
     OBS["Observation<br/>результат пробы,<br/>показатели в component"]
     DR["DiagnosticReport<br/>протокол"]
     LOC["Location<br/>объект отбора проб"]
-    SUB["Substance<br/>исследуемое вещество"]
 
     SR -->|specimen| SP
     SP -->|request| SR
     OBS -->|basedOn| SR
     OBS -->|specimen| SP
-    OBS -->|focus| SUB
     DR -->|basedOn| SR
     DR -->|specimen| SP
     DR -->|result| OBS
@@ -69,8 +67,6 @@ graph LR
 Результат одной пробы - это [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html), а каждый показатель, измеренный в пробе, - один из его `component`. Показатель в `component.code` берётся из кодовой системы [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) с 3 027 показателями ЛИС СЭС на узбекском, русском и английском языках. Вторая категория задаёт вид исследования из [Sanitary research types](ValueSet-sanitary-research-type-vs.html): пищевые продукты, воздух, почва или вода. Результат показателя - это Quantity или строка для органолептических результатов, например запаха или цвета; если результат отсутствует или недействителен, `component.dataAbsentReason` равен `not-performed`. Норма передаётся в `component.referenceRange`, стандарт из норматива ЛИС СЭС («Standartlar») - в `component.referenceRange.text`: в FHIR R5 у component нет `method`.
 
 Статус соответствия каждого показателя в ЛИС СЭС передаётся в `component.interpretation` по [ConceptMap статуса соответствия](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html): `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`; для `UNKNOWN` и `NOT_APPLICABLE` интерпретация не передаётся.
-
-Каждый результат ссылается в `focus` на исследуемое вещество - [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html) с номером пробы, например [питьевую воду](Substance-example-sanitary-substance-drinking-water.html).
 
 Пример: [результат по питьевой воде](Observation-example-sanitary-lab-result-drinking-water.html) с остаточным хлором ниже нормы и нитратами в пределах нормы.
 
