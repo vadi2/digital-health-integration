@@ -1,0 +1,69 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 196,
+  "head_before": "987b3412b624a5b019f4342d1ab20553f5cf9407",
+  "bucket": "author",
+  "fix_commits": [
+    {
+      "sha": "dc1f69b",
+      "what": "Move changelog entries to a new In development section after the 0.15.0 release"
+    },
+    {
+      "sha": "e86dddf",
+      "what": "Drop Observation.focus / UZ Core Substance text and broken links from pages and changelogs"
+    },
+    {
+      "sha": "61cacc7",
+      "what": "ConceptMap description names Observation.component.interpretation"
+    }
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {
+      "kind": "author",
+      "text": "Specimen.type is bound to substance-names-vs: SNOMED CT substance concepts (e.g. 11713004 Water) plus national codes that include sampling places such as sbnam-0031-00001 (consumer tap), used in both examples; SNOMED CT specimen concepts exist (119318008 Water specimen, 446302006 Air specimen, 119320006 Food specimen)."
+    },
+    {
+      "kind": "author",
+      "text": "sanitary-sampling-act-template-cs duplicates core lab-report-types-cs lab-rep-116 (water sampling act) and lab-rep-117 (food sampling act); sanitary-lab-report-type-cs mints lab-rep-152 (air report) outside core, colliding with core's numbering."
+    },
+    {
+      "kind": "author",
+      "text": "sanitary-lab-indicator-cs has duplicates (sanind-0001-00001 Nitrat / sanind-0001-00070 Nitratlar, sanind-0001-00069 / sanind-0001-02960 Qo'rg'oshin (lead), sanind-0001-00427 / sanind-0001-00428 same display) and no record of a LOINC/SNOMED CT search."
+    },
+    {
+      "kind": "author",
+      "text": "No profile slices identifier (or Specimen.accessionIdentifier) with a fixed system as guidelines 2.8 require; the accession number is unique only per laboratory, so its system should be scoped per issuer."
+    },
+    {
+      "kind": "author",
+      "text": "sanitary-research-type-cs is a second SNOMED CT supplement translating 11713004 Water, 15158005 Air, 415555003 Soil, 255620007 Food identically to substance-names-snomed-cs."
+    },
+    {
+      "kind": "author",
+      "text": "substance-names-vs includes 11 SNOMED CT national-extension concepts (e.g. 444051000124101 Energy drink, US; 999486921000087103 Dragon fruit, Canada); the other 532 International codes are active."
+    },
+    {
+      "kind": "author",
+      "text": "Rejected specimen uses status unavailable; unsatisfactory fits a non-sterile container. Observation.value[x] is an untyped, unbound alert level; component.value[x] excludes CodeableConcept despite qualitative outcomes; ServiceRequest.performer lists lab and technician as if a team."
+    },
+    {
+      "kind": "mechanical",
+      "text": "PR conflicted with main (Aliases, NamingSystems, sushi-config pages): merged, additive resolution."
+    },
+    {
+      "kind": "mechanical",
+      "text": "Main released 0.15.0, so the PR's changelog entries landed in the released section: moved to a new In development section in en/ru/uz."
+    },
+    {
+      "kind": "mechanical",
+      "text": "Sanitary Laboratory page, Observation notes and changelogs described Observation.focus / UZ Core Substance and linked a non-existent Substance example, though focus is commented out and core 0.14.0 has no Substance profile; likely cause of the IG Publisher failure (CI log not reachable to confirm): removed."
+    },
+    {
+      "kind": "mechanical",
+      "text": "ConceptMap description named Observation.interpretation instead of Observation.component.interpretation: fixed."
+    }
+  ]
+}
