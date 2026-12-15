@@ -28,7 +28,7 @@
 
 | Регистрируемая информация | Набор значений | Пример кода | Где хранится |
 | :--- | :--- | :--- | :--- |
-| Номер карты вызова | [NamingSystem](NamingSystem-ambulance-call-card-number-system.html) | system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`, значение `01.CM5742/26` | `identifier` |
+| Номер карты вызова | [NamingSystem](NamingSystem-ambulance-call-card-number-system.html) | system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`, значение `01.CM5742/26` | `identifier[callCardNumber]` |
 | Статус вызова | [EncounterStatusVS](https://dhp.uz/fhir/core/ValueSet-encounter-status-vs.html) | `completed` | `status` |
 | Класс | [EncounterClassVS](https://dhp.uz/fhir/core/ValueSet-encounter-class-vs.html) | `v3-ActCode#EMER` (экстренный) | `class[dhpClass]` |
 | Приоритет | [EncounterPriorityVS](https://dhp.uz/fhir/core/ValueSet-encounter-priority-vs.html) | `v3-ActPriority#EM` (экстренный) | `priority` |

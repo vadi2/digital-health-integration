@@ -26,7 +26,7 @@ Example: [example-ambulance-call-encounter](Encounter-example-ambulance-call-enc
 
 | Information to record | Value set | Example code | Stored in |
 | :--- | :--- | :--- | :--- |
-| Call card number | [NamingSystem](NamingSystem-ambulance-call-card-number-system.html) | system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`, value `01.CM5742/26` | `identifier` |
+| Call card number | [NamingSystem](NamingSystem-ambulance-call-card-number-system.html) | system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`, value `01.CM5742/26` | `identifier[callCardNumber]` |
 | Status of the call | [EncounterStatusVS](https://dhp.uz/fhir/core/ValueSet-encounter-status-vs.html) | `completed` | `status` |
 | Class | [EncounterClassVS](https://dhp.uz/fhir/core/ValueSet-encounter-class-vs.html) | `v3-ActCode#EMER` (emergency) | `class[dhpClass]` |
 | Priority | [EncounterPriorityVS](https://dhp.uz/fhir/core/ValueSet-encounter-priority-vs.html) | `v3-ActPriority#EM` (emergency) | `priority` |

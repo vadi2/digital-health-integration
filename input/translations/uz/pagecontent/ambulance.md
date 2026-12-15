@@ -28,7 +28,7 @@ Misol: [example-ambulance-call-encounter](Encounter-example-ambulance-call-encou
 
 | Qayd etiladigan ma'lumot | Qiymatlar to'plami | Kod misoli | Qayerda saqlanadi |
 | :--- | :--- | :--- | :--- |
-| Chaqiruv kartasi raqami | [NamingSystem](NamingSystem-ambulance-call-card-number-system.html) | system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`, qiymat `01.CM5742/26` | `identifier` |
+| Chaqiruv kartasi raqami | [NamingSystem](NamingSystem-ambulance-call-card-number-system.html) | system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`, qiymat `01.CM5742/26` | `identifier[callCardNumber]` |
 | Chaqiruv holati | [EncounterStatusVS](https://dhp.uz/fhir/core/ValueSet-encounter-status-vs.html) | `completed` | `status` |
 | Klass | [EncounterClassVS](https://dhp.uz/fhir/core/ValueSet-encounter-class-vs.html) | `v3-ActCode#EMER` (shoshilinch) | `class[dhpClass]` |
 | Ustuvorlik | [EncounterPriorityVS](https://dhp.uz/fhir/core/ValueSet-encounter-priority-vs.html) | `v3-ActPriority#EM` (shoshilinch) | `priority` |
