@@ -1,0 +1,11 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 216,
+  "head_before": "62031b6a840c27ff3a6d9e7005bc880bc320d15f",
+  "bucket": "mergeable_now",
+  "fix_commits": [],
+  "merged_main": false,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": []
+}
