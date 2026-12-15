@@ -1,7 +1,7 @@
 Profile: SickLeaveRelatedPerson
 Parent: RelatedPerson
 Id: sick-leave-related-person
-Title: "Sick Leave Related Person"
+Title: "Sick Leave RelatedPerson"
 Description: "Legal representative, guardian, family member or other person related to the patient of a sick leave"
 * ^experimental = true
 * ^status = #draft
