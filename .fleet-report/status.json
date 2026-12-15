@@ -1,0 +1,15 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 202,
+  "head_before": "d504c05eda1af8c2c54e4d17100c75bb73cf3e41",
+  "bucket": "mechanical",
+  "fix_commits": [
+    {"sha": "056f476", "what": "Merge current main (0.15.0) so the ig-publisher check reruns on a current base"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "mechanical", "text": "ig-publisher CI failed, but the PR changes only docs/new-form.ru.md, which is not IG Publisher input, so the failure is inherited from the base or flaky (tx.fhir.org, latest publisher jar). Rerun CI; no content change needed."}
+  ]
+}
