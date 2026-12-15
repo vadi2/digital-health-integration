@@ -1,0 +1,22 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 217,
+  "head_before": "5599d5c7fb910d1c322d46b3890196a21455cd49",
+  "bucket": "author",
+  "fix_commits": [
+    {"sha": "b499649", "what": "Reset the In development changelog section to (No changes yet) in en/ru/uz, as RELEASING.md step 1 requires"},
+    {"sha": "812eca5", "what": "Ambulance mapping row names identifier[callCardNumber] instead of identifier (en/ru/uz)"},
+    {"sha": "e257344", "what": "CapabilityStatement anchors updated to core 0.15.0 positions (Condition1-15, Encounter1-19, Flag1-21, Observation1-40, ServiceRequest1-59) on 7 pages x 3 languages"}
+  ],
+  "merged_main": false,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "PR is already squash-merged into upstream main as 75bcb1f (tree identical to the PR head 5599d5c), so every finding here is a follow-up against main."},
+    {"kind": "author", "text": "PrescriptionProvenance still derives from base Provenance with the reason that UZ Core Provenance does not yet allow MedicationRequest/MedicationDispense/MedicationAdministration targets; core 0.15.0 allows all of them (and DeviceRequest, Bundle). Rebasing needs signature.type[nationalType] (signature-type-vs: biometricAuth, soliqAuth) on example-prescription-signature. Rebase, or reword the reason in FSH and en/ru/uz pages (PrescriptionProvenance.fsh:2,5, StructureDefinition-prescription-provenance-intro.md:1, prescription.md:126)."},
+    {"kind": "author", "text": "Blood Donor Eligibility Flag intro Must Support list does not mention the statusReason extension (workflow-statusReason, 0..1 MS) inherited from UZ Core Flag 0.15.0, which the notes page now tells implementers to use."},
+    {"kind": "mechanical", "text": "Changelogs lacked the reset In development / (No changes yet) section required by RELEASING.md step 1. Fixed in b499649."},
+    {"kind": "mechanical", "text": "ambulance.md mapping row still said identifier after the profile gained the callCardNumber slice; the dhp-mapping-page skill requires slice names. Fixed in 812eca5."},
+    {"kind": "mechanical", "text": "All 21 CapabilityStatement section links pointed at core 0.14.0 positions; core 0.15.0 reordered resources alphabetically (checked against the published page). Fixed in e257344."}
+  ]
+}
