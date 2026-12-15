@@ -1,3 +1,9 @@
+### В разработке
+
+#### Добавлено
+
+[UZSMIF Contract](StructureDefinition-uz-smif-contract.html) на основе FHIR Contract фиксирует договор Государственного фонда медицинского страхования с медицинской или аптечной организацией. Каждое условие (term) описывает дополнительное соглашение, которое связывает организацию со статьёй финансирования, моделью оплаты и финансовыми условиями, с [примером](Contract-example-smif-contract-oncology.html). Новые кодовые системы и их наборы значений описывают [типы договоров](CodeSystem-smif-contract-type-cs.html), [статьи финансирования](CodeSystem-smif-funding-article-cs.html), [модели оплаты](CodeSystem-smif-payment-model-cs.html), [роли сторон](CodeSystem-smif-contract-party-role-cs.html) и [виды финансовых условий](CodeSystem-smif-asset-scope-cs.html).
+
 ### Версия 0.15.0
 
 #### Добавлено

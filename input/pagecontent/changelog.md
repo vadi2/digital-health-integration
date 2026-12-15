@@ -1,3 +1,9 @@
+### In development
+
+#### Added
+
+[UZSMIF Contract](StructureDefinition-uz-smif-contract.html), based on FHIR Contract, records a contract between the State Medical Insurance Fund and a healthcare or pharmacy organization. Each term is a supplementary agreement that links the organization to a funding article, its payment model and its financial conditions, with an [example](Contract-example-smif-contract-oncology.html). New code systems with their value sets cover the [contract types](CodeSystem-smif-contract-type-cs.html), [funding articles](CodeSystem-smif-funding-article-cs.html), [payment models](CodeSystem-smif-payment-model-cs.html), [party roles](CodeSystem-smif-contract-party-role-cs.html) and [asset scopes](CodeSystem-smif-asset-scope-cs.html).
+
 ### Version 0.15.0
 
 #### Added

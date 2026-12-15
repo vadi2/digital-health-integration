@@ -1,3 +1,9 @@
+### Ishlab chiqilmoqda
+
+#### Qo'shildi
+
+[UZSMIF Contract](StructureDefinition-uz-smif-contract.html) FHIR Contract asosida Davlat tibbiy sug'urta fondi va tibbiyot yoki dorixona tashkiloti o'rtasidagi shartnomani qayd etadi. Har bir shart (term) tashkilotni moliyalashtirish moddasi, to'lov modeli va moliyaviy shartlar bilan bog'lovchi qo'shimcha kelishuvni ifodalaydi, [misol](Contract-example-smif-contract-oncology.html) bilan. Yangi kod tizimlari va ularning qiymatlar to'plamlari [shartnoma turlari](CodeSystem-smif-contract-type-cs.html), [moliyalashtirish moddalari](CodeSystem-smif-funding-article-cs.html), [to'lov modellari](CodeSystem-smif-payment-model-cs.html), [tomonlar rollari](CodeSystem-smif-contract-party-role-cs.html) va [moliyaviy shartlar turlari](CodeSystem-smif-asset-scope-cs.html)ni qamrab oladi.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi
