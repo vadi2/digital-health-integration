@@ -1,0 +1,33 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 109,
+  "head_before": "43648dc583114a23695e0cff63876ff9ed884947",
+  "bucket": "author",
+  "fix_commits": [
+    {"sha": "e0c97cc", "what": "Merge upstream main: changelog entries moved under a new In development section, Rulesets keeps main's prescription rules, CarePlan keeps the PR's narrower contributor/custodian targets"},
+    {"sha": "f707bcb", "what": "Form 003 and 111 sick leave examples and mapping pages moved to the API v3 codes (category SL 'Sick Leave', reasons DIS 'Disease' and MAT 'Maternity Leave', identifier[code], workflowStatus closed 'Yopiq'); fixes 9 of 10 SUSHI errors"},
+    {"sha": "8551ecc", "what": "Drop three check_terminology baseline entries made stale by the removed sick leave supplements"},
+    {"sha": "8448dee", "what": "English designation of reason INJ 'Vaqtinchalik mehnatga layoqatsizlikka olib kelgan jarohat' corrected from 'Temporary Disability' to 'Injury with temporary loss of work capacity'"},
+    {"sha": "16bc23d", "what": "SickLeaveDiagnosisStatusVS links the core condition-verification-status-cs supplement (guidelines 5.3)"},
+    {"sha": "d453836", "what": "Changelog (en/ru/uz) notes the SickLeaveRelatedPerson.patient narrowing to UZ Core Patient"},
+    {"sha": "7e54ea0", "what": "Profile title 'Sick Leave RelatedPerson' (resource name as one word, AGENTS.md)"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 10,
+  "sushi_errors_after": 1,
+  "findings": [
+    {"kind": "author", "text": "CarePlan-SickLeave.fsh:17 'obeys slcp-1' but no Invariant slcp-1 is defined: the only remaining SUSHI error, which fails sushi, versions and ig-publisher CI. The rule is in the status ^short and the CarePlan intro page (opened/extended with active, closed with completed, cancelled with revoked); the author should add the Invariant (or drop the obeys)."},
+    {"kind": "author", "text": "Sick leave is released in 0.15.0, and the PR deletes released artifacts outright: 8 CodeSystems/ValueSets (belonging, status official supplement, conclusions, encounter class local and official, place of incident, regimen violation, relation degree), extensions care-for-diagnosis-use and relatedperson-birthdate, and replaces every code in the reason, category, local status and component CodeSystems under the same canonicals. Transition rule 2 says retire, not delete; the PR does not say why retiring for one release is impossible. New codes (DIS, SL, opened, urban-resident) also drop the national xxx-0001-000NN style."},
+    {"kind": "author", "text": "Breaking changes entry has no old-to-new table (transition rule 5). Category and most reasons map by display (mserv-0005-00001..4 to SL/CC/ED/IT; emdoc-0001-0001 'Kasallik' to DIS, -0002 to INJ, -0003 to QRT, -0005 to MAT, -0006 to PRO, -0008 to SAN, -0009 to FMC, -0015 to NBC), but statuses emdoc-0002-* and seven reasons (emdoc-0001-0004, -0007, -0010..-0014) have no equivalent and need the author's mapping."},
+    {"kind": "author", "text": "Seven reasons the API does not send (e.g. emdoc-0001-0004 'Ishlab chiqarishda yuz bergan baxtsiz hodisa', emdoc-0001-0007 'Kasbiy kasallik') are removed: is API v3 the only sender, and do these reasons no longer occur in Uzbekistan?"},
+    {"kind": "author", "text": "Kinship degree component and RelationDegreeCS are removed but RelatedPerson.relationship is not Must Support and the family-care example (mother) does not populate it, so a receiver cannot tell how the person is related."},
+    {"kind": "author", "text": "addresses[familyDiagnosis] is 0..2 but a bare ICD-10 concept, so preliminary and final family diagnoses cannot be told apart (patient diagnoses use verificationStatus). 0..1 or a discriminator?"},
+    {"kind": "author", "text": "SickLeaveDiagnosisStatusVS (required) narrows condition verification status to provisional/confirmed, ruling out refuted and entered-in-error corrections (guidelines 4, kind 15): needs a stated reason."},
+    {"kind": "author", "text": "SickLeaveRelatedPerson still derives from base RelatedPerson and RelatedPersonLink targets Reference(RelatedPerson); AGENTS.md says derive from UZCoreRelatedPerson, which adds identifier 1..*: does the API send one?"},
+    {"kind": "author", "text": "addresses slicing uses exists(reference) plus value(concept.coding.system); the diagnosis slice fixes no system. Unverified without the publisher: check QA for a discriminator warning once slcp-1 is fixed."},
+    {"kind": "author", "text": "No Quick Start notes pages (guidelines 5.7) for the new SickLeaveCondition or the other sick leave profiles."},
+    {"kind": "mechanical", "text": "Merge conflicts with main (CarePlan-SickLeave.fsh, Rulesets.fsh, uz changelog) and a silent misplacement of the PR's Breaking changes into the released 0.15.0 section in en/ru: fixed in the merge."},
+    {"kind": "mechanical", "text": "Form 003 and 111 examples (merged from main) still used removed codes: fixed."},
+    {"kind": "mechanical", "text": "Wrong INJ English designation, missing valueset-supplement link, missing changelog line for the patient narrowing, RelatedPerson title, stale terminology baseline lines: fixed."}
+  ]
+}
