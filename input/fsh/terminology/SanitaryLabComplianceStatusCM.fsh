@@ -2,7 +2,7 @@ Instance: sanitary-lab-compliance-status-to-interpretation
 InstanceOf: ConceptMap
 Usage: #definition
 Title: "Sanitary Laboratory Compliance Status to Observation Interpretation"
-Description: "Maps the LIS SES compliance status of an indicator result to `Observation.interpretation`, with the journal norm as the reference range or expected outcome. UNKNOWN and NOT_APPLICABLE have no target: the Observation is sent without an interpretation. Use IND only for a qualitative outcome that the test could not classify."
+Description: "Maps the LIS SES compliance status of an indicator result to `Observation.component.interpretation`, with the journal norm as the reference range or expected outcome. UNKNOWN and NOT_APPLICABLE have no target: the Observation is sent without an interpretation. Use IND only for a qualitative outcome that the test could not classify."
 * url = "https://terminology.dhp.uz/fhir/integrations/ConceptMap/sanitary-lab-compliance-status-to-interpretation"
 * name = "SanitaryLabComplianceStatusToInterpretation"
 * status = #draft
