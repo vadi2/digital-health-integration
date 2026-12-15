@@ -164,7 +164,6 @@ Alias: $screening-practitioner-id = https://dhp.uz/fhir/core/sid/pro/uz/screenin
 Alias: $screening-program-type-id = https://dhp.uz/fhir/core/sid/prg/uz/program
 Alias: $inventory-report-number = https://dhp.uz/fhir/core/sid/doc/uz/inventory-report
 Alias: $financing-source-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/financing-source-cs
-Alias: $medical-product-classification = http://www.whocc.no/atc
 Alias: $nationality-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/nationality-cs
 Alias: $doc-typecodes = http://hl7.org/fhir/ValueSet/doc-typecodes
 Alias: $mimetypes = http://hl7.org/fhir/ValueSet/mimetypes

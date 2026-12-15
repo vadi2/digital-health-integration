@@ -28,7 +28,7 @@ Usage: #example
 
 * code
   * text = "ДИКЛОФЕНАК 75 мг/3 мл"
-  * coding = $medical-product-classification#M01AB05
+  * coding = $atc#M01AB05
 
 * doseForm = DMEDDosageFormCS#51 "Injection solution"
 
