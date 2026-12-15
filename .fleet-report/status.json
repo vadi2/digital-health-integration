@@ -1,0 +1,19 @@
+{
+  "repo": "digital-health-integration",
+  "pr": 165,
+  "head_before": "26267be3fdab1dae07a0bb38e7ed628fb94796e6",
+  "bucket": "author",
+  "fix_commits": [],
+  "merged_main": false,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "Merge with main conflicts on content: Form 003/066 onset delay (main: not transmitted / DMED urgency time ConceptMap to disease-injury-delay-cs; PR: LOINC 77977-7 Illness duration Range), Form 003 clinical course (main: Composition section; PR: SNOMED CT 278844005 General clinical state), Form 096 mapping rows, Form003 example. Merge aborted."},
+    {"kind": "author", "text": "0/0 QA ceiling unattainable now: main set 28/456, including 6 errors from core validator bug hapifhir/org.hl7.fhir.core#2914 that ignoreWarnings cannot suppress; ig-publisher CI already fails on the PR head."},
+    {"kind": "author", "text": "CancerRegistryDictionaryICD10CS adds false parent links: 7641 bilateral under 7642 unilateral cleft hard palate, 7643/7645/7647/7649 similarly, 1412 Alpha heavy chain disease under 1413 Gamma heavy chain disease, 1390 Mixed small and large cell under 1391 Large cell; parents keep equivalent maps although narrower (7642 to Q35.1 Cleft hard palate)."},
+    {"kind": "author", "text": "Breaking changes to released (0.15.0) artifacts filed under Changed with no Breaking changes entry: cyanosis-distribution-vs drops chr-0094-0001 Umumiy and chr-0094-0002 Og'iz atrofi; newborn-daily-observation-component-vs drops 106076001 Skin finding, 118235002 Eye / vision finding, 271825005 Respiratory distress, 300471006 Finding of frequency of urination, 249229001 Finding of umbilical stump; 772131003 Umbilical cord stump separated dateTime to boolean; 240 cancer registry codes unmapped."},
+    {"kind": "author", "text": "Supplement designations misdescribe codes: LOINC 11412-4 Physical findings of Respiratory system Narrative labelled respiratory insufficiency; SNOMED CT 11429006 Consultation labelled therapist's conclusion."},
+    {"kind": "author", "text": "Procedures in Observation.code: 3457005 Patient referral, 11429006 Consultation, 73007006 Dermatology consultation and report; confirm intent."},
+    {"kind": "author", "text": "DHIS example-tb-microscopy (smear microscopy, fixed method 278289002 Microscopy technique) now coded 85748009 BACTEC susceptibility test for slow growing Mycobacteria; DHISObservationCodeCM still maps to LOINC 89876-7 and 30745-4 XR Chest Views as equivalent."}
+  ]
+}
