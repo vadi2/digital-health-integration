@@ -25,7 +25,6 @@ Description: "Maps DMED Form 066 payment types to UZ Core coverage types."
 * group.element[=].target[+].code = #covtp-0001-00014
 * group.element[=].target[=].display = "Vaqf Fund"
 * group.element[=].target[=].relationship = #equivalent
-// CORE-RELEASE #200
 * group.element[+].code = #insurance_17_decree
 * group.element[=].display = "Фонд страхования по УП-17 от 30.01.2025"
 * group.element[=].target[+].code = #covtp-0001-00015

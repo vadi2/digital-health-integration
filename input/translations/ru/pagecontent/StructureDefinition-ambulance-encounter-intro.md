@@ -8,9 +8,7 @@ Ambulance Encounter фиксирует один вызов скорой меди
 
 #### Каждый Ambulance Encounter должен иметь
 
-<!-- CORE-RELEASE #213 -->
-
-Каждый Ambulance Encounter должен содержать ровно один идентификатор - номер карты вызова с его системой, - а также status, национальный тип вызова, subject - [Patient](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-patient.html), к которому была вызвана бригада, serviceProvider - организацию СМП, ответственную за вызов, фактический период от начала до окончания вызова и ровно одно location - место, куда была вызвана бригада. Если передаются сведения admission, они должны включать исход (dischargeDisposition). Для каждого участника должен быть указан actor.
+Каждый Ambulance Encounter должен содержать среди идентификаторов ровно один номер карты вызова с его системой, а также status, национальный тип вызова, subject - [Patient](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-patient.html), к которому была вызвана бригада, serviceProvider - организацию СМП, ответственную за вызов, фактический период от начала до окончания вызова и ровно одно location - место, куда была вызвана бригада. Если передаются сведения admission, они должны включать исход (dischargeDisposition). Для каждого участника должен быть указан actor.
 
 #### Каждый Ambulance Encounter должен поддерживать
 
@@ -61,7 +59,7 @@ Ambulance Encounter фиксирует один вызов скорой меди
 }
 ```
 
-`subject`, `serviceProvider` и `location.location` - обычные `Reference`, поэтому цель указывается непосредственно в `reference`. `system` идентификатора фиксирован: идентификатор с любой другой системой отклоняется.
+`subject`, `serviceProvider` и `location.location` - обычные `Reference`, поэтому цель указывается непосредственно в `reference`. Номер карты вызова выбирается по фиксированному `system`, а другие идентификаторы можно передавать вместе с ним.
 
 #### Полный вызов
 
@@ -197,12 +195,10 @@ Ambulance Encounter фиксирует один вызов скорой меди
 
 #### Идентификатор {#identifier-slices}
 
-<!-- CORE-RELEASE #213 -->
+Номер карты вызова выбирается по URI в `system`, поэтому он должен совпадать точно. Он обязателен, а другие идентификаторы можно передавать вместе с ним:
 
-Номер карты вызова - единственный идентификатор, и его `system` фиксирован:
-
-| Идентификатор | `system` |
+| Срез | `system` |
 |---|---|
-| Номер карты вызова | `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card` |
+| `callCardNumber` | `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card` |
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

@@ -78,7 +78,7 @@ Usage: #example
 Instance: example-blood-donor-deferral-lifted
 InstanceOf: BloodDonorEligibilityFlag
 Title: "Example Blood Donor Eligibility Flag - Deferral Lifted Early"
-Description: "Synthetic 30-day temporary deferral after a doubtful HIV result, lifted early after a negative repeat test: the flag is inactive and period.end is when it was lifted. The Provenance example records who lifted it and why."
+Description: "Synthetic 30-day temporary deferral after a doubtful HIV result, lifted early after a negative repeat test: the flag is inactive, period.end is when it was lifted, and the workflow-statusReason extension holds the justification. The Provenance example records who lifted it and when."
 Usage: #example
 * language = #uz
 * status = #inactive
@@ -89,18 +89,19 @@ Usage: #example
 * author = Reference(PractitionerRole/example-practitionerrole)
 * period.start = "2026-11-16T10:00:00+05:00"
 * period.end = "2026-11-23T15:00:00+05:00"
+* extension[+].url = $workflow-statusReason
+* extension[=].valueCodeableConcept.text = "Takroriy tekshiruvda OIVga test manfiy natija berdi, chetlatish bekor qilindi."
 
 Instance: example-blood-donor-deferral-lifted-provenance
-InstanceOf: Provenance
+InstanceOf: UZCoreProvenance
 Title: "Example Provenance - Deferral Lifted Early"
-Description: "Records who lifted the temporary deferral early and the justification. UZ Core Provenance is for document signatures, so this is a base Provenance."
+Description: "Records who lifted the temporary deferral early and when; the justification is on the Flag in its workflow-statusReason extension."
 Usage: #example
 * language = #uz
 * target = Reference(Flag/example-blood-donor-deferral-lifted)
 * occurredDateTime = "2026-11-23T15:00:00+05:00"
 * recorded = "2026-11-23T15:00:00+05:00"
-* activity = $v3-DataOperation#UPDATE "revise"
-* authorization.concept.text = "Takroriy tekshiruvda OIVga test manfiy natija berdi, chetlatish bekor qilindi."
+* activity = $iso-21089-lifecycle#amend
 * patient = Reference(Patient/example-donor-questionnaire-patient)
 * agent.type = $provenance-participant-type#author "Author"
 * agent.who = Reference(PractitionerRole/example-practitionerrole)

@@ -46,6 +46,7 @@ Alias: $imposeProfile = http://hl7.org/fhir/StructureDefinition/structuredefinit
 Alias: $inventory-operation-reason-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventory-operation-reason-cs
 Alias: $inventory-operation-type-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventory-operation-type-cs
 Alias: $inventory-status-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventoryitem-inventory-status-cs
+Alias: $iso-21089-lifecycle = http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle
 Alias: $iso-3166 = urn:iso:std:iso:3166
 Alias: $iso3166-1-2 = http://hl7.org/fhir/ValueSet/iso3166-1-2
 Alias: $issue-severity = http://hl7.org/fhir/issue-severity
@@ -347,6 +348,7 @@ Alias: $biologicallyderived-product-status = http://hl7.org/fhir/biologicallyder
 Alias: $blood-donor-eligibility-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/blood-donor-eligibility-cs
 Alias: $flag-category = http://terminology.hl7.org/CodeSystem/flag-category
 Alias: $workflow-reason = http://hl7.org/fhir/StructureDefinition/workflow-reason
+Alias: $workflow-statusReason = http://hl7.org/fhir/StructureDefinition/workflow-statusReason
 
 // Ambulance
 Alias: $ambulance-call-card-number = https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card

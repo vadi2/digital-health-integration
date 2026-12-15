@@ -8,12 +8,15 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * ^status = #draft
 * ^date = "2026-11-25"
 
-// CORE-RELEASE #213
-* identifier 1..1
-* identifier ^short = "Call card number in the ambulance MIS"
-* identifier.system 1..1 MS
-* identifier.system = $ambulance-call-card-number
-* identifier.value 1..1 MS
+* identifier ^slicing.discriminator.type = #value
+* identifier ^slicing.discriminator.path = "system"
+* identifier ^slicing.rules = #open
+* identifier ^slicing.description = "Identifiers of the ambulance call"
+* identifier contains callCardNumber 1..1 MS
+* identifier[callCardNumber] ^short = "Call card number in the ambulance MIS"
+* identifier[callCardNumber].system 1..1 MS
+* identifier[callCardNumber].system = $ambulance-call-card-number
+* identifier[callCardNumber].value 1..1 MS
 
 * subject 1..1
 

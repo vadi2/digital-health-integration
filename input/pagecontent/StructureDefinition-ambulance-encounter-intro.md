@@ -6,9 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each Ambulance Encounter Must Have
 
-<!-- CORE-RELEASE #213 -->
-
-Every Ambulance Encounter must carry exactly one identifier - the call card number, with its system - and a status, a national encounter type, a subject - the [Patient](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-patient.html) the team was called to, a service provider - the ambulance organization responsible for the call, the actual period from the start to the end of the call, and exactly one location - the place the team was called to. When admission details are sent, they must include the discharge disposition. Every participant must name its actor.
+Every Ambulance Encounter must carry exactly one call card number among its identifiers, with its system, and a status, a national encounter type, a subject - the [Patient](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-patient.html) the team was called to, a service provider - the ambulance organization responsible for the call, the actual period from the start to the end of the call, and exactly one location - the place the team was called to. When admission details are sent, they must include the discharge disposition. Every participant must name its actor.
 
 #### Each Ambulance Encounter Must Support
 
@@ -59,7 +57,7 @@ Seven elements carry the whole record: the call card number in `identifier`, the
 }
 ```
 
-`subject`, `serviceProvider` and `location.location` are plain `Reference`s, so the target sits directly under `reference`. The identifier `system` is fixed: an identifier with any other system is rejected.
+`subject`, `serviceProvider` and `location.location` are plain `Reference`s, so the target sits directly under `reference`. The call card number is selected by its fixed `system`, and other identifiers may be sent alongside it.
 
 #### A complete call
 
@@ -195,12 +193,10 @@ When the team takes the patient somewhere, add `admission`. `admitSource` says w
 
 #### The identifier {#identifier-slices}
 
-<!-- CORE-RELEASE #213 -->
+The call card number is selected by its `system` URI, so it must match exactly. It is required, and other identifiers may be sent alongside it:
 
-The call card number is the only identifier, and its `system` is fixed:
-
-| Identifier | `system` |
+| Slice | `system` |
 |---|---|
-| Call card number | `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card` |
+| `callCardNumber` | `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card` |
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

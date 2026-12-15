@@ -15,8 +15,7 @@ Usage: #example
 Title: "Example Ambulance Encounter - Hypertensive Crisis Call"
 Description: "Ambulance call to a patient at home with a significant change in blood pressure; the patient was taken to hospital"
 * language = #uz
-// CORE-RELEASE #213
-* identifier.value = "01.CM5742/26"
+* identifier[callCardNumber].value = "01.CM5742/26"
 * status = #completed
 * class[dhpClass] = $v3-ActCode#EMER "Tez yordam (03)"
 * priority = $v3ActPriority#EM "Favqulodda vaziyat"

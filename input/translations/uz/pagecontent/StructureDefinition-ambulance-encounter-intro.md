@@ -8,9 +8,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir Ambulance Encounter quyidagilarga ega bo'lishi shart
 
-<!-- CORE-RELEASE #213 -->
-
-Har bir Ambulance Encounter aynan bitta identifikator - tizimi bilan chaqiruv kartasi raqami, - shuningdek status, milliy chaqiruv turi, subject - brigada chaqirilgan [Patient](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-patient.html), serviceProvider - chaqiruv uchun mas'ul TTY tashkiloti, chaqiruv boshlanishidan tugashigacha bo'lgan haqiqiy davr va aynan bitta location - brigada chaqirilgan joyni olib yurishi kerak. admission ma'lumotlari yuborilsa, ular natijani (dischargeDisposition) o'z ichiga olishi shart. Har bir ishtirokchi uchun actor ko'rsatilishi shart.
+Har bir Ambulance Encounter identifikatorlari orasida tizimi bilan aynan bitta chaqiruv kartasi raqami, shuningdek status, milliy chaqiruv turi, subject - brigada chaqirilgan [Patient](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-patient.html), serviceProvider - chaqiruv uchun mas'ul TTY tashkiloti, chaqiruv boshlanishidan tugashigacha bo'lgan haqiqiy davr va aynan bitta location - brigada chaqirilgan joyni olib yurishi kerak. admission ma'lumotlari yuborilsa, ular natijani (dischargeDisposition) o'z ichiga olishi shart. Har bir ishtirokchi uchun actor ko'rsatilishi shart.
 
 #### Har bir Ambulance Encounter quyidagilarni qo'llab-quvvatlashi shart
 
@@ -61,7 +59,7 @@ Butun yozuv yettita elementga tayanadi: `identifier` dagi chaqiruv kartasi raqam
 }
 ```
 
-`subject`, `serviceProvider` va `location.location` oddiy `Reference` lar, shuning uchun nishon to'g'ridan-to'g'ri `reference` ostida turadi. Identifikator `system`i qat'iy belgilangan: boshqa tizimli identifikator rad etiladi.
+`subject`, `serviceProvider` va `location.location` oddiy `Reference` lar, shuning uchun nishon to'g'ridan-to'g'ri `reference` ostida turadi. Chaqiruv kartasi raqami qat'iy belgilangan `system` bo'yicha tanlanadi, boshqa identifikatorlarni u bilan birga yuborish mumkin.
 
 #### To'liq chaqiruv
 
@@ -197,12 +195,10 @@ Brigada bemorni olib borganda `admission` ni qo'shing. `admitSource` bemor qayer
 
 #### Identifikator {#identifier-slices}
 
-<!-- CORE-RELEASE #213 -->
+Chaqiruv kartasi raqami `system` URI bo'yicha tanlanadi, shuning uchun u aniq mos kelishi kerak. U majburiy, boshqa identifikatorlarni u bilan birga yuborish mumkin:
 
-Chaqiruv kartasi raqami yagona identifikator bo'lib, uning `system`i qat'iy belgilangan:
-
-| Identifikator | `system` |
+| Slays | `system` |
 |---|---|
-| Chaqiruv kartasi raqami | `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card` |
+| `callCardNumber` | `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card` |
 
 API chaqiruvlari misollari uchun ushbu sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limiga qarang.

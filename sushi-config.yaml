@@ -9,7 +9,7 @@ name: DHPintegrations
 title: Uzbekistan Digital Health Platform - Integrations
 description: Profiles for DHP integrations with systems in Uzbekistan
 status: draft # draft | active | retired | unknown
-version: 0.14.0
+version: 0.15.0
 fhirVersion: 5.0.0 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2025+
 releaseLabel: ci-build
@@ -25,11 +25,11 @@ publisher:
 # use cases, the value can be an object with keys for id, uri, and version.
 #
 dependencies:
-  # Match the UTG and extensions versions that uz.dhp.core 0.14.0 depends on.
+  # Match the UTG and extensions versions that uz.dhp.core 0.15.0 depends on.
   hl7.terminology.r5: 7.5.0
   hl7.fhir.uv.extensions.r5: 5.4.0
   hl7.fhir.uv.tools.r5: 1.3.0
-  uz.dhp.core: 0.14.0
+  uz.dhp.core: 0.15.0
   # R4-only package used cross-version for sdc-questionnaire-calculatedExpression (same as uz.dhp.core);
   # the resulting version-mismatch messages are suppressed in ignoreWarnings.txt
   hl7.fhir.uv.sdc: 3.0.0
