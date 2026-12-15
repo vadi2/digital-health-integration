@@ -10,11 +10,8 @@ missing-supplement ValueSet/cancer-registry-dhp-status-target-vs -> CodeSystem/c
 missing-supplement ValueSet/cancer-registry-dhp-status-target-vs -> CodeSystem/cancer-degree-differentiation-cs
 missing-supplement ValueSet/cancer-registry-dhp-status-target-vs -> CodeSystem/cancer-laterality-qualifier-cs
 missing-supplement ValueSet/cancer-registry-dhp-status-target-vs -> CodeSystem/cancer-treatment-intent-snomed-cs
-missing-supplement ValueSet/cancer-registry-dhp-status-target-vs -> CodeSystem/encounter-class-official-cs
 missing-supplement ValueSet/cancer-registry-dhp-status-target-vs -> CodeSystem/form111-snomed-supplement-cs
-missing-supplement ValueSet/care-plan-status-vs -> CodeSystem/care-plan-status-official-cs
 missing-supplement ValueSet/cvd-tobacco-use-vs -> CodeSystem/screening-snomed-translations-cs
-missing-supplement ValueSet/encounter-class-sickleave-vs -> CodeSystem/encounter-class-official-cs
 missing-supplement ValueSet/fertility-questionnaire-vs -> CodeSystem/form111-snomed-supplement-cs
 missing-supplement ValueSet/fertility-questionnaire-vs -> CodeSystem/screening-snomed-translations-cs
 missing-supplement ValueSet/fertility-questionnaire-vs -> CodeSystem/screening-yes-no-translations-cs
